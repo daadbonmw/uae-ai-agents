@@ -85,7 +85,7 @@ main.wrap{padding:16px 16px 24px}
 .foot{margin:18px 4px 0;font-size:15px;line-height:22px;color:var(--muted)}
 
 /* The agent opens in place: a sheet over the page, never a new page */
-#view{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
+#view{position:fixed;top:auto;right:0;bottom:0;left:0;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
 #view[open]{display:flex;flex-direction:column}
 #view::backdrop{background:rgba(8,10,20,.5)}
 /* without <dialog> support (iOS before 15.4) a closed sheet would sit over the page: hide it (browsers with <dialog> already do) */
@@ -100,9 +100,9 @@ dialog:not([open]){display:none}
 [dir=rtl] #viewFull svg,[dir=rtl] #viewBack svg{transform:scaleX(-1)}
 #viewBack[hidden],#viewFull[hidden]{display:none}
 .sheet-body{position:relative;flex:1;min-height:0;background:var(--bg)}
-.sheet-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.sheet-body iframe{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
 .sheet-body.loading iframe{opacity:0}
-.loader{position:absolute;inset:0;display:grid;place-items:center}
+.loader{position:absolute;top:0;right:0;bottom:0;left:0;inset:0;display:grid;place-items:center}
 .loader .ico{width:84px;height:84px}
 
 @media (hover:hover){
@@ -140,7 +140,7 @@ dialog:not([open]){display:none}
 .tpill{position:fixed;z-index:5;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
 .tbar[hidden],.tpill[hidden]{display:none}
 body.tpad{padding-bottom:88px}
-#tsheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:520px;max-height:calc(100vh - 10px);max-height:calc(100dvh - 10px);margin:0 auto;padding:0;border:0;border-radius:22px 22px 0 0;overflow:auto;background:var(--bg);color:var(--ink)}
+#tsheet{position:fixed;top:auto;right:0;bottom:0;left:0;inset:auto 0 0 0;width:100%;max-width:520px;max-height:calc(100vh - 10px);max-height:calc(100dvh - 10px);margin:0 auto;padding:0;border:0;border-radius:22px 22px 0 0;overflow:auto;background:var(--bg);color:var(--ink);z-index:6} /* z-index: without <dialog> no top layer, so lie above the pill (z-index 5) */
 #tsheet::backdrop{background:rgba(8,10,20,.5)}
 .tbody{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
 .tsum{margin:0 0 14px}

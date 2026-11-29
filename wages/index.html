@@ -185,7 +185,7 @@ details[open]>summary::after{transform:translateY(2px) rotate(-135deg)}
 audio{width:100%}
 
 /* Sheets: full screen from below on phones, from the side on desktop, as on the landing page */
-.sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
+.sheet{position:fixed;top:auto;right:0;bottom:0;left:0;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
 .sheet[open]{display:flex;flex-direction:column}
 .sheet::backdrop{background:rgba(14,15,18,.5)}
 .sheet.small{height:auto;max-height:calc(100dvh - 10px)}

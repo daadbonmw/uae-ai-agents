@@ -682,11 +682,12 @@ const fx=new Map();if(!e._stub){add(fx,both(e.a));for(const f of arr(e.facts))ad
 for(const t of new Set([...fq.keys(),...fa.keys(),...fx.keys()]))dfq.set(t,(dfq.get(t)||0)+1);
 for(const t of new Set([...fq.keys(),...fa.keys(),...fp.keys()])){let l=post.get(t);if(!l)post.set(t,l=[]);l.push(di,RK.wq*(fq.get(t)||0)+RK.wa*(fa.get(t)||0)+RK.wp*(fp.get(t)||0))}
 const gs=new Set();for(const w of qWords(both(e.q)+' '+ask+' '+ph))for(const g of grams(w))gs.add(g);gsets.push(gs);for(const g of gs){let l=gpost.get(g);if(!l)gpost.set(g,l=[]);l.push(di)}});
-const N=SS&&docs.length?SS.n:docs.length,df=new Map();for(const [t,l] of post)df.set(t,l.length/2);
-const gnorm=new Float64Array(docs.length);gsets.forEach((gs,di)=>{let n=0;for(const g of gs){const i=Math.log(1+N/gpost.get(g).length);n+=i*i}gnorm[di]=Math.sqrt(n)||1});
+const N=SS&&docs.length?SS.n:docs.length,df=new Map(),gh=new Map();for(const [t,l] of post)df.set(t,l.length/2);
+const H=SS&&SS.h||{};for(const [m,o,c] of [[df,H.d,df],[dfq,H.q,dfq],[gh,H.g,gpost]])for(const k in o)for(const t of String(o[k]).split(' '))if(c.has(t))m.set(t,(m.get(t)||0)+ +k);
+const gnorm=new Float64Array(docs.length);gsets.forEach((gs,di)=>{let n=0;for(const g of gs){const i=Math.log(1+N/(gpost.get(g).length+(gh.get(g)||0)));n+=i*i}gnorm[di]=Math.sqrt(n)||1});
 const vo=m=>[...m.keys()].filter(v=>!v.startsWith('~')&&!/^\d+$/.test(v));
 let tA=0;for(const d of docs)tA+=d.lenA;if(SS&&docs.length){tot=SS.t;tA=SS.a}const avgA=tA/Math.max(1,N),avgE=(tot-tA)/Math.max(1,N);
-return {docs,post,gpost,gnorm,df,N,avg:tot/Math.max(1,N),avgs:[avgE+RK.lb*avgA,avgA+RK.lb*avgE],vocab:vo(df),dfq,vocabq:vo(dfq)}}
+return {docs,post,gpost,gh,gnorm,df,N,avg:tot/Math.max(1,N),avgs:[avgE+RK.lb*avgA,avgA+RK.lb*avgE],vocab:vo(df),dfq,vocabq:vo(dfq)}}
 let XL=null,XMAP=null;const termsE=t=>{if(!XMAP)return terms(t);const o=[];for(const x of terms(t)){const m=XMAP.get(x);if(m){o.push(m);if(XLC.both)o.push(x)}else o.push(x)}return o};const XLC={xt:.3,can:1,oov:0,w:.2,ar:0,en:1,mu:0,n:1,add:.5,dmin:.3};
 function loadXL(x){XL=null;UNIT_SET=null;if(!x||typeof x!=='object')return;const mk=o=>{const m=new Map();if(o&&typeof o==='object')for(const k of Object.keys(o))if(isStr(o[k]))m.set(k,o[k].split(' ').map(p=>{const i=p.lastIndexOf(':');return [p.slice(0,i),(+p.slice(i+1)||0)/100]}));return m};XL={a:mk(x.a),e:mk(x.e)};XMAP=null;if(XLC.xt<=1){XMAP=new Map();for(const [k,l] of XL.a)if(l[0][1]>=XLC.xt){if(XLC.can){const b=XL.e.get(l[0][0]);if(b&&b[0][0]!==k&&AR_LETTER.test(b[0][0])&&b[0][1]>=XLC.xt)XMAP.set(k,b[0][0])}else XMAP.set(k,l[0][0])}}}
 function crossTerms(text,qs,I,idf,maxIdf){const have=new Set(qs),out=new Map();
@@ -705,7 +706,7 @@ for(const [term,w,em,fw,ix,isnc,xm,xc] of q){const l=I.post.get(term);if(!l)cont
 for(let i=0;i<l.length;i+=2){const d=l[i],f=l[i+1],dd=I.docs[d];if(sc[d]===0&&cv[d]===0)seen.push(d);
 sc[d]+=(w<1?.8:1)*xm*(em?.5:1)*fw*ix*(f*(K.k1+1))/(f+K.k1*(1-K.b+K.b*dlen(dd)/(LB?I.avgs[arq?1:0]:I.avg)));if(isnc)cv[d]+=ix*w;else if(xc)cv[d]+=xc*xm}}
 const qg=new Set();for(const w of qWords(text))for(const g of grams(w))qg.add(g);
-const gs=new Map();for(const g of qg){const l=I.gpost.get(g);if(!l)continue;const i=Math.log(1+N/l.length);for(const d of l)gs.set(d,(gs.get(d)||0)+i*i)}
+const gs=new Map();for(const g of qg){const l=I.gpost.get(g);if(!l)continue;const i=Math.log(1+N/(l.length+(I.gh.get(g)||0)));for(const d of l)gs.set(d,(gs.get(d)||0)+i*i)}
 let gmax=0,bmax=0;for(const [d,v] of gs){const x=v/I.gnorm[d];gs.set(d,x);if(x>gmax)gmax=x;if(sc[d]===0&&cv[d]===0)seen.push(d)}for(const d of seen)if(sc[d]>bmax)bmax=sc[d];
 const out=[];
 for(const d of seen){const dd=I.docs[d];let s=sc[d];s=((bmax?s/bmax:0)*(1-K.ngW)+K.ngW*(gmax?(gs.get(d)||0)/gmax:0))*bmax;
@@ -2074,7 +2075,7 @@ function tableViewHTML(){const back=`<div class="actions"><button type="button" 
 if(OTV.state==='load')return back+loadingHTML();
 const tb=OTV.state==='ok'?arr(OTV.data&&OTV.data.tables).find(x=>x&&x.id===OTV.open):null;if(!tb)return back+`<p class="warn">${T('loadFail')}</p>`;
 const cols=arr(tb.columns).filter(c=>c&&isStr(c.key)),rows=arr(tb.rows);
-return back+`<article class="card plan"><h2 dir="auto" tabindex="-1" id="otH">${esc(BL(tb.title))}</h2><div class="badges">${tb.confidence==='verified'?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
+return back+`<article class="card plan"><h2 dir="auto" tabindex="-1" id="otH">${esc(BL(tb.title))}</h2><div class="badges">${tblOk(tb)?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
 <div class="tblwrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th scope="col" dir="auto">${esc(BL(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td dir="auto">${esc(cellText(c,r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
 ${tb.notes&&(tb.notes.en||tb.notes.ar)?`<div class="plcsec"><h3>${T('tblNotes')}</h3><p dir="auto">${esc(BL(tb.notes))}</p></div>`:''}${srcLinks(tb.sources)}<p class="legal">${T('legalNote')}</p></article>`}
 async function openPlace(id){if(!KEBAB.test(String(id)))return;OTV.plc=id;OTV.open='';OTV.pq='';OTV.askq='';OTV.state='load';OTV.data=null;LIB.sec='places';LIB.open='';renderLibrary();showTab('library');
@@ -2599,11 +2600,12 @@ if(x.kind==='all')return t('tblAllNote');if(x.kind==='below')return t('tblBelow'
 async function nextEntries(R,tb){const ids=[],take=l=>{for(const c of l)if(c.cov>=.3&&c.score>=gapMin()&&!ids.includes(c.id))ids.push(c.id)};take(arr(R.cands));take(search(L(tb.title)+' '+arr(tb.keywords).slice(0,3).join(' ')).slice(0,3));
 const pick=ids.slice(0,3);if(LAZY)await hydrate(pick);return pick.map(id=>BY_ID[id]).filter(e=>e&&!e._stub)}
 function rowLabel(tb,r){for(const k of ['item_en','item','band_en','band']){if(!hasOwn(r,k))continue;const v=r[k],ar=r[k.replace(/_en$/,'')+'_ar'];if(isStr(v)&&v&&!/^Item \d/.test(v))return LANG==='ar'&&isStr(ar)&&ar?ar:v;if(v&&typeof v==='object'){const x=L(v);if(x)return x}}return ''}
+function tblOk(tb){return tb.confidence==='verified'&&!(validISO(tb.valid_to)&&todayISO()>tb.valid_to)}  
 function tableAnswerHTML(R){const x=R.tbl,tb=x.table,src=arr(tb.sources).find(s=>s&&s.url),sit=R.sit||{};
 const lines=x.kind==='all'?arr(tb.rows).slice(0,6).map(r=>{const lab=rowLabel(tb,r),ln=tblLineText(tb,r);return lab&&!ln.startsWith(lab)?lab+' · '+ln:ln}):x.kind==='rows'?x.rows.map(r=>tblLineText(tb,r)):x.kind==='below'?[]:[tblLineText(tb,x.row)];
 let h=`<div class="answer tblans"><span class="who">${T('tblAnsH')}</span>${lines.map(l=>`<p class="tblline" dir="auto"><b>${esc(l)}</b></p>`).join('')}<p dir="auto">${esc(tblForText(x))}</p>
-<div class="badges">${tb.confidence==='verified'?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
-<p class="tip">${T('tblSrc')}: ${src?link(src.url,[src.publisher,src.title].filter(isStr).join(': ')||src.url):esc(L(tb.title))}</p>${tb.confidence==='verified'?'':`<p class="stale">${T('tblCheck',{auth:authName(tb.authority)})}</p>`}</div><p class="legal">${T('legalNote')}</p>`;
+<div class="badges">${tblOk(tb)?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
+<p class="tip">${T('tblSrc')}: ${src?link(src.url,[src.publisher,src.title].filter(isStr).join(': ')||src.url):esc(L(tb.title))}</p>${tblOk(tb)?'':`<p class="stale">${T('tblCheck',{auth:authName(tb.authority)})}</p>`}</div><p class="legal">${T('legalNote')}</p>`;
 const nx=arr(R.next);if(nx.length)h+=`<h3>${T('tblNext')}</h3>`+nx.map(e=>`<details class="more"><summary dir="auto">${esc(L(e.q))}</summary><div class="plan"><p dir="auto">${esc(firstSentence(L(e.a)))}</p>${e.facts.length?`<ul>${e.facts.slice(0,3).map(f=>`<li dir="auto">${esc(L(f))}</li>`).join('')}</ul>`:''}<div class="actions"><button type="button" class="btn ghost sm" data-open="${esc(e.id)}">${T('openPage')}</button></div></div></details>`).join('');
 const notes=tb.notes&&(tb.notes.en||tb.notes.ar)?`<h3>${T('tblNotes')}</h3><p dir="auto">${esc(BL(tb.notes))}</p>`:'';
 return h+moreHTML(`${notes}<div class="actions"><button type="button" class="btn ghost sm" data-other="table:${esc(tb.id)}">${T('tblOpen')}</button></div>`+personBox(personIds(null,sit,tb.topic)))}
@@ -3110,7 +3112,7 @@ function trNothing(k){if(!onTest())return t(k);const a=k==='tr_aisent'?'tr_test_
 const AI_ASK_EN=/\b(?:and|also|plus)\s+(?:also\s+)?(?:how|what|when|where|who|which|why|whether|can|could|do|does|did|is|are|was|will|would|should|must|until|till)\b/;
 const AI_ASK_AR=/(?:^|\s)و\s?(?:هل|كم|متي|كيف|ليش|لماذا|وش|شو|ايش|ماذا|اين|وين|لين|الي متي|ماهي|ما هي|ما هو|شنو)(?=\s|$)/;
 function aiMany(R){const q=String(R.q||''),n=norm(q);return R.stage==='parts'||q.length>120||q.split(/[?؟]+/).slice(0,-1).filter(s=>rawWords(s).length>=2).length>=2||AI_ASK_EN.test(n)||AI_ASK_AR.test(n)}
-function aiUnsure(R){if(R.stage==='gap'||R.stage==='parts')return true;if(R.stage==='table')return !(R.tbl&&R.tbl.table&&R.tbl.table.confidence==='verified');
+function aiUnsure(R){if(R.stage==='gap'||R.stage==='parts')return true;if(R.stage==='table')return !(R.tbl&&R.tbl.table&&tblOk(R.tbl.table));
 if(R.stage!=='done')return false;const e=BY_ID[R.order[0]];return !e||(R.close&&!R.picked)||e.confidence!=='verified'}
 const aiSlot=R=>R&&R.stage!=='work'&&aiOn()&&((R.ais&&R.ais.n>0)||aiMany(R)||aiUnsure(R))?'<div id="aiSlot"></div>':'';
 const AI_RAW=typeof WeakMap==='function'?new WeakMap():null;

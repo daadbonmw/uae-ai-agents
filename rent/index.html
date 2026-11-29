@@ -179,10 +179,12 @@ details.more[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
 .exlist button[aria-pressed="true"]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--spot)}
 
 /* Slide-up sheets (full screen on phones, side sheet on desktop), as on the landing page */
-dialog.sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
+dialog.sheet{position:fixed;top:auto;right:0;bottom:0;left:0;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
 dialog.sheet.short{height:auto;max-height:calc(100dvh - 10px)}
 dialog.sheet[open]{display:flex;flex-direction:column}
 dialog.sheet::backdrop{background:rgba(14,15,18,.5)}
+/* without <dialog> support (iOS before 15.4) a closed sheet would sit over the page: hide it (browsers with <dialog> already do) */
+dialog:not([open]){display:none}
 .sheet-bar{flex:none;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px;padding-inline-start:16px;border-bottom:1px solid var(--line)}
 .sheet-bar h2{flex:1;min-width:0}
 .sheet-bar h2:focus{outline:none}
@@ -435,6 +437,7 @@ dialog.sheet::backdrop{background:rgba(14,15,18,.5)}
 <script id="app">
 'use strict';
 try{window.PAGE_STARTED=true;const bn=document.getElementById('bootNote');if(bn&&bn.parentNode)bn.parentNode.removeChild(bn)}catch(e){}
+try{if(typeof HTMLDialogElement!=='function'&&typeof document!=='undefined'&&document.querySelectorAll)document.querySelectorAll('dialog').forEach(d=>{Object.defineProperty(d,'open',{configurable:true,get(){return this.hasAttribute('open')},set(v){if(v)this.setAttribute('open','');else this.removeAttribute('open')}});d.show=d.showModal=function(){this.setAttribute('open','')};d.close=function(){if(!this.hasAttribute('open'))return;this.removeAttribute('open');try{this.dispatchEvent(new Event('close'))}catch(e){}}})}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const asciiDigits=s=>String(s==null?'':s).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6F0)).replace(/[０-９]/g,d=>String(d.charCodeAt(0)-0xFF10));
