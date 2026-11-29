@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1D21" media="(prefers-color-scheme: dark)">
+<title>UAE Agents · وكلاء الإمارات</title>
+<meta name="description" content="One place for life in the UAE: rules, scam messages, late salary, rent, city repairs and interviews.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2392722A' d='M12 2a10 10 0 1 1 0 20H2V12A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts/rubik.css">
+<style>
+/* Super-app in the colours of UAE government websites (tools/calm-design.md): white and cream, gold for identity,
+   green for actions, near-black ink. Rubik for English and Arabic.
+   Three sizes only: 15px notes, 17px body and names, 28px title (34px on desktop). Weights 400 and 600. */
+:root{
+ --bg:#FFFFFF;--ink:#232528;--muted:#5F646D;--tile:#F7F7F7;--tile-hi:#EDEEF0;--line:#E1E3E5;
+ --brand:#21633E;--on-brand:#FFFFFF;--link:#21633E;--spot:#B68A35;--tint:#F9F7ED;--focus:#21633E;
+ --gold:#B68A35;--gold-ink:#92722A;--gold-line:#D7BC6D;--band-a:#FFFFFF;--band-b:#FAF3E3;
+ --field:#FFFFFF;--field-ink:#232528;--hint:#66686E;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#0E0F12;--ink:#F7F7F7;--muted:#9EA2A9;--tile:#1B1D21;--tile-hi:#232528;--line:#3E4046;
+ --brand:#2F663C;--link:#6FB97F;--spot:#CBA344;--tint:#2A2417;--focus:#A0D5AB;
+ --gold:#CBA344;--gold-ink:#D7BC6D;--gold-line:#7C5E24;--band-a:#1B1D21;--band-b:#19160E;
+ --field:#0E0F12;--field-ink:#F7F7F7;--hint:#9EA2A9;
+}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+html.locked{overflow:hidden}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 17px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-wrap:break-word}
+button,textarea{font:inherit;color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1000px;margin-inline:auto}
+
+/* Light top with a thin gold line: brand, one question, the ask bar */
+.top{background:linear-gradient(180deg,var(--band-a),var(--band-b));color:var(--ink);box-shadow:inset 0 4px 0 var(--gold);border-end-start-radius:28px;border-end-end-radius:28px}
+.top .wrap{padding:6px 16px 16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.mark{width:22px;height:22px;flex:none;fill:currentColor}
+[dir=rtl] .mark{transform:scaleX(-1)}
+.lang{min-width:44px;min-height:44px;padding:0 16px;border:1.5px solid var(--muted);border-radius:22px;background:transparent;font-size:15px;font-weight:600;line-height:1;cursor:pointer}
+h1{margin:16px 0 16px;font-size:28px;line-height:1.15;font-weight:600;color:var(--gold-ink)}
+.lead{margin:-8px 0 14px;font-size:15px;line-height:22px;color:var(--muted)}
+:root[lang=en] h1{letter-spacing:-.01em}
+.field{display:flex;align-items:flex-end;gap:6px;min-height:56px;padding:6px;padding-inline-start:20px;border-radius:28px;background:var(--field);color:var(--field-ink);box-shadow:inset 0 0 0 1.5px var(--gold-line)}
+.field textarea{flex:1;min-width:0;height:44px;max-height:148px;margin:0;padding:10px 0;border:0;background:transparent;font-size:17px;line-height:24px;resize:none;overflow-y:auto}
+.field textarea::placeholder{color:var(--hint);opacity:1}
+.go{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--brand);color:#FFFFFF;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .go svg{transform:scaleX(-1)}
+@supports selector(a:has(b)){
+ .field textarea:focus{outline:none}
+ .field:has(textarea:focus){outline:3px solid var(--focus);outline-offset:2px}
+}
+.route{margin:10px 4px 0;min-height:22px;font-size:15px;line-height:22px}
+.route b{font-weight:600}
+.route .soft{color:var(--muted)}
+.route [hidden]{display:none}
+/* Examples under the box: a tap opens the right helper with the example in it (shown only once the script runs) */
+.ex{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.ex .tl{flex-basis:100%;margin:0}
+.ex[hidden]{display:none}
+
+/* The six agents */
+main.wrap{padding:16px 16px 24px}
+.agents{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
+.agents li{display:flex;min-width:0}
+.agent{flex:1;min-width:0;min-height:150px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;grid-template-areas:"ico other" ". ." "name name" "line line";column-gap:8px;padding:14px 14px 15px;border-radius:22px;background:var(--tile);color:var(--ink);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico .s{fill:var(--spot);stroke:none}
+.agent .ico{grid-area:ico;width:48px;height:48px;margin:-4px;margin-inline-end:0}
+.agent [lang]{font-size:17px;line-height:22px}
+.agent [lang=en]{grid-area:name;margin-top:12px;font-weight:600}
+.agent [lang=ar]{grid-area:other;justify-self:end;text-align:end;color:var(--muted)}
+:root[lang=ar] .agent [lang=ar]{grid-area:name;justify-self:stretch;text-align:start;margin-top:12px;font-weight:600;color:var(--ink)}
+:root[lang=ar] .agent [lang=en]{grid-area:other;justify-self:end;text-align:end;margin-top:0;font-weight:400;color:var(--muted)}
+.agent .line{grid-area:line;margin-top:2px;font-size:15px;line-height:21px;color:var(--muted)}
+.agent.match{background:var(--tint);box-shadow:inset 0 0 0 2px var(--spot)}
+.agent:focus-visible{outline-offset:3px}
+.foot{margin:18px 4px 0;font-size:15px;line-height:22px;color:var(--muted)}
+
+/* The agent opens in place: a sheet over the page, never a new page */
+#view{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
+#view[open]{display:flex;flex-direction:column}
+#view::backdrop{background:rgba(8,10,20,.5)}
+/* without <dialog> support (iOS before 15.4) a closed sheet would sit over the page: hide it (browsers with <dialog> already do) */
+dialog:not([open]){display:none}
+.sheet-bar{flex:none;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px;padding-inline-start:16px;border-bottom:1px solid var(--line)}
+#viewIco{display:flex;flex:none}
+#viewIco .ico{width:32px;height:32px}
+.sheet-name{flex:1;min-width:0;margin:0;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:8px;font-size:17px;line-height:22px;font-weight:600}
+.sheet-name .o{font-weight:400;color:var(--muted)}
+.ibtn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.ibtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] #viewFull svg,[dir=rtl] #viewBack svg{transform:scaleX(-1)}
+#viewBack[hidden],#viewFull[hidden]{display:none}
+.sheet-body{position:relative;flex:1;min-height:0;background:var(--bg)}
+.sheet-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.sheet-body.loading iframe{opacity:0}
+.loader{position:absolute;inset:0;display:grid;place-items:center}
+.loader .ico{width:84px;height:84px}
+
+@media (hover:hover){
+ .agent:hover{background:var(--tile-hi)}
+ .agent.match:hover{background:var(--tint)}
+ .ibtn:hover{background:var(--tile)}
+ .lang:hover{background:var(--tile)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .agent{transition:transform .18s cubic-bezier(.3,.7,.4,1),background-color .18s,box-shadow .18s}
+ .agent:active{transform:scale(.965)}
+ .agent .s{transition:transform .32s cubic-bezier(.3,.7,.4,1)}
+ .agent.match .s{transform:translate(2px,-2px)}
+ .go,.lang,.ibtn{transition:transform .15s,background-color .15s}
+ .go:active,.lang:active,.ibtn:active{transform:scale(.92)}
+ #view[open]{animation:sheet .34s cubic-bezier(.2,.85,.25,1)}
+ #view[open]::backdrop{animation:fade .24s ease-out}
+ .sheet-body iframe{transition:opacity .2s}
+ .loading .loader .s{animation:breathe .9s ease-in-out infinite alternate}
+ @keyframes sheet{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes fade{from{opacity:0}to{opacity:1}}
+ @keyframes breathe{from{opacity:.35}to{opacity:1}}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .agent:hover .s{transform:translate(2px,-2px)}
+}
+
+/* Test mode (?test=1): the question bar, the send button and the send sheet. .tbtn and .tl also style the examples under the box. */
+.tbar{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--tint);box-shadow:inset 0 1.5px 0 var(--gold-line);border-start-start-radius:22px;border-start-end-radius:22px}
+.tbar .wrap{display:flex;align-items:center;gap:10px;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.tq-t{flex:1;min-width:0;margin:0}
+.tbtn{min-width:64px;min-height:44px;padding:0 20px;border:1.5px solid var(--muted);border-radius:22px;background:transparent;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tbtn.main{border-color:transparent;background:var(--brand);color:var(--on-brand)}
+.tbtn.link{border-color:transparent;color:var(--link)}
+.tpill{position:fixed;z-index:5;inset-inline-end:16px;bottom:calc(16px + env(safe-area-inset-bottom))}
+.tbar[hidden],.tpill[hidden]{display:none}
+body.tpad{padding-bottom:88px}
+#tsheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:520px;max-height:calc(100vh - 10px);max-height:calc(100dvh - 10px);margin:0 auto;padding:0;border:0;border-radius:22px 22px 0 0;overflow:auto;background:var(--bg);color:var(--ink)}
+#tsheet::backdrop{background:rgba(8,10,20,.5)}
+.tbody{padding:14px 16px calc(16px + env(safe-area-inset-bottom))}
+.tsum{margin:0 0 14px}
+.tl{display:block;margin:0 0 6px;font-size:15px;line-height:22px;color:var(--muted)}
+#tsNote{display:block;width:100%;height:68px;padding:10px 14px;border:0;border-radius:16px;background:var(--field);color:var(--field-ink);box-shadow:inset 0 0 0 1.5px var(--gold-line);font-size:17px;line-height:24px;resize:none}
+#tsNote:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.tmsg{margin:14px 0;padding:12px 14px;border-radius:16px;background:var(--tile);font-size:15px;line-height:22px;overflow-wrap:anywhere}
+.tmsg .code{direction:ltr;text-align:start}
+.tact{display:grid;gap:6px}
+.tnote{margin:8px 4px 0;font-size:15px;line-height:22px;color:var(--muted)}
+.tnote[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){
+ #tsheet[open]{animation:sheet .34s cubic-bezier(.2,.85,.25,1)}
+ #tsheet[open]::backdrop{animation:fade .24s ease-out}
+ .tbtn:active{transform:scale(.96)}
+}
+
+/* Desktop */
+@media (min-width:760px){
+ .top{border-end-start-radius:40px;border-end-end-radius:40px}
+ .top .wrap{padding:12px 32px 26px}
+ h1{margin:40px 0 22px;font-size:34px}
+ .ask{max-width:640px}
+ main.wrap{padding:32px 32px 48px}
+ .agents{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .agent{min-height:184px;padding:20px;border-radius:26px}
+ .agent .ico{width:56px;height:56px}
+ .foot{margin-top:24px}
+ #view{inset-block:0;inset-inline-start:auto;inset-inline-end:0;width:min(680px,100vw);height:100vh;height:100dvh;border-radius:0;border-start-start-radius:24px;border-end-start-radius:24px}
+}
+@media (min-width:760px) and (prefers-reduced-motion:no-preference){
+ #view[open]{animation-name:side}
+ [dir=rtl] #view[open]{animation-name:side-rtl}
+ @keyframes side{from{transform:translateX(48px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes side-rtl{from{transform:translateX(-48px);opacity:.3}to{transform:none;opacity:1}}
+}
+@media (max-width:359px){
+ .agent{padding:12px}
+ .agent .ico{width:42px;height:42px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <span class="brand"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a10 10 0 1 1 0 20H2V12A10 10 0 0 1 12 2z"/></svg><span data-t="brand">UAE Agents</span></span>
+   <button class="lang" id="lang" type="button" lang="ar">عربي</button>
+  </div>
+  <h1 data-t="h1">What do you need?</h1>
+  <p class="lead" data-t="lead">Type a question or paste a message, and the right helper opens.</p>
+  <form class="ask" id="ask" action="answers/" method="get">
+   <label for="q" class="vh" data-t="label">Your question</label>
+   <div class="field">
+    <!-- no name="q": if the script never runs, Go opens Inzain without the text, so the text never goes into an address -->
+    <textarea id="q" rows="1" dir="auto" maxlength="800" enterkeyhint="go" placeholder="My rent went up"></textarea>
+    <button class="go" type="submit" data-ta="send" aria-label="Go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
+   </div>
+   <p class="route"><span class="soft" id="hint" data-t="hint">Or pick one.</span><span id="route" aria-live="polite"></span></p>
+  </form>
+  <div class="ex" hidden><span class="tl" data-t="exT">Try an example</span><button type="button" class="tbtn" data-ex="0" data-t="ex0">How do I renew my Emirates ID?</button><button type="button" class="tbtn" data-ex="1" data-t="ex1">A suspicious bank message</button></div>
+ </div>
+</header>
+
+<main class="wrap">
+ <ul class="agents">
+  <li><a class="agent" href="answers/">
+   <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M30 7h8v18l-4-3-4 3z"/><path d="M24 15C19.5 12.3 13.5 11 6 11v25c7.5 0 13.5 1.3 18 4 4.5-2.7 10.5-4 18-4V11c-7.5 0-13.5 1.3-18 4zM24 15v25M11 19.5c2.6.2 5 .7 7 1.4M11 25.5c2.6.2 5 .7 7 1.4"/></svg>
+   <span lang="en">Inzain</span><span lang="ar">انزين</span>
+   <span class="line" data-t="w1">Answers on visas, work, rent and fines. Official sources.</span></a></li>
+  <li><a class="agent" href="message-check/">
+   <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M11 8h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H17l-6 6v-6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6zM12 15.5h13M12 21.5h7"/><circle class="s" cx="33" cy="29" r="7.5"/><circle cx="33" cy="29" r="7.5"/><path d="M38.5 34.5 43 39"/></svg>
+   <span lang="en">Mazboot</span><span lang="ar">مضبوط</span>
+   <span class="line" data-t="w2">Paste a suspicious message. See if it looks like a scam.</span></a></li>
+  <li><a class="agent" href="wages/">
+   <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="5" y="10" width="30" height="28" rx="5"/><path d="M13 6v8M27 6v8M5 18h30M11 25h4M19 25h4M11 31h4"/><path class="s" d="M27 31c0-1.9 3.6-3.5 8-3.5s8 1.6 8 3.5v6c0 1.9-3.6 3.5-8 3.5s-8-1.6-8-3.5z"/><ellipse cx="35" cy="31" rx="8" ry="3.5"/><path d="M27 31v6c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5v-6M27 34c0 1.9 3.6 3.5 8 3.5s8-1.6 8-3.5"/></svg>
+   <span lang="en">Bil Tareekh</span><span lang="ar">بالتاريخ</span>
+   <span class="line" data-t="w3">Salary late? Log your paydays and keep dated proof.</span></a></li>
+  <li><a class="agent" href="rent/">
+   <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24 21 11l16 13M10 20v18h22V20M17.5 38v-9h7v9"/><circle class="s" cx="37" cy="12" r="7"/><path d="M37 15.5v-7M33.8 11.7 37 8.5l3.2 3.2"/></svg>
+   <span lang="en">Masmooh</span><span lang="ar">مسموح</span>
+   <span class="line" data-t="w4">See if your Dubai rent rise is allowed.</span></a></li>
+  <li><a class="agent" href="city-repairs/">
+   <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M27 12h8l9 26c-3.4 1.3-8.2 2-13 2s-9.6-.7-13-2z"/><path d="M14 42V14a7 7 0 0 1 7-7h4M25 7h12l-2 5h-8zM9 42h10"/></svg>
+   <span lang="en">Wareeni</span><span lang="ar">ورّيني</span>
+   <span class="line" data-t="w5">Prepare a photo report of a city problem. Nothing is sent.</span></a></li>
+  <li><a class="agent" href="careers/">
+   <svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M27.2 17.6c1.5 4.8 2.4 9.6 2.4 14.2a2.4 2.4 0 0 1-4.8 0c0-4.6.9-9.4 2.4-14.2z"/><path d="M6 43V21.5c0-3 1.8-5.6 4.6-6.6L18 12M42 43V21.5c0-3-1.8-5.6-4.6-6.6L30 12M18 12c0 3.3 2.7 6 6 6s6-2.7 6-6c-1.7-1.3-3.8-2-6-2s-4.3.7-6 2zM24 18v12"/></svg>
+   <span lang="en">Zaheb</span><span lang="ar">زاهب</span>
+   <span class="line" data-t="w6">Practise job interview questions and get feedback.</span></a></li>
+ </ul>
+ <p class="foot" data-t="foot">Not legal advice. Not a government service.</p>
+</main>
+
+<dialog id="view" aria-labelledby="viewName">
+ <div class="sheet-bar">
+  <button class="ibtn" id="viewBack" type="button" data-ta="back" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 12H6M11.5 6l-6 6 6 6"/></svg></button>
+  <span id="viewIco" aria-hidden="true"></span>
+  <h2 class="sheet-name" id="viewName"></h2>
+  <a class="ibtn" id="viewFull" href="answers/" target="_blank" rel="noopener" data-ta="full" aria-label="Full page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
+  <button class="ibtn" id="viewClose" type="button" data-ta="close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ </div>
+ <div class="sheet-body" id="viewBody"><div class="loader" id="loadIco" aria-hidden="true"></div></div>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+const dlgShim=d=>{try{if(typeof HTMLDialogElement!=='function'){Object.defineProperty(d,'open',{configurable:true,get(){return this.hasAttribute('open')},set(v){if(v)this.setAttribute('open','');else this.removeAttribute('open')}});d.show=d.showModal=function(){this.setAttribute('open','')};d.close=function(){if(!this.hasAttribute('open'))return;this.removeAttribute('open');try{this.dispatchEvent(new Event('close'))}catch(e){}}}}catch(e){}return d};
+document.querySelectorAll('dialog').forEach(dlgShim);
+const root=document.documentElement;
+const AR={back:'رجوع',brand:'وكلاء الإمارات',h1:'شو تحتاج؟',lead:'اكتب سؤالك أو الصق رسالة، ونفتح لك المساعد المناسب.',exT:'جرّب مثالًا',ex0:'كيف أجدد بطاقة الهوية الإماراتية؟',ex1:'رسالة مشبوهة من البنك',label:'سؤالك',send:'انطلق',hint:'أو اختر واحدًا.',w1:'إجابات عن الإقامة والعمل والإيجار والمخالفات. مصادر رسمية.',w2:'الصق رسالة مشبوهة واعرف إن كانت تبدو احتيالًا.',w3:'تأخر راتبك؟ سجّل أيام الدفع واحتفظ بإثبات مؤرَّخ.',w4:'اعرف إن كانت زيادة إيجارك في دبي مسموحة.',w5:'جهّز بلاغًا بصورة عن مشكلة في المدينة. لا يُرسل شيء.',w6:'تدرّب على أسئلة مقابلة العمل واحصل على ملاحظات.',full:'صفحة كاملة',close:'إغلاق',foot:'ليست استشارة قانونية ولا خدمة حكومية.',ph:'زاد إيجاري'};
+const EN={};
+document.querySelectorAll('[data-t]').forEach(e=>{EN[e.dataset.t]=e.textContent});
+document.querySelectorAll('[data-ta]').forEach(e=>{EN[e.dataset.ta]=e.getAttribute('aria-label')});
+const Q=document.getElementById('q');EN.ph=Q.placeholder;
+const AGENTS={answers:{path:'answers/',en:'Inzain',ar:'انزين'},message:{path:'message-check/',en:'Mazboot',ar:'مضبوط'},wages:{path:'wages/',en:'Bil Tareekh',ar:'بالتاريخ'},rent:{path:'rent/',en:'Masmooh',ar:'مسموح'},repairs:{path:'city-repairs/',en:'Wareeni',ar:'ورّيني'},careers:{path:'careers/',en:'Zaheb',ar:'زاهب'}};
+/*ROUTER-START*/
+const norm=s=>String(s||'').toLowerCase()
+ .replace(/[ً-ٰٟـ]/g,'')
+ .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+ .replace(/ڤ/g,'ف').replace(/پ/g,'ب').replace(/[چگ]/g,'ك')
+ .replace(/['’`ʼ]/g,'')
+ .replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const mk=ph=>{
+ const n=norm(ph),ar=/[؀-ۿ]/.test(n);
+ const esc=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ if(!ar)return new RegExp(' '+esc(n)+'(?:s|es|d|ed|ing)? ');
+ const stem=n.endsWith('ه')?esc(n.slice(0,-1))+'(?:ه|ت)':esc(n);
+ return new RegExp(' (?:[وفبلك]{0,2}(?:ال)?|لل|ولل)'+stem+'(?:ه|ها|ي|ك|كم|هم|نا|ات|ين|ون)? ');
+};
+const L=s=>s.split('|').map(mk);
+const RULES={
+ message:{
+  any:L('scam|scammer|fraud|fraudulent|fraudster|phishing|phish|suspicious|is this real|is this legit|is this fake|is this genuine|احتيال|احتيالي|محتال|نصب|نصاب|نصابين|مشبوه|تصيد|nasb|nasaab|nassab|ehtiyal|e7tyal|ehtial|mashbooh|mashbooha|mashbouh|mashbouha|mashbuh|mashbuha|mshbooh|mshbooha'),
+  pairs:[[
+   L('message|sms|link|whatsapp|whats app|email|otp|voice note|phone call|caller|رساله|رسائل|رابط|روابط|مكالمه|اتصل|اتصلوا|اتصلت|واتس|واتساب|ايميل|بريد|رمز التحقق|رمز|resala|risala|rsala|rabit|mukalama|mkalma|watsapp'),
+   L('click|verify|verifying|verification|confirm your|update your|suspended|blocked|locked|frozen|expire|expired|prize|won|winner|congratulations|urgent|urgently|parcel|asked for|asked me|asking for|asking me|asks for|asks me|password|pin|fake|legit|safe|trusted|trustworthy|genuine|is this real|is it real|اضغط|اضغطوا|تحقق|تحديث|بياناتك|موقوف|معلق|محظور|مجمد|جايزه|ربحت|فزت|عاجل|يطلب|يطلبون|طلبوا|طلب مني|حقيقيه|حقيقي|مزيفه|مزيف|وهميه|وهمي|mawqoof|mawqouf|jayza|jaeza|rbe7t|3ajil|3ajel')
+  ]]},
+ wages:{
+  any:L('not paid|unpaid for|unpaid salary|unpaid wages|no salary|without salary|withheld salary|salary withheld|didnt pay me|didnt get paid|not paying me|stopped paying me|refuses to pay me|owes me salary|owe me salary|wage theft|wps|wage protection|ما استلمت راتب|راتب ما نزل'),
+  pairs:[[
+   L('salary|salaries|wage|wages|paycheck|paycheque|راتب|رواتب|معاش|مستحقات|ratib|ratibi|rateb|rateby|ratbi|maash|ma3ash'),
+   L('late|delayed|delay|overdue|unpaid|withheld|withhold|stopped|hasnt paid|has not paid|havent paid|have not paid|didnt pay|did not pay|not paid|not been paid|hasnt been paid|havent been paid|isnt paying|is not paying|arent paying|not paying|wont pay|refuses to pay|refusing to pay|months without|not received|didnt receive|havent received|didnt get|not credited|not transferred|didnt arrive|not arrived|متاخر|متاخره|تاخر|تاخير|تاخرت|ما نزل|ما نزلت|ما وصل|ما وصلني|ما استلمت|ما استلمنا|ما دفعوا|ما دفع|ما عطوني|ما يعطوني|محتجز|محجوز|موقوف|متوقف|met2akhar|mit2akhar|mta5er|mt2akher|mitakhar|mutakhir|ta2akhar|ta5ar|ma nzal|ma nazal|ma nezal|ma wasal|ma wsal|ma istalamt|ma istlamt|ma estlamt|ma stlamt|ma dafa3o|ma dfa3o')
+  ]]},
+ rent:{
+  any:L('rent increase|rent hike|rent raise|raise the rent|raise my rent|raising the rent|raising my rent|increase my rent|increase the rent|increasing the rent|rent went up|rental increase|rent renewal|renewal notice|evict|eviction|evicting|notice to vacate|vacate|vacating|vacate notice|12 month notice|12 months notice|twelve month notice|kick me out|throw me out|asked me to leave the apartment|asked me to leave the flat|asked me to leave the house|terminate my lease|end my lease|lease termination|زياده الايجار|زياده الاجار|رفع الايجار|رفع الاجار|زياده في الايجار|زياده ايجار|اخلاء|انهاء عقد الايجار|فسخ عقد الايجار|ikhlaa|ikhla2|ikhlaa2|ekhlaa|ekhla2|ikhlae'),
+  pairs:[[
+   L('rent|rental|lease|tenancy|tenant|landlord|ejari|ايجار|اجار|مالك|مؤجر|صاحب الشقه|صاحب البيت|صاحب العماره|ijar|ejar|eejar|malik|maalik|mallak'),
+   L('increase|increased|increasing|raise|raised|raising|rise|rising|rose|hike|hiked|higher|go up|goes up|went up|going up|doubled|more expensive|renewal|renew|renewing|زياده|زيد|زاد|يزيد|يزود|رفع|يرفع|يرفعون|يرفعوا|ارفع|رفعوا|غلا|ارتفع|ارتفاع|تجديد|zyada|ziyada|zeyada|ziada|zyadeh|yzid|yzeed|yzeid|yrfa3|yarfa3|raf3|rafa3|ghala')
+  ],[
+   L('landlord|مالك|مؤجر|صاحب الشقه|صاحب البيت|صاحب العماره|malik|maalik|mallak'),
+   L('notice|leave|out|sell|selling|personal use|renovate|renovation|terminate|يطلعني|يطلعنا|يطلعوني|يخرجني|يطردني|يطرد|اخلي|انهاء|فسخ|اخطار|اشعار|انذار|yetla3ni|ytla3ni')
+  ]]},
+ repairs:{
+  any:L('pothole|street light|streetlight|lamp post|lamppost|light pole|manhole|graffiti|overflowing bin|bin overflowing|garbage not collected|rubbish not collected|trash not collected|damaged road|broken pavement|broken road|broken sidewalk|road damage|cracked road|حفره|7ofra|7fra|hofra|hufra|7ufra|zbala|zabala|zbaala'),
+  pairs:[[
+   L('broken|damaged|cracked|leaking|leak|flooded|flooding|overflowing|overflow|collapsed|dark|not working|out of order|faulty|مكسور|مكسر|تالف|متضرر|خربان|خراب|مو شغال|مب شغال|ما يشتغل|ما تشتغل|مطفي|تسرب|يتسرب|تسريب|معطل|طافح|طفح|متشقق|تشقق|mksoor|mksor|kharban|kharbana|mu shaghal|mo shaghal|mb shaghal|ma yeshtighil|ma yshtghl|tasarrub|tasarob|ta3tal|tafh'),
+   L('street|road|pavement|sidewalk|footpath|playground|garden|bench|bus stop|bin|dumpster|traffic light|road sign|beach|شارع|طريق|رصيف|حديقه|ملعب|ممشي|عمود|اعمده|اناره|اشاره|حاويه|مقعد|شاطئ|share3|shari3|tareeg|rseef|rasif|7adeeqa|7adiqa|7adeqa|mal3ab|3amood|3amod|3mood|enara|inara')
+  ],[
+   L('garbage|rubbish|trash|litter|نفايات|زباله|قمامه'),
+   L('street|road|piling|pile|collected|overflowing|overflow|dumped|bin|smell|smells|شارع|طريق|رصيف|حاويه|تتراكم|متراكمه|رائحه|ريحه')
+  ]]},
+ careers:{
+  any:L('interview|cv|my resume|a resume|your resume|the resume|update resume|cover letter|job offer|offer letter|new job|first day at work|first day of work|my first job|career|job hunting|job search|job application|مقابله|مقابله عمل|مقابله وظيفيه|سيره ذاتيه|سي في|وظيفه جديده|عرض وظيفي|عرض عمل|ابحث عن وظيفه|ابحث عن عمل|التقديم على وظيفه|moqabala|muqabala|moqabalah|muqabalah|siera zatiya|seera zatiya|wazifa jdeeda')}
+};
+const hit=(t,r)=>r.any.some(x=>x.test(t))||(r.pairs||[]).some(p=>p.every(g=>g.some(x=>x.test(t))));
+const MAPS=/https?:\/\/(?:maps\.app\.goo\.gl|goo\.gl\/maps|(?:www\.|maps\.)?google\.[a-z.]+\/maps|maps\.apple\.com)\S*/gi;
+const LINKISH=/(?:https?:\/\/|www\.)\S|(?:^|[\s(:،])[a-z0-9-]+(?:\.[a-z0-9-]+)*(?:\.(?:com|net|org|ae|cc|top|xyz|info|app|link|site|online|shop|live|vip|club|biz)(?![a-z0-9])|\.(?:me|ly|co|io)\/)/i;
+const MOBILE=/(?:\+|00)971[\s-]?5\d|(?:^|\D)05\d[\s-]?\d{3}[\s-]?\d{4}(?!\d)/;
+const HOWTO=/^\s*(?:how (?:do|can|to|much)|where (?:do|can|is)|كيف|شلون|وين|كم )/i;
+const ASKED=/^\s*(?:how|what|when|where|why|who|which|is|are|can|could|do|does|did|will|would|should)\b|^\s*(?:كيف|شلون|وين|اين|أين|كم|متى|ليش|لماذا|هل|شو|ماذا|ما |منو|انا|أنا|عندي|ابي|أبي|ابغي|أبغي|ودي)/i;
+const YOURS=/(?:^|[.,:!\n]\s*)your /i;
+const DEAR=/^\s*dear (?:customer|client|user|valued|parents?|member|subscriber|resident|applicant|guest|tenant|winner|card ?holder|account holder)\b/i;
+const AR_YOU=/(?:^|\s)(?:عزيزي|عزيزتي|عزيزنا)\s|(?:^|\s)[وفبل]?(?:حسابك|بطاقتك|شحنتك|طردك|طلبك|فاتورتك|رصيدك|موعدك|بياناتك|هويتك|مركبتك|رقمك|اشتراكك|مخالفتك|جائزتك|جايزتك|مكافآتك|نقاطك)(?=$|[\s.,،:!؟])/;
+const dig=s=>String(s||'').replace(/[٠-٩۰-۹]/g,c=>String(c.charCodeAt(0)&15));
+function pasted(raw){   
+ const s=dig(raw).replace(MAPS,' ');
+ if(!HOWTO.test(s)&&(LINKISH.test(s)||MOBILE.test(s)))return 2;
+ return !ASKED.test(s)&&(YOURS.test(s)||DEAR.test(s)||AR_YOU.test(s))?1:0;
+}
+function pick(raw){
+ const t=' '+norm(raw)+' ',sign=pasted(raw);
+ if(sign===2||hit(t,RULES.message))return 'message';
+ const found=['wages','rent','repairs','careers'].filter(k=>hit(t,RULES[k]));
+ return found.length===1?found[0]:sign?'message':'answers';
+}
+/*ROUTER-END*/
+/*CODE-START*/
+const AG=['answers','message','wages','rent','repairs','careers'];
+const chk=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return (h%1679616).toString(36).toUpperCase().padStart(4,'0')};
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n|0));
+function makeCode(counts,lang,device){
+ const p=AG.map(k=>{const c=(counts&&counts[k])||[0,0],t=clamp(c[0],0,99);return t+'.'+clamp(c[1],0,t)}).join('-');
+ const body='UA1-'+p+'-'+(lang==='ar'?'A':'E')+(device==='phone'?'P':'C');
+ return body+'-'+chk(body);
+}
+const CODE_RE=/(^|[^A-Z0-9])(UA1(?:-\d{1,2}\.\d{1,2}){6}-[EA][PC]-[0-9A-Z]{4})(?![A-Z0-9])/gi;
+const NOTE_RE=/^\s*(?:Note|ملاحظة)\s*[:：]\s*(.+?)\s*$/i;
+function readCodes(text){
+ const s=String(text||'').replace(/[‐-―−]/g,'-'),out=[];let m;
+ CODE_RE.lastIndex=0;
+ while((m=CODE_RE.exec(s))){
+  const code=m[2].toUpperCase(),f=code.split('-'),counts={};let ok=chk(code.slice(0,-5))===f[8];
+  AG.forEach((k,i)=>{const [t,h]=f[i+1].split('.').map(Number);if(h>t)ok=false;counts[k]=[t,h]});
+  if(!ok)continue;
+  const lines=s.slice(0,m.index+m[1].length).split(/\r\n|\r|\n/),own=lines.pop().trim(),nm=own===''&&lines.length?NOTE_RE.exec(lines[lines.length-1]):null;
+  out.push({counts,lang:f[7][0]==='A'?'ar':'en',device:f[7][1]==='P'?'phone':'computer',note:nm?nm[1]:''});
+ }
+ return out;
+}
+/*CODE-END*/
+const isAr=()=>root.lang==='ar';
+const nameOf=a=>isAr()?a.ar:a.en;
+const tiles=[...document.querySelectorAll('.agent')];
+const keyOf=link=>Object.keys(AGENTS).find(k=>link.getAttribute('href')===AGENTS[k].path);
+const tileOf=key=>tiles.find(l=>keyOf(l)===key);
+const coarse=()=>window.matchMedia&&matchMedia('(pointer:coarse)').matches;
+
+const route=document.getElementById('route'),hint=document.getElementById('hint');
+let said='';
+function showRoute(){
+ const t=Q.value.trim(),key=t?pick(t):'';
+ tiles.forEach(l=>l.classList.toggle('match',!!key&&keyOf(l)===key));
+ hint.hidden=!!key;
+ const sig=key+'|'+root.lang;if(sig===said)return;said=sig;
+ route.textContent='';if(!key)return;
+ const b=document.createElement('b');b.textContent=nameOf(AGENTS[key]);
+ if(isAr())route.append(b,' سيساعدك.');else route.append(b,' will help.');
+}
+function grow(){if(!Q.value){Q.style.height='';return}Q.style.height='auto';Q.style.height=Math.min(Q.scrollHeight,148)+'px'}
+Q.addEventListener('input',()=>{grow();showRoute()});
+window.addEventListener('resize',grow);
+
+const dlg=document.getElementById('view'),vbody=document.getElementById('viewBody'),full=document.getElementById('viewFull'),vback=document.getElementById('viewBack');
+let cur=null,opens=0,backKey=null,fullText='';
+try{localStorage.removeItem('uaeagents-pass')}catch(e){}
+full.addEventListener('click',()=>{if(!fullText||!cur)return;try{localStorage.setItem('uaeagents-pass',JSON.stringify({p:AGENTS[cur].path,q:fullText,at:Date.now()}))}catch(e){}});
+const slugOf=a=>a.path.replace(/\/$/,'');
+function keyFromHash(){let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}return Object.keys(AGENTS).find(k=>slugOf(AGENTS[k])===h)||null}
+function paintName(){
+ if(!cur)return;const a=AGENTS[cur],p=document.createElement('span'),o=document.createElement('span');
+ p.textContent=nameOf(a);p.lang=isAr()?'ar':'en';o.className='o';o.textContent=isAr()?a.en:a.ar;o.lang=isAr()?'en':'ar';
+ {const vn=document.getElementById('viewName');vn.textContent='';vn.append(p,o)}
+}
+function show(key,t,fromHistory,from){
+ const a=AGENTS[key];if(!a)return;
+ cur=key;opens++;tVisit(key);backKey=from&&AGENTS[from]&&from!==key?from:null;vback.hidden=!backKey;
+ rec('agent',{a:key,via:backKey?'from '+backKey:fromHistory?'back or link':t?'question':'tile'});
+ const ico=tileOf(key).querySelector('.ico');
+ {const vi=document.getElementById('viewIco');vi.textContent='';vi.append(ico.cloneNode(true))}
+ {const li=document.getElementById('loadIco');li.textContent='';li.append(ico.cloneNode(true))}
+ paintName();
+ recDetach();const old=document.getElementById('frame');if(old)old.remove();
+ const f=document.createElement('iframe');f.id='frame';f.title=nameOf(a);
+ const hq=t?'#q='+encodeURIComponent(t):'';
+ f.src=a.path+'?embed=1&lang='+root.lang+hq;   
+ const n=opens,ready=()=>{if(opens===n)vbody.classList.remove('loading')};
+ vbody.classList.add('loading');f.addEventListener('load',ready,{once:true});setTimeout(ready,8000);
+ if(REC)try{   
+  const typed=!!t&&recText(t,key).kind==='question';let first=true;
+  f.addEventListener('load',()=>{if(document.getElementById('frame')===f){recHook(f,key,first?t:'',first&&typed);first=false}});
+ }catch(e){}
+ vbody.append(f);
+ full.href=a.path+'?lang='+root.lang;fullText=t||'';
+ full.hidden=!!REC;  
+ if(!dlg.open){dlg.showModal();root.classList.add('locked')}
+ if(!fromHistory){const h='#'+slugOf(a);if(location.hash!==h)history.pushState({sheet:key},'',h)}
+}
+function cleanup(){recDetach();root.classList.remove('locked');backKey=null;vback.hidden=true;const f=document.getElementById('frame');if(f)f.remove();cur=null;tEnd()}
+function closeSheet(){if(dlg.open)dlg.close();cleanup()}
+function requestClose(){
+ if(history.state&&history.state.sheet){
+  const n=opens;history.back();
+  setTimeout(()=>{if(dlg.open&&opens===n){history.replaceState(null,'',location.pathname+location.search);closeSheet()}},500);
+ }else{
+  if(location.hash)history.replaceState(null,'',location.pathname+location.search);
+  closeSheet();
+ }
+}
+dlg.addEventListener('cancel',e=>{e.preventDefault();requestClose()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)requestClose()});
+dlg.addEventListener('close',()=>{if(dlg.open||cur===null)return;cleanup();if(history.state&&history.state.sheet)history.back()});
+document.getElementById('viewClose').addEventListener('click',requestClose);
+vback.addEventListener('click',()=>{const k=backKey;if(!k)return;if(history.state&&history.state.sheet){const n=opens;history.back();setTimeout(()=>{if(opens===n&&dlg.open&&cur!==k)show(k,'',true)},400)}else show(k,'',true)});
+window.addEventListener('message',ev=>{
+ const f=document.getElementById('frame');if(!f||ev.source!==f.contentWindow||ev.origin!==location.origin)return;
+ const d=ev.data;if(!d||d.type!=='uae-open-agent'||typeof d.agent!=='string'||!AGENTS[d.agent]||d.agent===cur)return;
+ show(d.agent,'',false,cur);
+});
+window.addEventListener('popstate',()=>{const k=keyFromHash();if(k){if(!dlg.open||cur!==k)show(k,'',true)}else if(dlg.open)closeSheet()});
+
+const form=document.getElementById('ask');
+form.addEventListener('submit',e=>{e.preventDefault();const t=Q.value.trim();if(!t){Q.focus();return}if(coarse())Q.blur();const k=pick(t);recAsk(t,k,'typed');show(k,t)});
+Q.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(form.requestSubmit)form.requestSubmit();else form.dispatchEvent(new Event('submit',{cancelable:true}))}});
+tiles.forEach(link=>link.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;const k=keyOf(link);if(!k)return;e.preventDefault();const t=Q.value.trim();if(t)recAsk(t,k,'tile');show(k,t)}));
+const EX={en:['How do I renew my Emirates ID?','Dear customer, your bank card has been suspended. Update your details now: short.example/3xVrfy'],
+ ar:['كيف أجدد بطاقة الهوية الإماراتية؟','عزيزي العميل، تم تعليق بطاقتك البنكية. حدّث بياناتك الآن عبر الرابط short.example/3xVrfy']};
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{const t=EX[isAr()?'ar':'en'][+b.dataset.ex];recBox.pasted=true;if(coarse())Q.blur();show(pick(t),t);Q.value='';Q.dispatchEvent(new Event('input',{bubbles:true}))}));
+document.querySelector('.ex').hidden=false;
+
+const TEST=(function(){let on=false;try{on=new URLSearchParams(location.search).get('test')==='1';if(on)sessionStorage.setItem('uaeagents-test','1');else on=sessionStorage.getItem('uaeagents-test')==='1'}catch(e){}return on})();
+const TX={
+ en:{q:'Did {n} help?',yes:'Yes',no:'No',send:'Send my result',note:'Anything confusing?',wa:'Send on WhatsApp',copy:'Copy',copied:'Copied',close:'Close',line:'UAE Agents test. Tried: {a}. Helped: {h}.',tag:'Note: ',rec:'Test mode: the owner sees typed questions and results, never pasted text. “Send to AI” sends the text shown to an AI service.'},
+ ar:{q:'هل ساعدك {n}؟',yes:'نعم',no:'لا',send:'أرسل نتيجتي',note:'أي شيء غير واضح؟',wa:'أرسل عبر واتساب',copy:'نسخ',copied:'تم النسخ',close:'إغلاق',line:'تجربة وكلاء الإمارات. جرّبت: {a}. ساعد: {h}.',tag:'ملاحظة: ',rec:'وضع التجربة: صاحب المشروع يشوف أسئلتك المكتوبة ونتايجك، مو اللي تلصقه. «أرسل إلى الذكاء الاصطناعي» يرسل النص المعروض لذكاء اصطناعي.'}
+};
+const tx=()=>TX[isAr()?'ar':'en'];
+let store={c:{}},visit=null,pending=null,tBar,tPill,tSheet,tNote;
+const tel=id=>document.getElementById(id);
+const tSave=()=>{try{localStorage.setItem('uaeagents-test',JSON.stringify(store))}catch(e){}};
+const tCount=()=>{let a=0,h=0;AG.forEach(k=>{const c=store.c[k]||[0,0];if(c[0]>0)a++;if(c[1]>0)h++});return {a,h}};
+const tDevice=()=>coarse()?'phone':'computer';
+/*REC-START*/
+const REC_URL='https://ntfy.sh/pxz3zpxfgp6uud5ocs5oliuvheimva3cbh2aihth';
+const REC_KEY='MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAl+GOXexMo/P/tLOWZgZOVgo1SkaKqFe0pdSRYKP6/KjJs2FQNU1B8+uol7SVghFJodABhJBIuxpo7ErZNYBTIjo26JH/LjNmpJSpcaEAShXGbo76nKXUs7J7tOe9mOnuJm4Skk38CeCyM7bbcfOi0lGNusI0gQQDd3ZDCP8JiiaNpgNS7t410ki783JUgekyl7JPylh40Uh/RfNUs6tRCqo9TZvXHP/w0AXqnkfUFT/dmJ6QxRKTPGYBuWd5D/3eDEA+v5NUUiurQSZkmhVZrjXFoZVZZNEae52snK45SO5kma0ezunr/Ea1+3MahwM5vgXSSzXEhs18El/L1PRLMwIDAQAB';
+const recScrub=s=>dig(s).replace(/[^\s@]+@[^\s@]+/g,'[email]').replace(/\d[\d\s-]{5,}\d/g,'#').replace(/\s+/g,' ').trim();
+function recWatch(box,st){
+ let before=box.value.length;st.pasted=before>0;
+ const mark=()=>{st.pasted=true};
+ const input=e=>{
+  const n=box.value.length,ty=e&&typeof e.inputType==='string'?e.inputType:'',add=e&&typeof e.data==='string'?e.data.length:0;
+  if(!n)st.pasted=false;
+  else if(n-before>=16||add>=16||/^(?:insertFrom(?:Paste|PasteAsQuotation|Drop|Yank)|history(?:Undo|Redo))$/.test(ty))st.pasted=true;
+  before=n;
+ };
+ box.addEventListener('paste',mark);box.addEventListener('drop',mark);box.addEventListener('input',input);
+ return ()=>{box.removeEventListener('paste',mark);box.removeEventListener('drop',mark);box.removeEventListener('input',input)};
+}
+const recBox={pasted:false};   
+function recText(raw,agent,st){
+ const s=String(raw||'').trim();
+ if(agent==='message'||(st||recBox).pasted||pasted(s))return {kind:'message',len:s.length};
+ return {kind:'question',text:recScrub(s).slice(0,300)};
+}
+const REC_CLOSEST=['Closest answer we have','أقرب جواب لدينا'];
+const recTxt=el=>el?String(el.textContent||'').replace(/\s+/g,' ').trim():'';
+function recShown(body){
+ if(!body||body.querySelector('.spin'))return null;
+ const el=body.querySelector('h3.atitle,.partsbox,.gapcard,.answer.tblans,p.warn');if(!el)return null;
+ const has=(x,c)=>!!x&&!!x.classList&&x.classList.contains(c);
+ const pills=b=>has(b,'badges')?Array.prototype.slice.call(b.querySelectorAll('.pill')):[];
+ const o={a:'answers'};
+ if(has(el,'atitle')){
+  const ps=pills(el.nextElementSibling),btn=body.querySelector('[data-act][data-eid]');
+  o.form='entry';o.title=recTxt(el);o.id=btn?String(btn.getAttribute('data-eid')||''):'';o.shown=ps.map(recTxt).join(' · ');
+  o.mark=ps.some(p=>REC_CLOSEST.indexOf(recTxt(p))>=0)?'closest':ps.some(p=>has(p,'ok'))?'tick':ps.some(p=>has(p,'bad'))?'partly':'other';
+ }else if(has(el,'partsbox')){
+  const li=el.querySelectorAll('li.part');let none=0;
+  for(let i=0;i<li.length;i++)if(Array.prototype.some.call(li[i].children,c=>has(c,'pill')))none++;
+  o.form='parts';o.mark='parts';o.title=recTxt(el.querySelector('h3'));o.parts=li.length;o.none=none;
+ }else if(has(el,'gapcard')){o.form='gap';o.mark='none';o.title=recTxt(el.querySelector('h3'))}
+ else if(has(el,'tblans')){
+  const ps=pills(el.querySelector('.badges'));
+  o.form='table';o.title=recTxt(el.querySelector('.tblline'));o.shown=ps.map(recTxt).join(' · ');o.mark=ps.some(p=>has(p,'ok'))?'tick':'partly';
+ }else{o.form='other';o.mark='other';o.title=recTxt(el)}
+ o.title=String(o.title||'').slice(0,200);if(o.shown!==undefined)o.shown=o.shown.slice(0,160);if(o.id!==undefined)o.id=o.id.slice(0,80);
+ return o;
+}
+function recLevel(res){
+ const h=res&&res.querySelector('h2.status');if(!h)return '';
+ if(res.querySelector('#reportBtn'))return 'strong';
+ const p=h.querySelector('.sym path'),d=p?String(p.getAttribute('d')||''):'';
+ return d.indexOf('M6.5 12.5')===0?'calm':'middle';
+}
+function recB64(u8){let s='';for(let i=0;i<u8.length;i+=4096)s+=String.fromCharCode.apply(null,Array.prototype.slice.call(u8,i,i+4096));return btoa(s)}
+function recUnb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function recSeal(obj,keyB64){
+ const C=crypto.subtle,raw=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12));
+ const data=new TextEncoder().encode(JSON.stringify(obj));
+ return Promise.all([
+  C.importKey('spki',recUnb64(keyB64),{name:'RSA-OAEP',hash:'SHA-256'},false,['encrypt']).then(pub=>C.encrypt({name:'RSA-OAEP'},pub,raw)),
+  C.importKey('raw',raw,{name:'AES-GCM'},false,['encrypt']).then(k=>C.encrypt({name:'AES-GCM',iv:iv},k,data))
+ ]).then(r=>{
+  const w=new Uint8Array(r[0]),c=new Uint8Array(r[1]),out=new Uint8Array(w.length+iv.length+c.length);
+  out.set(w,0);out.set(iv,w.length);out.set(c,w.length+iv.length);return recB64(out);
+ });
+}
+/*REC-END*/
+const REC=(function(){
+ if(!TEST)return null;
+ try{
+  if(new URLSearchParams(location.search).get('test')!=='1')return null;
+  if(!window.crypto||!crypto.subtle||!crypto.getRandomValues||!window.fetch||!window.TextEncoder||!window.Promise||!window.btoa)return null;
+  const rnd=()=>{const a='abcdefghijklmnopqrstuvwxyz0123456789',b=crypto.getRandomValues(new Uint8Array(12));let s='';for(let i=0;i<b.length;i++)s+=a[b[i]%36];return s};
+  let sid='',seq=0;
+  try{sid=sessionStorage.getItem('uaeagents-sid')||'';seq=parseInt(sessionStorage.getItem('uaeagents-seq'),10)||0}catch(e){}
+  if(!/^[a-z0-9-]{8,40}$/.test(sid)){sid=rnd();seq=0;try{sessionStorage.setItem('uaeagents-sid',sid)}catch(e){}}
+  return {sid:sid,seq:seq,chain:Promise.resolve(),last:''};
+ }catch(e){return null}
+})();
+if(REC)try{recWatch(Q,recBox)}catch(e){recBox.pasted=true}
+function rec(ev,data){
+ if(!REC)return;
+ try{
+  const r={v:1,s:REC.sid,n:++REC.seq,t:Date.now(),e:ev,l:isAr()?'ar':'en',d:tDevice()};
+  Object.keys(data||{}).forEach(k=>{r[k]=data[k]});
+  try{sessionStorage.setItem('uaeagents-seq',String(REC.seq))}catch(e){}
+  const post=body=>new Promise(done=>{
+   const tm=setTimeout(done,10000);
+   const opt={method:'POST',body:body,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'};
+   if(body.length<60000)opt.keepalive=true;
+   let p;try{p=fetch(REC_URL,opt)}catch(e){clearTimeout(tm);done();return}
+   p.then(()=>{clearTimeout(tm);done()},()=>{clearTimeout(tm);done()});
+  });
+  REC.chain=REC.chain.then(()=>recSeal(r,REC_KEY)).then(post).catch(()=>{});
+ }catch(e){}
+}
+function recAsk(t,k,via){if(REC)try{const x=recText(t,k);x.a=k;x.via=via;rec('ask',x)}catch(e){}}
+function recResult(how){
+ if(!REC)return;
+ try{
+  const c=tCount(),note=recScrub(tNote.value.replace(/UA1/gi,'')).slice(0,200),code=makeCode(store.c,root.lang,tDevice()),sig=note+'|'+code;
+  if(sig===REC.last)return;REC.last=sig;
+  rec('result',{note:note,code:code,tried:c.a,helped:c.h,how:how});
+ }catch(e){}
+}
+let recOff=null;
+function recDetach(){const f=recOff;recOff=null;if(f)try{f()}catch(e){}}
+function recHook(f,key,passed,typed){
+ recDetach();
+ if(!REC||(key!=='answers'&&key!=='message'))return;
+ const offs=[];let live=true;
+ const off=()=>{live=false;for(let i=offs.length-1;i>=0;i--)try{offs[i]()}catch(e){}offs.length=0};
+ const safe=fn=>function(e){if(live)try{fn(e)}catch(x){}};
+ const on=(t,ev,fn)=>{const g=safe(fn);t.addEventListener(ev,g,true);offs.push(()=>t.removeEventListener(ev,g,true))};
+ const timers=[],later=(fn,ms)=>{const id=setTimeout(safe(fn),ms);timers.push(id);return id};
+ offs.push(()=>{timers.forEach(clearTimeout)});
+ try{
+  const w=f.contentWindow,doc=f.contentDocument,path=AGENTS[key].path;
+  if(!w||!doc||!w.MutationObserver||String(w.location.pathname).slice(-path.length)!==path)return;
+  const watch=(node,fn,opt)=>{const mo=new w.MutationObserver(safe(fn));mo.observe(node,opt);offs.push(()=>mo.disconnect())};
+  if(key==='answers'){
+   const q=doc.getElementById('q'),body=doc.getElementById('runBody');if(!q||!body)return;
+   const st={pasted:true},p0=String(passed||'').trim();
+   offs.push(recWatch(q,st));
+   if(p0)st.pasted=!(typed&&q.value.trim()===p0);   
+   let last=p0,waiting=false,changed=false,quiet=0,giveUp=0;
+   const settle=()=>{if(!waiting||!changed)return;const o=recShown(body);if(!o)return;waiting=false;rec('answer',o)};
+   const expect=()=>{waiting=true;changed=false;clearTimeout(giveUp);giveUp=later(()=>{waiting=false},60000)};
+   watch(body,()=>{if(!waiting)return;changed=true;clearTimeout(quiet);quiet=later(settle,400)},{childList:true,subtree:true,characterData:true});
+   const asked=(raw,via,lib)=>{
+    const s=String(raw||'').trim();if(!s||s===last)return;last=s;
+    const x=lib?{kind:'question',text:recScrub(s).slice(0,300)}:recText(s,'answers',st);x.a='answers';x.via=via;
+    rec('ask',x);
+    if(x.kind==='question')expect();else{waiting=false;clearTimeout(giveUp)}
+   };
+   on(doc,'keydown',e=>{if(e.target===q&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing)asked(q.value,'inside')});
+   on(doc,'submit',e=>{if(e.target&&e.target.id==='askForm')asked(q.value,'inside')});
+   on(doc,'click',e=>{const c=e.target&&e.target.closest?e.target.closest('[data-chip]'):null;if(c)later(()=>{asked(q.value,'chip',true)},0)});
+   const aiDone={};
+   watch(body,()=>{const b=doc.getElementById('aiBox');if(!b)return;const g=k=>String(b.getAttribute('data-ai'+k)||''),st=g(''),run=g('-r')+'|'+g('-n')+'|',ms=Math.max(0,parseInt(g('-ms'),10)||0);
+    const x=st==='wait'?{step:'ask'}:st==='done'?{step:'answer',ms:ms}:st==='fail'?{step:'fail',ms:ms,err:g('-err').slice(0,20)}:st==='stop'?{step:'stop',ms:ms}:null;
+    if(x&&!aiDone[run+x.step]){aiDone[run+x.step]=1;x.a='answers';rec('ai',x)}
+    const h=g('-help');if(h&&!aiDone[run+'help']){aiDone[run+'help']=1;rec('ai',{a:'answers',step:'help',yes:h==='yes'})}
+   },{subtree:true,attributes:true,attributeFilter:['data-ai','data-ai-help']});
+   if(p0&&typed){expect();if(recShown(body)){changed=true;settle()}}   
+  }else{
+   const box=doc.getElementById('msg'),res=doc.getElementById('result');if(!box||!res)return;
+   let want=-1,until=0;
+   const trig=()=>{want=box.value.trim().length;until=Date.now()+3000};   
+   on(doc,'click',e=>{if(e.target&&e.target.closest&&e.target.closest('#checkBtn'))trig()});
+   on(doc,'keydown',e=>{const id=e.target&&e.target.id;if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&(id==='msg'||id==='sender'))trig()});
+   watch(res,()=>{if(want<0)return;if(Date.now()>until){want=-1;return}const lv=recLevel(res);if(!lv)return;const n=want;want=-1;rec('check',{a:'message',len:n,level:lv})},{childList:true});
+  }
+  recOff=off;
+ }catch(e){}
+ finally{if(recOff!==off)off()}   
+}
+function tVisit(key){if(TEST){visit={key,at:Date.now()};pending=null;tPaint()}}
+function tEnd(){const v=visit;visit=null;if(TEST&&v&&Date.now()-v.at>=15000){pending=v.key;tPaint()}}
+function tAnswer(yes){
+ const k=pending;if(!k)return;
+ const c=store.c[k]=store.c[k]||[0,0];c[0]=Math.min(99,c[0]+1);if(yes)c[1]=Math.min(c[0],c[1]+1);
+ rec('help',{a:k,yes:!!yes});
+ tSave();pending=null;tPaint();tPill.focus();
+}
+function tMessage(){
+ const {a,h}=tCount(),n=tNote.value.replace(/UA1/gi,'').replace(/\s+/g,' ').trim().slice(0,200),D=tx();
+ const lines=[D.line.replace('{a}',a).replace('{h}',h)];
+ if(n)lines.push(D.tag+n);
+ lines.push(makeCode(store.c,root.lang,tDevice()));
+ return lines;
+}
+const sumText=n=>isAr()?(n===1?'جرّبت مساعدًا واحدًا':n===2?'جرّبت مساعدَين':'جرّبت '+n+(n<=10?' مساعدين':' مساعدًا')):'You tried '+n+(n===1?' helper':' helpers');
+function tPaint(){
+ if(!TEST||!tBar)return;
+ const D=tx(),n=tCount().a;
+ if(tel('tNotice'))tel('tNotice').textContent=D.rec;
+ tel('tqText').textContent=pending?D.q.replace('{n}',nameOf(AGENTS[pending])):'';
+ tel('tqYes').textContent=D.yes;tel('tqNo').textContent=D.no;
+ tBar.hidden=!pending;tPill.hidden=!!pending||!n;tPill.textContent=D.send;
+ document.body.classList.toggle('tpad',!!pending||!!n);
+ tel('tsTitle').textContent=D.send;tel('tsClose').setAttribute('aria-label',D.close);
+ tel('tsSum').textContent=sumText(n);tel('tsNoteL').textContent=D.note;
+ tel('tsWa').textContent=D.wa;tel('tsCopy').textContent=D.copy;
+ const box=tel('tsMsg'),ls=tMessage();box.textContent='';
+ ls.forEach((t,i)=>{const d=document.createElement('div');d.textContent=t;if(i===ls.length-1){d.className='code';d.dir='ltr'}else d.dir='auto';box.append(d)});
+}
+async function tCopy(text){
+ try{await navigator.clipboard.writeText(text);return true}catch(e){}
+ try{const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;opacity:0';tSheet.append(t);t.select();const ok=document.execCommand('copy');t.remove();return ok}catch(e){return false}
+}
+if(TEST){
+ try{const o=JSON.parse(localStorage.getItem('uaeagents-test'));if(o&&o.c&&typeof o.c==='object')store=o}catch(e){}
+ const x='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+ tBar=document.createElement('div');tBar.className='tbar';tBar.hidden=true;tBar.setAttribute('role','group');tBar.setAttribute('aria-labelledby','tqText');
+ tBar.innerHTML='<div class="wrap"><p class="tq-t" id="tqText"></p><button class="tbtn main" type="button" id="tqYes"></button><button class="tbtn" type="button" id="tqNo"></button></div>';
+ tPill=document.createElement('button');tPill.className='tbtn main tpill';tPill.type='button';tPill.hidden=true;
+ tSheet=dlgShim(document.createElement('dialog'));tSheet.id='tsheet';tSheet.setAttribute('aria-labelledby','tsTitle');
+ tSheet.innerHTML='<div class="sheet-bar"><h2 class="sheet-name" id="tsTitle"></h2><button class="ibtn" id="tsClose" type="button" autofocus>'+x+'</button></div>'
+  +'<div class="tbody"><p class="tsum" id="tsSum"></p><label class="tl" id="tsNoteL" for="tsNote"></label><textarea id="tsNote" maxlength="200" rows="2" dir="auto"></textarea>'
+  +'<div class="tmsg" id="tsMsg"></div><div class="tact"><button class="tbtn main" type="button" id="tsWa"></button><button class="tbtn link" type="button" id="tsCopy" aria-live="polite"></button></div></div>';
+ document.body.append(tBar,tPill,tSheet);
+ if(REC){const p=document.createElement('p');p.className='tnote';p.id='tNotice';p.setAttribute('role','note');form.append(p)}   
+ tNote=tel('tsNote');
+ tel('tqYes').addEventListener('click',()=>tAnswer(true));
+ tel('tqNo').addEventListener('click',()=>tAnswer(false));
+ tPill.addEventListener('click',()=>{tPaint();tSheet.showModal();root.classList.add('locked')});
+ tNote.addEventListener('input',tPaint);
+ const shut=()=>{if(tSheet.open)tSheet.close()};
+ tel('tsClose').addEventListener('click',shut);
+ tSheet.addEventListener('click',e=>{if(e.target===tSheet)shut()});
+ tSheet.addEventListener('close',()=>{root.classList.remove('locked');recResult('closed')});
+ tel('tsWa').addEventListener('click',async()=>{
+  recResult('shared');
+  const text=tMessage().join('\n');
+  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e&&e.name==='AbortError')return}}
+  window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener');
+ });
+ let t0=0;
+ tel('tsCopy').addEventListener('click',async()=>{
+  recResult('copied');
+  const ok=await tCopy(tMessage().join('\n')),b=tel('tsCopy');if(!ok)return;
+  b.textContent=tx().copied;clearTimeout(t0);t0=setTimeout(()=>{b.textContent=tx().copy},1800);
+ });
+ tPaint();
+}
+
+function set(l){
+ const ar=l==='ar',D=ar?AR:EN;
+ root.lang=ar?'ar':'en';root.dir=ar?'rtl':'ltr';
+ document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=D[e.dataset.t]});
+ document.querySelectorAll('[data-ta]').forEach(e=>{e.setAttribute('aria-label',D[e.dataset.ta])});
+ Q.placeholder=D.ph;
+ const b=document.getElementById('lang');b.textContent=ar?'English':'عربي';b.lang=ar?'en':'ar';
+ try{localStorage.setItem('uaeagents-lang',l)}catch(e){}
+ said='';showRoute();paintName();tPaint();
+}
+let saved=null;try{saved=localStorage.getItem('uaeagents-lang')}catch(e){}
+set(saved||((navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en'));
+rec('open',{});   
+document.getElementById('lang').addEventListener('click',()=>set(isAr()?'en':'ar'));
+window.addEventListener('pageshow',()=>{grow();said='';showRoute()});
+const k0=keyFromHash();if(k0)show(k0,'',true);
+})();
+</script>
+</body>
+</html>

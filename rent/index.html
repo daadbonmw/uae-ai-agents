@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<script>(function(){try{var U=window.URLSearchParams;if(!U)return;var m=/^#q=([\s\S]*)$/.exec(location.hash||""),q=null,h=false;if(m){try{q=decodeURIComponent(m[1])}catch(e){q=m[1]}h=!!q}if(!q)q=new URLSearchParams(location.search).get("q");if(!q&&!/(^|[?&])embed=1(&|$)/.test(location.search.slice(1))){try{var s=localStorage.getItem("uaeagents-pass"),o=s?JSON.parse(s):null;if(o&&(!(Date.now()-o.at<30000)||location.pathname.slice(-String(o.p).length)===o.p))localStorage.removeItem("uaeagents-pass");if(o&&typeof o.q==="string"&&o.q&&Date.now()-o.at<30000&&location.pathname.slice(-String(o.p).length)===o.p){q=o.q;h=true}}catch(e){}}if(h){var W=function(i){var p=new U(i);if(i===location.search&&!p.has("q"))p.append("q",q);return p};W.prototype=U.prototype;window.URLSearchParams=W}function go(){if(window.URLSearchParams!==U)window.URLSearchParams=U;if(m&&history.replaceState){try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}}var b=q&&"mText"?document.getElementById("mText"):null;if(!b)return;b.value=q;b.dispatchEvent(new Event("input",{bubbles:true}));try{b.focus({preventScroll:true})}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1D21" media="(prefers-color-scheme: dark)">
+<title>Masmooh · مسموح</title>
+<meta name="description" content="Is your Dubai rent rise allowed? Check it against the rules, then draft a calm reply you send yourself.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2392722A' d='M12 2a10 10 0 1 1 0 20H2V12A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+<script id="guard">
+
+(function(){var shown=false;
+function fail(){if(shown||window.PAGE_READY)return;shown=true;var el=document.getElementById('bootNote');
+if(!el){el=document.createElement('p');el.id='bootNote';var m=document.getElementById('main')||document.body;if(!m)return;m.insertBefore(el,m.firstChild)}
+el.className='bootnote bootfail';el.setAttribute('role','alert');
+el.innerHTML='<span lang="en" dir="ltr">This page could not start on this phone or browser. On Android: update Chrome and "Android System WebView" from the Play Store. If you opened the link inside another app (like WhatsApp), open it in your phone’s browser instead. On an iPhone: update iOS in Settings, or open the site in another browser.</span>'+
+'<span lang="ar" dir="rtl">تعذّر تشغيل هذه الصفحة على هذا الهاتف أو المتصفح. في أندرويد: حدّث <bdi>Chrome</bdi> و<bdi>Android System WebView</bdi> من متجر <bdi>Play</bdi>. وإذا فتحت الرابط داخل تطبيق آخر (مثل واتساب)، افتحه في متصفح هاتفك بدلًا من ذلك. في الآيفون: حدّث نظام <bdi>iOS</bdi> من الإعدادات، أو افتح الموقع في متصفح آخر.</span>'}
+window.PAGE_BOOT_FAIL=fail;
+if(window.addEventListener){window.addEventListener('error',function(){if(!window.PAGE_READY)setTimeout(function(){if(document.readyState!=='loading')fail()},0)},true);
+document.addEventListener('DOMContentLoaded',function(){if(!window.PAGE_READY)setTimeout(fail,1500)})}
+else{setTimeout(fail,8000)}})();</script>
+<link rel="stylesheet" href="../fonts/rubik.css">
+<style>
+/* Masmooh: the look of the landing page (tools/calm-design.md).
+   Rubik for English and Arabic. Three sizes only: 15px notes, 17px body and controls, 28px title. Weights 400 and 600. */
+:root{
+ --bg:#FFFFFF;--ink:#232528;--muted:#5F646D;--tile:#F7F7F7;--tile-hi:#EDEEF0;--line:#E1E3E5;
+ --brand:#21633E;--on-brand:#FFFFFF;--spot:#B68A35;--tint:#F9F7ED;--focus:#21633E;
+ --gold:#B68A35;--gold-ink:#92722A;--gold-line:#D7BC6D;--band-a:#FFFFFF;--band-b:#FAF3E3;
+ --field:#FFFFFF;--field-ink:#232528;--hint:#66686E;
+ --edge:#85878D; /* field outlines: 3:1 against white and tile (WCAG 1.4.11) */
+ --link:#21633E; /* text links and text buttons; lighter in dark mode so they keep 4.5:1 on tiles */
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+ --bg:#0E0F12;--ink:#F7F7F7;--muted:#9EA2A9;--tile:#1B1D21;--tile-hi:#232528;--line:#3E4046;
+ --brand:#2F663C;--spot:#CBA344;--tint:#2A2417;--focus:#A0D5AB;
+ --gold:#CBA344;--gold-ink:#D7BC6D;--gold-line:#7C5E24;--band-a:#1B1D21;--band-b:#19160E;
+ --field:#0E0F12;--field-ink:#F7F7F7;--hint:#9EA2A9;--edge:#70737C;--link:#6FB97F;color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+ --bg:#0E0F12;--ink:#F7F7F7;--muted:#9EA2A9;--tile:#1B1D21;--tile-hi:#232528;--line:#3E4046;
+ --brand:#2F663C;--spot:#CBA344;--tint:#2A2417;--focus:#A0D5AB;
+ --gold:#CBA344;--gold-ink:#D7BC6D;--gold-line:#7C5E24;--band-a:#1B1D21;--band-b:#19160E;
+ --field:#0E0F12;--field-ink:#F7F7F7;--hint:#9EA2A9;--edge:#70737C;--link:#6FB97F;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+html.locked{overflow:hidden}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 17px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-wrap:break-word}
+h1,h2,h3,p{margin:0}
+h2,h3{font-size:17px;line-height:1.35;font-weight:600}
+b,strong{font-weight:600}
+a{color:var(--link);text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus-visible{outline:none}
+.wrap{max-width:1040px;margin-inline:auto}
+.note{font-size:15px;line-height:22px;color:var(--muted)}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico .s{fill:var(--spot);stroke:none}
+
+/* Brand band: name, title and the main input */
+.top{background:linear-gradient(180deg,var(--band-a),var(--band-b));color:var(--ink);box-shadow:inset 0 4px 0 var(--gold);border-end-start-radius:28px;border-end-end-radius:28px}
+.top .wrap{padding:6px 16px 16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;min-width:0}
+.brand .ico{width:28px;height:28px}
+h1{margin:16px 0;color:var(--gold-ink);font-size:28px;line-height:1.15;font-weight:600}
+h1:focus{outline:none}
+.field{display:flex;align-items:flex-end;gap:6px;min-height:56px;padding:6px;padding-inline-start:20px;border-radius:28px;background:var(--field);color:var(--field-ink);box-shadow:inset 0 0 0 1.5px var(--gold-line)}
+.field textarea{flex:1;min-width:0;height:96px;max-height:320px;margin:0;padding:10px 0;border:0;background:transparent;font-size:17px;line-height:24px;resize:none;overflow-y:auto}
+.field textarea::placeholder{color:var(--hint);opacity:1}
+.go{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:var(--brand);color:#FFFFFF;cursor:pointer}
+.go svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .go svg{transform:scaleX(-1)}
+@supports selector(a:has(b)){.field textarea:focus{outline:none}.field:has(textarea:focus){outline:3px solid var(--focus);outline-offset:2px}}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;margin:8px 4px 0;font-size:15px;line-height:22px}
+.top .tbtn{color:var(--link);font-size:15px}
+.route .soft{color:var(--muted)}
+#exNote:empty{display:none}
+
+/* Content */
+main.wrap{padding:16px 16px 24px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.flow{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tile{background:var(--tile);border-radius:22px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.tile:focus{outline:none}
+.tile>div:empty,.result>div:empty,.note:empty{display:none}
+.tile:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+.head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.head h2{flex:1 1 auto}
+.head h2:focus{outline:none}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tool{min-width:0;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px;border:0;border-radius:22px;background:var(--tile);color:var(--ink);text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tool .ico{width:32px;height:32px}
+.tool b{font-size:15px;line-height:20px;text-align:center}
+.foot-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px;padding:4px}
+
+/* Forms */
+label{display:flex;flex-direction:column;gap:6px;min-width:0;font-weight:400}
+.lab-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+input[type=text],input[type=date],input[type=password],select,textarea{width:100%;max-width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:14px;background:var(--field);color:var(--field-ink);font-size:17px}
+textarea{line-height:1.5;resize:vertical;min-height:96px}
+input[type=date]{min-width:0}
+input::placeholder,textarea::placeholder{color:var(--hint);opacity:1}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media (min-width:560px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+fieldset{margin:0;padding:0;border:0;display:flex;flex-direction:column;gap:2px;min-width:0}
+legend{padding:0;margin-bottom:6px;font-weight:600}
+.opt{display:flex;flex-direction:row;align-items:center;gap:12px;min-height:48px;cursor:pointer}
+.opt label.inl{display:inline;cursor:pointer}
+.brand .ico .a{stroke:var(--ink)}
+.opt input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--brand)}
+.pct{display:inline-flex;align-items:center;gap:8px}
+.pct input{width:84px;min-height:44px;padding:6px 10px;text-align:center}
+.miss input,.miss select{border-style:dashed;border-color:var(--spot)}
+.tag{font-size:15px;color:var(--muted);white-space:nowrap}
+
+/* Buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 22px;border:0;border-radius:26px;background:var(--brand);color:#FFFFFF;font-weight:600;line-height:1.2;text-align:center;cursor:pointer;text-decoration:none}
+.tbtn{display:inline-flex;flex-direction:row;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 2px;border:0;background:none;color:var(--link);font-weight:600;line-height:1.3;cursor:pointer;text-align:start;text-decoration:none}
+.tbtn svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[dir=rtl] .tbtn .flip{transform:scaleX(-1)}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.err{font-size:15px;line-height:22px;color:var(--ink);font-weight:600}
+.err:empty,.ok:empty{display:none}
+.ok{font-size:15px;line-height:22px;color:var(--muted)}
+
+/* Results */
+.result{display:flex;flex-direction:column;gap:14px;min-width:0}
+.result:focus{outline:none}
+.result:focus-visible{outline:3px solid var(--focus);outline-offset:4px;border-radius:12px}
+.status{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;max-width:100%;padding:8px 16px 8px 8px;border-radius:24px;background:var(--tint);color:var(--ink);font-weight:600}
+[dir=rtl] .status{padding:8px 8px 8px 16px}
+.sym{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);color:var(--ink);flex:none}
+.sym svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.who{font-size:15px;color:var(--muted)}
+.warn{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--tint);font-size:15px;line-height:22px}
+.warn .sym{width:24px;height:24px}
+.out{background:var(--field);min-height:220px}
+details.more>summary{display:inline-flex;align-items:center;gap:6px;min-height:44px;list-style:none;color:var(--link);font-weight:600;cursor:pointer}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary h3{display:inline;font-size:17px}
+details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 4px 4px}
+details.more[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.more-body{display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start}
+.list .sym{width:28px;height:28px;background:var(--tile)}
+.srcs{display:flex;flex-wrap:wrap;gap:0 14px}
+.src{display:inline-flex;align-items:center;min-height:44px;min-width:44px;font-size:15px}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:22px}
+.steps li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px}
+.list li.plain,.steps li.plain{display:block}
+.dates li.plain{display:block;padding:0;background:none}
+.tile .sec{background:var(--bg)}
+.steps .k{color:var(--muted)}
+.sums{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sums li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sums li:last-child{border-bottom:0}
+.sums b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{font-weight:600}
+.dates{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.dates li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border-radius:18px;background:var(--bg)}
+.dates .d{font-weight:600;text-align:center;line-height:1.2}
+.dates .d span{display:block;font-size:15px;font-weight:400;color:var(--muted)}
+.dates li.past{background:transparent;box-shadow:inset 0 0 0 1.5px var(--edge)}
+.sheet-body .dates li:not(.past):not(.plain){background:var(--tile)}
+.sec{display:flex;flex-direction:column;gap:10px;padding:16px;border-radius:22px;background:var(--tile)}
+.exlist{display:flex;flex-direction:column;gap:8px}
+.exlist button{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;padding:12px 16px;border:0;border-radius:18px;background:var(--tile);color:var(--ink);text-align:start;cursor:pointer}
+.exlist button[aria-pressed="true"]{background:var(--tint);box-shadow:inset 0 0 0 2px var(--spot)}
+
+/* Slide-up sheets (full screen on phones, side sheet on desktop), as on the landing page */
+dialog.sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
+dialog.sheet.short{height:auto;max-height:calc(100dvh - 10px)}
+dialog.sheet[open]{display:flex;flex-direction:column}
+dialog.sheet::backdrop{background:rgba(14,15,18,.5)}
+.sheet-bar{flex:none;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px;padding-inline-start:16px;border-bottom:1px solid var(--line)}
+.sheet-bar h2{flex:1;min-width:0}
+.sheet-bar h2:focus{outline:none}
+.ibtn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);cursor:pointer}
+.ibtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.sheet-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 28px;display:flex;flex-direction:column;gap:14px}
+.sheet-body>.tile{padding:0;background:none;border-radius:0}
+
+@media (hover:hover){
+ .tool:hover,.exlist button:hover{background:var(--tile-hi)}
+ .ibtn:hover{background:var(--tile)}
+ .tbtn:hover{text-decoration:underline}
+}
+@media (prefers-reduced-motion:no-preference){
+ .tool{transition:transform .18s cubic-bezier(.3,.7,.4,1),background-color .18s}
+ .tool:active{transform:scale(.965)}
+ .go,.ibtn,.btn{transition:transform .15s,background-color .15s}
+ .go:active,.ibtn:active,.btn:active{transform:scale(.96)}
+ dialog.sheet[open]{animation:sheet .34s cubic-bezier(.2,.85,.25,1)}
+ dialog.sheet[open]::backdrop{animation:fade .24s ease-out}
+ .flash{animation:fl 1.2s ease-out}
+ @keyframes sheet{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes fade{from{opacity:0}to{opacity:1}}
+ @keyframes fl{from{box-shadow:0 0 0 4px var(--spot)}to{box-shadow:0 0 0 0 transparent}}
+}
+
+/* Desktop */
+@media (min-width:760px){
+ .top{border-end-start-radius:40px;border-end-end-radius:40px}
+ .top .wrap{padding:12px 32px 24px}
+ h1{margin:28px 0 20px}
+ .ask{max-width:680px}
+ main.wrap{padding:28px 32px 40px}
+ .tile{padding:24px}
+ .btn{width:auto;align-self:flex-start;min-width:200px}
+ .sheet-body .btn{align-self:stretch;width:100%}
+ dialog.sheet,dialog.sheet.short{inset-block:0;inset-inline-start:auto;inset-inline-end:0;width:min(560px,100vw);height:100vh;height:100dvh;max-height:none;border-radius:0;border-start-start-radius:24px;border-end-start-radius:24px}
+}
+@media (min-width:760px) and (prefers-reduced-motion:no-preference){
+ dialog.sheet[open]{animation-name:side}
+ [dir=rtl] dialog.sheet[open]{animation-name:side-rtl}
+ @keyframes side{from{transform:translateX(48px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes side-rtl{from{transform:translateX(-48px);opacity:.3}to{transform:none;opacity:1}}
+}
+@media (min-width:980px){
+ .layout{max-width:720px}
+}
+@media (max-width:359px){.tool{padding:12px}}
+
+/* Embedded in the landing page's sheet: no masthead, menu or footer, tighter top */
+.embed .bar{display:none!important}
+.embed .top{border-radius:0 0 24px 24px}
+.embed .top .wrap{padding-top:4px}
+.embed h1{margin:8px 0 12px}
+/* "Loading" line, and the could-not-start note the guard script writes into it */
+.bootnote{margin:16px 0;padding:12px 16px;color:var(--muted);font-size:15px;line-height:1.5}
+.bootnote span{display:block}
+.bootnote span+span{margin-top:6px}
+.bootfail{color:var(--ink);background:var(--tile);border:1px solid var(--line);border-radius:12px}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <span class="brand"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 24 21 11l16 13M10 20v18h22V20M17.5 38v-9h7v9"/><circle class="s" cx="37" cy="12" r="7"/><path class="a" d="M37 15.5v-7M33.8 11.7 37 8.5l3.2 3.2"/></svg><span data-t="brand">Masmooh</span></span>
+   <button type="button" class="tbtn" id="langBtn" lang="ar">عربي</button>
+  </div>
+  <h1 id="h-s1" tabindex="-1" data-t="h1">Is your rent rise allowed?</h1>
+  <p class="route"><span class="soft" data-t="dubaiOnly">Dubai only. Paste your landlord’s message to check the rise and write a reply.</span></p>
+  <form class="ask" id="askForm" novalidate>
+   <label for="mText" class="vh" data-t="msgLabel">Your landlord's message</label>
+   <div class="field">
+    <textarea id="mText" dir="auto" maxlength="4000" rows="3" data-tp="msgPh" placeholder="Paste it here, like: new rent AED 63,000, now AED 52,000"></textarea>
+    <button class="go" id="mRead" type="submit" data-ta="check" aria-label="Check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg></button>
+   </div>
+   <p class="route" id="tryRow"><span class="soft" data-t="tryEx">Try an example</span><button type="button" class="tbtn" data-exq="late" data-t="exLate">Late notice, big rise</button><button type="button" class="tbtn" data-exq="ar" data-t="exAr">Arabic message</button><button type="button" class="tbtn" data-exq="trick" data-t="exTrick">Asks you to pay a fee</button></p>
+   <p class="route">
+    <button type="button" class="tbtn" id="exBtn" data-sheet="sheetEx" aria-haspopup="dialog" data-t="examples">More examples</button>
+    <span class="soft" id="exNote" role="status"></span>
+   </p>
+  </form>
+  <details class="more" id="howUse"><summary data-t="howUseH">How to use it</summary><div class="more-body"><ol><li data-t="howUse1">Paste your landlord’s message, or tap an example.</li><li data-t="howUse2">Tap the arrow. Check the facts and fill in what is missing.</li><li data-t="howUse3">Pick the calculator result to get an answer and a reply.</li></ol></div></details>
+ </div>
+</header>
+
+<main class="wrap" id="main">
+ <p class="bootnote" id="bootNote" role="status"><span lang="en" dir="ltr">Loading…</span><span lang="ar" dir="rtl">جارٍ التحميل…</span></p>
+ <div class="layout">
+  <div class="flow">
+   <section class="tile" id="s1" aria-labelledby="h-s1">
+    <p class="err" id="mErr" role="alert"></p>
+    <details class="more">
+     <summary data-t="datesSum">Add dates (optional)</summary>
+     <div class="more-body grid2">
+      <label for="mArrived"><span data-t="fArrived">Message reached you</span><input type="date" id="mArrived"></label>
+      <label for="mExpiry"><span data-t="fExpiry">Contract ends</span><input type="date" id="mExpiry"></label>
+      <label for="mHow"><span data-t="fHow">How it reached you</span><select id="mHow"></select></label>
+     </div>
+    </details>
+    <div id="facts"></div>
+   </section>
+
+   <section class="tile" id="s2" aria-labelledby="h-s2">
+    <div class="head"><h2 id="h-s2" tabindex="-1" data-t="s2h">Rule check</h2></div>
+    <p class="note" id="cGate"></p>
+    <p class="note" id="idxNote" data-t="idxNote">Only the official calculator says how much rent may rise. Open it, then pick what it said.</p>
+    <a class="tbtn" href="https://dubailand.gov.ae/en/eservices/rental-index/" target="_blank" rel="noopener noreferrer"><span data-t="calcOpen">Dubai Land Department calculator</span><svg class="flip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg></a>
+    <fieldset>
+     <legend data-t="calcLegend">What did the calculator say?</legend>
+     <label class="opt" for="cZero"><input type="radio" name="calc" id="cZero" value="zero"><span data-t="calcZero">No rise allowed</span></label>
+     <div class="opt"><input type="radio" name="calc" id="cPctR" value="pct"><label class="inl" for="cPctR" data-t="calcUpTo">Up to</label><span class="pct"><input type="text" id="cPct" inputmode="decimal" maxlength="5" autocomplete="off" data-ta="pctL" aria-label="Percent allowed"><span aria-hidden="true">%</span></span></div>
+     <label class="opt" for="cUnknown"><input type="radio" name="calc" id="cUnknown" value="unknown"><span data-t="calcUnknown">Not checked yet</span></label>
+    </fieldset>
+    <button type="button" class="tbtn" id="cDemo" data-t="calcDemo">Use a made-up result</button>
+    <button type="button" class="btn" id="cRun" data-t="cRun">Check my renewal</button>
+    <p class="err" id="cErr" role="alert"></p>
+    <div id="cResult"></div>
+   </section>
+  </div>
+
+   <div class="tools" id="tools" role="group" data-ta="toolsH" aria-label="Next steps" hidden>
+    <button type="button" class="tool" data-sheet="sheetS4" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 9h28a5 5 0 0 1 5 5v15a5 5 0 0 1-5 5H24l-9 7v-7h-5a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5zM13 18h18M13 24h9"/><circle class="s" cx="33" cy="24" r="4"/></svg><b data-t="s4t">Reply</b></button>
+    <button type="button" class="tool" data-sheet="sheetS3" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M4 24 17 13l13 11M8 21v17h18V21M14 38v-8h6v8"/><path class="s" d="M31 27h7v-5l8 8-8 8v-5h-7z"/></svg><b data-t="s3t">Stay or move</b></button>
+    <button type="button" class="tool" data-sheet="sheetS5" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="16" cy="24" r="9"/><circle class="s" cx="16" cy="24" r="4"/><path d="M25 24h18M37 24v7M42 24v5"/></svg><b data-t="s5t">Deposit</b></button>
+    <button type="button" class="tool" data-sheet="sheetS6" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="10" width="36" height="31" rx="6"/><path d="M15 6v8M33 6v8M6 19h36"/><rect class="s" x="26" y="26" width="9" height="9" rx="2"/></svg><b data-t="s6t">Key dates</b></button>
+   </div>
+   <p class="foot-row note"><span data-t="notAdvice">Not legal advice. Not a government service.</span><button type="button" class="tbtn" id="moreBtn" data-sheet="sheetMore" aria-haspopup="dialog" data-t="more">More</button></p>
+  </div>
+ </div>
+</main>
+
+
+<dialog class="sheet" id="sheetS3" aria-labelledby="h-s3">
+ <div class="sheet-bar"><h2 id="h-s3" tabindex="-1" data-t="s3t">Stay or move</h2><button class="ibtn" type="button" data-close data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <section class="tile" id="s3" aria-labelledby="h-s3">
+   <div class="grid2">
+    <label for="vStay"><span data-t="vStay">Rent if you stay, a year</span><input type="text" id="vStay" inputmode="numeric" autocomplete="off"></label>
+    <label for="vComp"><span data-t="vComp">Rent for a similar home, a year</span><input type="text" id="vComp" inputmode="numeric" autocomplete="off"></label>
+   </div>
+   <fieldset>
+    <legend data-t="vCosts">Moving costs, your own quotes</legend>
+    <div class="grid2">
+     <label for="vAgent"><span data-t="vAgent">Agent fee</span><input type="text" id="vAgent" inputmode="numeric" autocomplete="off" data-tp="aedPh" placeholder="AED"></label>
+     <label for="vMovers"><span data-t="vMovers">Movers</span><input type="text" id="vMovers" inputmode="numeric" autocomplete="off" data-tp="aedPh" placeholder="AED"></label>
+     <label for="vConnect"><span data-t="vConnect">Utility connection, not refunded</span><input type="text" id="vConnect" inputmode="numeric" autocomplete="off" data-tp="aedPh" placeholder="AED"></label>
+     <label for="vEjari"><span data-t="vEjari">Ejari registration</span><input type="text" id="vEjari" inputmode="numeric" autocomplete="off" data-tp="aedPh" placeholder="AED"></label>
+     <label for="vOther"><span data-t="vOther">Anything else</span><input type="text" id="vOther" inputmode="numeric" autocomplete="off" data-tp="aedPh" placeholder="AED"></label>
+    </div>
+   </fieldset>
+   <details class="more"><summary data-t="more">More</summary><div class="more-body">
+    <p class="note"><span data-t="vFees">Current fees:</span> <a class="src" href="https://www.dewa.gov.ae/" target="_blank" rel="noopener noreferrer">DEWA</a> · <a class="src" href="https://dubailand.gov.ae/en/eservices/register-renew-ejari-contract" target="_blank" rel="noopener noreferrer">Ejari</a></p>
+   </div></details>
+   <button type="button" class="tbtn" id="vEx" data-t="useEx">Use made-up numbers</button>
+   <button type="button" class="btn" id="vRun" data-t="vRun">Work it out</button>
+   <p class="err" id="vErr" role="alert"></p>
+   <div id="vResult"></div>
+  </section>
+ </div>
+</dialog>
+
+<dialog class="sheet" id="sheetS4" aria-labelledby="h-s4">
+ <div class="sheet-bar"><h2 id="h-s4" tabindex="-1" data-t="s4h">Reply to your landlord</h2><button class="ibtn" type="button" data-close data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <section class="tile" id="s4" aria-labelledby="h-s4">
+   <div class="grid2">
+    <label for="rLang"><span data-t="rLang">Language</span><select id="rLang"><option value="en">English</option><option value="ar" lang="ar">العربية</option></select></label>
+    <label for="rOffer"><span data-t="rOffer">Rent you would offer, a year</span><input type="text" id="rOffer" inputmode="numeric" autocomplete="off" data-tp="optPh" placeholder="Optional"></label>
+   </div>
+   <fieldset>
+    <legend data-t="rAsk">Ask for</legend>
+    <label class="opt" for="oOffer"><input type="checkbox" id="oOffer"><span data-t="oOffer">Renew at my offer</span></label>
+    <label class="opt" for="oCheques"><input type="checkbox" id="oCheques"><span data-t="oCheques">More cheques</span></label>
+    <label class="opt" for="oLonger"><input type="checkbox" id="oLonger"><span data-t="oLonger">A longer lease for a smaller rise</span></label>
+    <label class="opt" for="oShort"><input type="checkbox" id="oShort"><span data-t="oShort">A short extension at today's rent</span></label>
+   </fieldset>
+   <button type="button" class="btn" id="rDraft" data-t="rDraft">Write my reply</button>
+   <p class="err" id="rErr" role="alert"></p>
+   <div id="rResult"></div>
+  </section>
+ </div>
+</dialog>
+
+<dialog class="sheet" id="sheetS5" aria-labelledby="h-s5">
+ <div class="sheet-bar"><h2 id="h-s5" tabindex="-1" data-t="s5h">Get your deposit back</h2><button class="ibtn" type="button" data-close data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <section class="tile" id="s5" aria-labelledby="h-s5">
+   <details class="more" id="moBox"><summary><span data-t="moH">Move-out checklist</span><span class="note" id="moCount"></span></summary><div class="more-body"><ul class="list" id="moList"></ul></div></details>
+   <div class="grid2">
+    <label for="dPaid"><span data-t="dPaid">Deposit you paid</span><input type="text" id="dPaid" inputmode="numeric" autocomplete="off" data-tp="aedPh" placeholder="AED"></label>
+    <label for="dKept"><span data-t="dKept">Amount kept</span><input type="text" id="dKept" inputmode="numeric" autocomplete="off" data-tp="aedPh" placeholder="AED"></label>
+   </div>
+   <label for="dMsg"><span data-t="dMsg">Landlord's message about deductions</span><textarea id="dMsg" dir="auto" maxlength="3000" rows="4"></textarea></label>
+   <details class="more"><summary data-t="options">Options</summary><div class="more-body">
+    <div class="grid2">
+     <label for="dOut"><span data-t="dOut">Day you moved out</span><input type="date" id="dOut"></label>
+     <label for="dWithin"><span data-t="dWithin">Ask for a reply within</span><select id="dWithin"><option value="7" data-t="d7">7 days</option><option value="14" data-t="d14">14 days</option><option value="21" data-t="d21">21 days</option></select></label>
+     <label for="dLang"><span data-t="rLang">Language</span><select id="dLang"><option value="en">English</option><option value="ar" lang="ar">العربية</option></select></label>
+    </div>
+    <label class="opt" for="dPhotos"><input type="checkbox" id="dPhotos"><span data-t="dPhotos">I have dated move-in and move-out photos</span></label>
+   </div></details>
+   <button type="button" class="tbtn" id="dEx" data-t="useEx2">Use the made-up example</button>
+   <button type="button" class="btn" id="dDraft" data-t="dDraft">Write my request</button>
+   <p class="err" id="dErr" role="alert"></p>
+   <div id="dResult"></div>
+  </section>
+ </div>
+</dialog>
+
+<dialog class="sheet" id="sheetS6" aria-labelledby="h-s6">
+ <div class="sheet-bar"><h2 id="h-s6" tabindex="-1" data-t="s6t">Key dates</h2><button class="ibtn" type="button" data-close data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <section class="tile" id="s6" aria-labelledby="h-s6">
+   <label for="remExpiry"><span data-t="fExpiry">Contract ends</span><input type="date" id="remExpiry"></label>
+   <ul class="dates" id="remList"></ul>
+   <button type="button" class="btn" id="remCopy" data-t="remCopy">Copy the dates</button>
+   <p class="ok" id="remMsg" role="status"></p>
+   <textarea class="out" id="remManual" data-ta="remManualL" aria-label="Dates to copy" readonly hidden></textarea>
+   <div id="remTrace"></div>
+  </section>
+ </div>
+</dialog>
+
+<dialog class="sheet" id="sheetMore" aria-labelledby="moreH">
+ <div class="sheet-bar"><h2 id="moreH" tabindex="-1" data-t="more">More</h2><button class="ibtn" type="button" data-close data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+
+ <div class="sheet-body">
+  <section class="sec" aria-labelledby="rulesh"><details class="more"><summary><h3 id="rulesh" data-t="rulesh">Sources</h3></summary><div class="more-body">
+   <ul class="list" id="ruleList"></ul>
+  </div></details></section>
+  <p class="note" data-t="pvOne">A demo: the examples are made up. Your data stays in this browser.</p>
+  <div class="row"><button type="button" class="tbtn" id="reset" data-t="reset">Clear my data</button><span class="note" id="resetMsg" role="status"></span></div>
+ </div>
+</dialog>
+
+<dialog class="sheet short" id="sheetEx" aria-labelledby="exH">
+ <div class="sheet-bar"><h2 id="exH" data-t="exH">Made-up examples</h2><button class="ibtn" type="button" data-close data-ta="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <div class="exlist" role="group" aria-labelledby="exH">
+   <button type="button" data-ex="late" aria-pressed="false" data-t="exLate">Late notice, big rise</button>
+   <button type="button" data-ex="ontime" aria-pressed="false" data-t="exOntime">Notice in time, 5% rise</button>
+   <button type="button" data-ex="ar" aria-pressed="false" data-t="exAr">Arabic message</button>
+   <button type="button" data-ex="vacate" aria-pressed="false" data-t="exVacate">Notice to vacate</button>
+   <button type="button" data-ex="trick" aria-pressed="false" data-t="exTrick">Asks you to pay a fee</button>
+  </div>
+ </div>
+</dialog>
+
+<script id="app">
+'use strict';
+try{window.PAGE_STARTED=true;const bn=document.getElementById('bootNote');if(bn&&bn.parentNode)bn.parentNode.removeChild(bn)}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const asciiDigits=s=>String(s==null?'':s).replace(/[٠-٩]/g,d=>String(d.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,d=>String(d.charCodeAt(0)-0x6F0)).replace(/[０-９]/g,d=>String(d.charCodeAt(0)-0xFF10));
+const normNums=s=>asciiDigits(s).replace(/٬/g,',').replace(/٫/g,'.').replace(/[​-‏⁠﻿؜]/g,'');
+function isArText(s){s=String(s||'');const ar=(s.match(/[ء-ي]/g)||[]).length,la=(s.match(/[A-Za-z]/g)||[]).length,ur=(s.match(/[ٹپچڈڑژکگںھہیے]/g)||[]).length;return ar>0&&ar>la&&ur<=ar*0.03}
+const reduceMotion=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DAY=864e5;
+const CHECKED='2026-11-12';
+const PARAMS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return new URLSearchParams('')}})();
+const EMBED=PARAMS.get('embed')==='1';
+
+const UI={lang:'en'};
+const PR=(()=>{try{return new Intl.PluralRules('ar')}catch(e){return null}})();
+function arCount(n,f){const c=PR?PR.select(n):n===1?'one':n===2?'two':n%100>=3&&n%100<=10?'few':n%100>=11?'many':'other';
+  return c==='one'?f[0]:c==='two'?f[1]:c==='few'?n+' '+f[2]:c==='many'?n+' '+f[3]:n+' '+f[4]}
+const NOUN={day:{en:['day','days'],ar:['يوم واحد','يومين','أيام','يوماً','يوم']},item:{en:['item','items'],ar:['بند واحد','بندان','بنود','بنداً','بند']},
+  number:{en:['private number','private numbers'],ar:['رقم خاص واحد','رقمان خاصان','أرقام خاصة','رقماً خاصاً','رقم خاص']},
+  cost:{en:['cost','costs'],ar:['تكلفة واحدة','تكلفتان','تكاليف','تكلفةً','تكلفة']}};
+function count(n,w,l){l=l||UI.lang;const N=NOUN[w];if(l==='ar')return arCount(n,N.ar);return n+' '+(n===1?N.en[0]:N.en[1])}
+function t(k,p,l){const D=TX[l||UI.lang]||TX.en;let s=D[k];if(s==null)s=TX.en[k];if(s==null)return String(k);if(typeof s==='function')return s(p||{},l||UI.lang);
+  return p?String(s).replace(/\{(\w+)\}/g,(m,x)=>p[x]!=null?p[x]:m):s}
+const pad=n=>String(n).padStart(2,'0');
+function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+function todayISO(){return iso(new Date())}
+function parseISO(s){s=String(s||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(s))return null;const [y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d);return t.getFullYear()===y&&t.getMonth()===m-1&&t.getDate()===d?t:null}
+function addDays(s,n){const t=parseISO(s);if(!t)return '';t.setDate(t.getDate()+n);return iso(t)}
+function addMonths(s,n){const t=parseISO(s);if(!t)return '';const d=t.getDate();t.setDate(1);t.setMonth(t.getMonth()+n);const last=new Date(t.getFullYear(),t.getMonth()+1,0).getDate();t.setDate(Math.min(d,last));return iso(t)}
+function daysBetween(a,b){const A=parseISO(a),B=parseISO(b);if(!A||!B)return null;return Math.round((Date.UTC(B.getFullYear(),B.getMonth(),B.getDate())-Date.UTC(A.getFullYear(),A.getMonth(),A.getDate()))/DAY)}
+const LOCALE=l=>(l||UI.lang)==='ar'?'ar-AE-u-nu-latn':'en-GB';
+function longDate(s,l){const t=parseISO(s);return t?t.toLocaleDateString(LOCALE(l),{day:'numeric',month:'long',year:'numeric'}):''}
+function dayDate(s,l){const t=parseISO(s);return t?t.toLocaleDateString(LOCALE(l),{weekday:'short',day:'numeric',month:'long',year:'numeric'}):''}
+function dmy(s){const t=parseISO(s);return t?pad(t.getDate())+'/'+pad(t.getMonth()+1)+'/'+t.getFullYear():''}
+const THOU=/(?:k|ألف|الف|آلاف)$/;
+function num(v){if(typeof v==='number')return Number.isFinite(v)?v:null;
+  let s=normNums(v).trim().toLowerCase().replace(/aed|dhs?|dirhams?|درهم|دراهم|د\.?\s?إ/g,'').replace(/[,\s]/g,'');
+  let k=1;if(THOU.test(s)){k=1000;s=s.replace(THOU,'')}if(s===''||!/^\d+(\.\d+)?$/.test(s))return null;return Number(s)*k}
+function vNum(x){const n=num(x);return n!=null&&n>=1000&&n<=50000000?Math.round(n):null}
+function vAmt(x){const n=num(x);return n!=null&&n>0&&n<=50000000?Math.round(n):null}
+function vInt(x){const n=num(x);return n!=null&&n>=1&&n<=12?Math.round(n):null}
+const aed=n=>'AED '+Math.round(n).toLocaleString('en-US');
+const cur=(n,l)=>(l||UI.lang)==='ar'?Math.round(n).toLocaleString('en-US')+' درهم':aed(n);
+const money=n=>n==null||n===''?'':Math.round(n).toLocaleString('en-US');
+const p2=p=>String(Math.round(p*100)/100);
+
+const TX={};
+TX.en={
+ estLine:'An estimate worked out on your phone. It is not an official result.',offLine:'Official answer: the Rental Index calculator of the Dubai Land Department. You get it from the department, not from this page.',howH:'How to get the official answer',howBody:'Open the Rental Index page on the Dubai Land Department website. It asks for the contract end date, the property type, how to find the property (the DEWA premise number, the Ejari contract number or the area) and your current yearly rent. Have those details ready. This page covers Dubai only: for other emirates it has no official calculator to point to.',guessNote:'This figure comes only from the official index. If you typed a guess, this result is a guess.',
+ brand:'Masmooh',h1:'Is your rent rise allowed?',dubaiOnly:'Dubai only. Paste your landlord’s message to check the rise and write a reply.',pvOne:'A demo: the examples are made up. Nothing you type leaves your device.',msgLabel:"Your landlord's message",msgPh:"Paste it here, like: new rent AED 63,000, now AED 52,000",tryEx:'Try an example',howUseH:'How to use it',howUse1:'Paste your landlord’s message, or tap an example.',howUse2:'Tap the arrow. Check the facts and fill in what is missing.',howUse3:'Pick the calculator result to get an answer and a reply.',
+ check:'Check',examples:'More examples',datesSum:'Add dates (optional)',fArrived:'Message reached you',fExpiry:'Contract ends',fHow:'How it reached you',s2h:'Rule check',calcOpen:'Dubai Land Department calculator',
+ idxNote:'Only the official calculator says how much rent may rise. Open it, then pick what it said.',f_mid:'It asks me to leave before the contract ends',
+ calcLegend:'What did the calculator say?',calcZero:'No rise allowed',calcUpTo:'Up to',pctL:'Percent allowed',calcUnknown:'Not checked yet',calcDemo:'Use a made-up result',cRun:'Check my renewal',toolsH:'Next steps',s4t:'Reply',
+ s3t:'Stay or move',s5t:'Deposit',s6t:'Key dates',notAdvice:'Not legal advice. Not a government service.',more:'More',close:'Close',vStay:'Rent if you stay, a year',vComp:'Rent for a similar home, a year',
+ vCosts:'Moving costs, your own quotes',aedPh:'AED',vAgent:'Agent fee',vMovers:'Movers',vConnect:'Utility connection, not refunded',vEjari:'Ejari registration',vOther:'Anything else',vFees:'Current fees:',
+ useEx:'Use made-up numbers',vRun:'Work it out',s4h:'Reply to your landlord',rLang:'Language',rOffer:'Rent you would offer, a year',optPh:'Optional',rAsk:'Ask for',oOffer:'Renew at my offer',oCheques:'More cheques',
+ oLonger:'A longer lease for a smaller rise',oShort:"A short extension at today's rent",rDraft:'Write my reply',s5h:'Get your deposit back',moH:'Move-out checklist',dPaid:'Deposit you paid',dKept:'Amount kept',
+ dMsg:"Landlord's message about deductions",options:'Options',dOut:'Day you moved out',dWithin:'Ask for a reply within',d7:'7 days',d14:'14 days',d21:'21 days',dPhotos:'I have dated move-in and move-out photos',
+ useEx2:'Use the made-up example',dDraft:'Write my request',remCopy:'Copy the dates',remManualL:'Dates to copy',rulesh:'Sources',vh:'News stories, not typical cases',reset:'Clear my data',exH:'Made-up examples',exLate:'Late notice, big rise',
+ exOntime:'Notice in time, 5% rise',exAr:'Arabic message',exVacate:'Notice to vacate',exTrick:'Asks you to pay a fee',exLoaded:'Made-up example. Tap the arrow.',errNoMsg:'Paste the message.',readByRules:'Read by rules',
+ payWarn:'This message has a link or a number to pay. Never pay through it. Use a contact you trust.',unclear:'Double-check: {x}.',factsQ:'Are these right?',fConfirm:'Yes, these are right',
+ confirmed:'Confirmed. Now the rule check.',changed:'You changed a fact. Confirm again.',steps:'Steps taken',ruleK:'Rule',f_current:'Rent now, a year',f_asked:'New rent asked, a year',f_expiry:'Contract ends',
+ f_arrived:'Message reached you',f_how:'How it reached you',f_cheques:'Cheques',f_vacate:'This tells me to move out',tag_you:'From you',tag_missing:'Missing',m_whatsapp:'WhatsApp or text',m_email:'Email',m_letter:'Letter by hand',
+ m_registered_mail:'Registered mail',m_notary:'Notary public',m_phone:'Phone call',m_unknown:'Not sure',errRent:'Type each rent as a yearly amount, like 63,000.',errFill:'Fill in: {list}.',
+ u_current:'which amount is the current rent',u_date:'whether the date is the contract end',gateConfirm:'Confirm the facts first.',gateStart:'Paste your landlord\'s message first.',gateDemo:'Made-up result: {res}.',
+ errPct:'Type the percent it showed, like 5.',goStep1:'Go to the facts',res_zero:'no rise allowed',res_pct:'up to {p}%',v_allowed:'No problem found',v_notallowed:'Problem found',v_unsure:'Not sure',
+ madeUpIdx:'Sample figure, not real',resFine:'Not legal advice. Rules checked {d}.',rulesOld:'Rules last checked {d}. Check the official sources too.',unsureNote:'Nobody here reviews your case.',goReply:'Write a reply',
+ pSum:'Make a summary to share',sumH:'Summary to share',toolsNote:'Next: reply, compare moving, get your deposit back, see key dates.',sumNote:'Built by rules from your facts. Masmooh sends it nowhere.',pCopy:'Copy the summary',sumLabel:'Summary text',i_oddDates_h:'The dates look odd.',
+ i_oddDates_t:'The message seems to have come after the contract ended.',i_vacEnough_h:'The notice period looks long enough.',i_vacEnough_t:'It came at least 12 months before the end.',i_vacShort_h:"Less than 12 months' notice.",
+ i_vacShort_t:'It came {when}. The law asks for 12 months.',i_howUnknown_h:'How it was served is not known.',i_howUnknown_t:'The law describes a notary public or registered mail.',i_servedOk_h:'Served the formal way.',
+ i_servedOk_t:'Sent by: {m}.',i_servedBad_h:'Not served the formal way.',i_servedBad_t:'Sent by: {m}. The law describes a notary public or registered mail.',i_vacMid_h:'This is not an end-of-contract notice.',
+ i_vacMid_t:'During a contract the law lists other grounds, such as unpaid rent after a demand, each with its own notice. Only a person can judge it.',i_reasonPerson_h:'The reason needs a person.',
+ i_reasonPerson_t:'Only a person who sees your papers can judge the reason.',i_noRise_h:'No rise asked.',i_noRiseLower_t:'The new rent ({n}) is lower than now ({c}).',i_noRiseSame_t:'The rent stays at {c}.',
+ i_noticeOk_h:'The notice came in time.',i_noticeOk_t:'{d} before the end. The rule asks for 90.',i_noticeLate_h:'The notice came too late.',
+ i_noticeLate_t:'{d} before the end. Article 14 asks for 90, unless you both agreed otherwise.',
+ i_noticeLateEdge_t:'{d} before the end: under 90 days, so late by Article 14. If it is a day or two, a person should check how days are counted.',i_idxMissing_h:'The rent index is not checked yet.',
+ i_idxMissing_t:'Only the Dubai Land Department calculator can say how much it may rise.',i_idxOk_h:'Within the rent index.',i_idxOk_t:'The rise is {pct}%. {who} allows up to {allow}%.',i_idxZero_h:'The index allows no rise.',
+ i_idxZero_t:'{who} allows none, but you were asked for {rise} more ({pct}%).',i_idxOver_h:'Above the index limit.',i_idxOver_t:'You were asked for {pct}% more. {who} allows up to {allow}%: at most {max} a year.',
+ whoDemo:'The made-up result',whoTyped:'Your calculator result',whenAfter:'{d} after the contract ended',whenBefore:'{d} before the contract ends',
+ l_vacMid:'This notice has its own rules, not the 12-month rule. Ask a person before you reply.',l_vacOk:'This notice may meet the rules. Ask a person before you reply.',
+ l_vacBad:'This notice may not meet the rules. Ask a person before you reply.',n_vac:'Do not sign or agree yet. Share the summary with a legal clinic.',
+ l_allowed:'No problem found from the facts you gave. This is not a decision or a guarantee.',n_allowed:'You can still ask for more cheques or a longer lease.',l_notallowed:'It may break a rule. The reasons are under More.',
+ n_notallowed:'Reply politely with a rent that fits. Before any dispute, ask a person.',l_idxMissing:'Not sure yet: the rent index result is missing.',
+ n_idxMissing:'Open the Dubai Land Department calculator, pick its answer, then check again.',l_unsure:'Not sure yet. A person should check this.',n_unsure:'Before you reply, share the summary with a legal clinic.',
+ l_dates:'Not sure yet. A person should check the dates.',n_dates:'Share the summary with a legal clinic.',l_noRise:'No rise is asked, so there is nothing for the rules to stop.',
+ n_noRise:'You can renew, or ask for something extra such as more cheques.',tr_hid:({n})=>`Hid ${count(n,'number','en')} before anything read the message`,tr_read:'Read the message',tr_readAr:'Read the message in Arabic',
+ tr_found:'Found {list}',tr_foundNone:'Found no amounts or dates it could be sure of',tr_vacate:'Saw a notice to vacate',tr_pay:'Saw a link or a number to pay, and added a warning',
+ tr_formDates:'Used your dates where the message differs',tr_missing:'Marked for you to fill in: {list}',tr_wait:'Waiting for you to confirm. Nothing is decided yet',tr_days:'Counted {d} from {a} to {e}',
+ tr_vacMid:'It is a notice during the contract, so the 12-month rule was not applied',tr_vac12:'Compared it with the 12-month rule for notices to vacate',tr_served:'Checked how the notice was served',
+ tr_noRise:'Compared the new rent with the current rent: no rise',tr_rise:'Worked out the rise: {r}, {p}%',tr_n90:'Compared the timing with the 90-day rule',tr_noCalc:'No calculator result typed yet',
+ tr_calc:'Compared the rise with {src}: {res}',tr_calcDemo:'the made-up result (not a real index result)',tr_calcTyped:'the calculator result you typed',tr_decided:'Result from the rules: {v}',
+ tr_sum1:'Gathered your facts, the result and its sources',tr_sum2:'Left sharing to you',tr_stUsed:'Used the new rent from your facts',tr_stCosts:'Added {n}: {s}',
+ tr_stCmp:'Compared a year of staying ({a}) with a year in the other home plus moving ({b})',tr_stNone:'Added no fees of its own and left out the deposit',tr_rCheck:'Used your rule check: {v}',
+ tr_rCheckDemo:'Used your rule check: {v} (made-up index result)',tr_rNoCheck:'No rule check yet, so the reply cites none',tr_rTpl:'Filled the {lang} template with your facts',
+ tr_send:'Left sending to you. Masmooh never contacts your landlord',tr_dRules:({n})=>`Found ${count(n,'item','en')} in the message`,tr_dTpl:'Filled the {lang} template with your amounts',
+ tr_dSum:'Added up the items and compared them with the amount kept',tr_remCount:'Counted back 120, 90 and 60 days from {e}',tr_rem90:'Marked the 90-day date (Law No. 33 of 2008, Article 14)',
+ tr_remToday:'Compared each date with today',lang_en:'English',lang_ar:'Arabic',st_same:'In the first year, staying and moving cost about the same: {a}.',st_saves:'Moving saves about {d} in the first year, then {y} a year.',
+ st_pays:({d,y,m})=>`Moving costs about ${d} more in year one, then saves ${y} a year: it pays back in about ${m} month${m===1?'':'s'}.`,st_cheaper:'Staying is cheaper: moving costs about {d} more in the first year.',
+ st_cheaperHigher:'Staying is cheaper: moving costs about {d} more in the first year, and the other rent is higher.',rowStay:'A year if you stay',rowOther:'A year in the other home',rowCosts:'Moving costs',
+ rowMove:'First year if you move',byRules:'Worked out by rules',byRulesEx:'Worked out by rules, with made-up numbers',notCounted:"Not counted: the new home's deposit, which comes back at the end ({src}).",
+ errStay:'Type the yearly rent if you stay, like 63,000.',errComp:'Type the yearly rent of a similar home.',errCosts:'Moving costs must be numbers, or empty.',template:'Ready-made template',
+ staleDraft:'Written from an earlier check. Write it again.',yourReply:'Your reply. Edit it, then send it yourself.',rCopy:'Copy my reply',
+ replyFine:'Masmooh never sends this. If the landlord answers with a notice or a dispute, ask a person first.',errOffer:'Type the offer as a yearly amount, like 54,600, or leave it empty.',itemsRules:'Items found by rules',
+ noItems:'No itemised deductions found. The request asks for a full list.',noAmount:'no amount',sumOk:'The items add up to {s}, the amount kept.',sumBad:'The items add up to {s}, but {k} was kept. Ask about the {d} gap.',
+ yourRequest:'Your request. Edit it, then send it yourself.',dCopy:'Copy my request',depFine:'No answer? The Rental Disputes Centre handles disputes ({src}). Have a person check your file first.',
+ errPaid:'Type the deposit you paid, like 5,000.',errKept:'Type the amount kept, from 0 up to the deposit.',moCount:'{d} of {n}',moWhy:'Why it matters: {a} · {b}',mo0:'Take dated photos and a video of every room on handover day.',
+ mo1:'Compare them with your move-in photos or report.',mo2:'Clean, and fix small damage you caused. Normal wear is not yours to fix.',mo3:'Photograph the meter readings.',
+ mo4:'Close or move your utility accounts. Keep the final bills.',mo5:'Hand back every key and card. Ask for a signed handover note.',mo6:'Ask in writing for your deposit, with an itemised list of any deductions.',
+ rem120h:'Start early',rem120t:'Check the Dubai Land Department calculator and similar homes nearby.',rem90h:'The 90-day line',rem90t:'Last day for either side to give notice of a change.',rem60h:'Decide',
+ rem60t:'Stay or move? If moving, book movers.',daysBefore:'days before',past:'Passed',today:'Today',inDays:'In {d}',allPast:'All three dates have passed. The contract ends {when}.',
+ allPastEnded:'All dates have passed, and so has the end date. Check the date above.',endToday:'today',endIn:'in {d}',typeEnd:'Type the contract end date to see the dates.',typeEndFirst:'Type the contract end date first.',
+ remTitle:'Masmooh dates for a contract ending {d}',remRule:'Rule: Law No. 33 of 2008, Article 14 (90 days). Not legal advice.',passedMark:' (passed)',copied:'Copied.',
+ copyBlocked:'Copying is blocked here. The text is selected: press Ctrl+C, or long-press and copy.',resetArm:'Tap again to clear',resetWarn:'This clears what you entered here.',resetDone:'Cleared.',
+ checkFacts:'Rules read the message. Check every fact.'
+};
+TX.ar={
+ estLine:'تقدير محسوب على هاتفك. ليس نتيجة رسمية.',offLine:'الجواب الرسمي: حاسبة مؤشر الإيجارات في دائرة الأراضي والأملاك بدبي. تحصل عليه من الدائرة نفسها، لا من هذه الصفحة.',howH:'كيف تحصل على الجواب الرسمي',howBody:'افتح صفحة مؤشر الإيجارات في موقع دائرة الأراضي والأملاك. تطلب الصفحة تاريخ انتهاء العقد ونوع العقار وطريقة تحديد العقار (رقم مشترك الكهرباء والماء DEWA أو رقم عقد إيجاري أو المنطقة) وإيجارك السنوي الحالي. جهّز هذه التفاصيل. هذه الصفحة لدبي فقط: لا توجد لها حاسبة رسمية أخرى تدلّك عليها لباقي الإمارات.',guessNote:'هذا الرقم يأتي من المؤشر الرسمي وحده. وإذا كتبت رقماً تخمّنه فهذه النتيجة تخمين.',
+ brand:'مسموح',h1:'هل زيادة الإيجار مسموحة؟',dubaiOnly:'دبي فقط. الصق رسالة المالك لتفحص الزيادة وتكتب رداً عليها.',pvOne:'عرض تجريبي: الأمثلة مختلقة. لا شيء مما تكتبه يغادر جهازك.',msgLabel:'رسالة المالك',msgPh:'الصقها هنا، مثل: الإيجار الجديد 63,000 درهم، والحالي 52,000',tryEx:'جرّب مثالًا',howUseH:'طريقة الاستخدام',howUse1:'الصق رسالة المالك، أو اضغط على مثال.',howUse2:'اضغط على السهم، ثم راجع المعلومات وأكمل الناقص.',howUse3:'اختر نتيجة الحاسبة لتحصل على الجواب ونص رد جاهز.',check:'افحص',examples:'أمثلة أخرى',
+ datesSum:'أضف التواريخ (اختياري)',fArrived:'تاريخ وصول الرسالة',fExpiry:'تاريخ انتهاء العقد',fHow:'كيف وصلتك',s2h:'فحص القواعد',calcOpen:'حاسبة دائرة الأراضي والأملاك',
+ idxNote:'وحدها الحاسبة الرسمية تحدد مقدار الزيادة المسموحة. افتحها، ثم اختر ما ظهر لك.',f_mid:'يطلب مني المغادرة قبل انتهاء العقد',calcLegend:'ماذا قالت الحاسبة؟',
+ calcZero:'لا يُسمح بأي زيادة',calcUpTo:'حتى',pctL:'النسبة المسموح بها',calcUnknown:'لم أتحقق بعد',calcDemo:'استخدم نتيجة مختلقة',cRun:'افحص التجديد',toolsH:'الخطوات التالية',s4t:'الرد',s3t:'البقاء أم الانتقال',s5t:'التأمين',
+ s6t:'مواعيد مهمة',notAdvice:'ليست استشارة قانونية ولا خدمة حكومية.',more:'المزيد',close:'إغلاق',vStay:'الإيجار السنوي إذا بقيت',vComp:'الإيجار السنوي لمسكن مشابه',vCosts:'تكاليف الانتقال، حسب عروض الأسعار لديك',aedPh:'درهم',
+ vAgent:'عمولة الوسيط',vMovers:'شركة النقل',vConnect:'توصيل الخدمات، غير المسترد',vEjari:'تسجيل إيجاري',vOther:'تكاليف أخرى',vFees:'الرسوم الحالية:',useEx:'استخدم أرقاماً مختلقة',vRun:'احسب',s4h:'الرد على المالك',rLang:'اللغة',
+ rOffer:'الإيجار السنوي الذي تعرضه',optPh:'اختياري',rAsk:'اطلب',oOffer:'التجديد بالمبلغ الذي أعرضه',oCheques:'عدد شيكات أكبر',oLonger:'عقد أطول مقابل زيادة أقل',oShort:'تمديد قصير بالإيجار الحالي',rDraft:'اكتب ردي',
+ s5h:'استرداد مبلغ التأمين',moH:'قائمة الإخلاء',dPaid:'مبلغ التأمين المدفوع',dKept:'المبلغ المحتجز',dMsg:'رسالة المالك بشأن الخصومات',options:'خيارات',dOut:'تاريخ الإخلاء',dWithin:'اطلب الرد خلال',d7:'7 أيام',d14:'14 يوماً',
+ d21:'21 يوماً',dPhotos:'لديّ صور مؤرخة عند الاستلام والإخلاء',useEx2:'استخدم المثال المختلق',dDraft:'اكتب طلبي',remCopy:'انسخ المواعيد',remManualL:'المواعيد للنسخ',rulesh:'المصادر',vh:'قصص من الأخبار، وليست حالات نموذجية',
+ reset:'امسح بياناتي',exH:'أمثلة مختلقة',exLate:'إشعار متأخر وزيادة كبيرة',exOntime:'إشعار في وقته وزيادة 5%',exAr:'رسالة بالعربية',exVacate:'إشعار بالإخلاء',exTrick:'رسالة تطلب دفع رسوم',exLoaded:'مثال مختلق. اضغط على السهم.',errNoMsg:'الصق الرسالة.',
+ readByRules:'قرأتها القواعد',payWarn:'في هذه الرسالة رابط أو رقم للدفع. لا تدفع عبره. تواصل عبر جهة تثق بها.',unclear:'تحقق من: {x}.',factsQ:'هل هذه المعلومات صحيحة؟',fConfirm:'نعم، صحيحة',
+ confirmed:'تم التأكيد. الآن فحص القواعد.',changed:'غيّرت معلومة. أكّد من جديد.',steps:'الخطوات المتخذة',ruleK:'قاعدة',f_current:'الإيجار الحالي، سنوياً',f_asked:'الإيجار الجديد المطلوب، سنوياً',f_expiry:'انتهاء العقد',
+ f_arrived:'وصول الرسالة',f_how:'كيف وصلتك',f_cheques:'الشيكات',f_vacate:'هذا إشعار بالإخلاء',tag_you:'من إدخالك',tag_missing:'ناقص',m_whatsapp:'واتساب أو رسالة نصية',m_email:'بريد إلكتروني',m_letter:'رسالة باليد',
+ m_registered_mail:'بريد مسجل',m_notary:'كاتب العدل',m_phone:'مكالمة هاتفية',m_unknown:'غير متأكد',errRent:'اكتب كل إيجار كمبلغ سنوي، مثل 63,000.',errFill:'أكمل: {list}.',u_current:'أي مبلغ هو الإيجار الحالي',
+ u_date:'هل التاريخ هو تاريخ انتهاء العقد',gateConfirm:'أكّد المعلومات أولاً.',gateStart:'الصق رسالة المالك أولاً.',gateDemo:'نتيجة مختلقة: {res}.',errPct:'اكتب النسبة التي ظهرت، مثل 5.',goStep1:'اذهب إلى المعلومات',
+ res_zero:'لا يُسمح بأي زيادة',res_pct:'حتى {p}%',v_allowed:'لم نجد مشكلة',v_notallowed:'وُجدت مشكلة',v_unsure:'غير مؤكد',madeUpIdx:'رقم تجريبي وليس حقيقياً',resFine:'ليست استشارة قانونية. رُوجعت القواعد في {d}.',
+ rulesOld:'آخر مراجعة للقواعد في {d}. راجع المصادر الرسمية أيضاً.',unsureNote:'لا أحد هنا يراجع حالتك.',goReply:'اكتب رداً',pSum:'أنشئ ملخصاً للمشاركة',sumH:'ملخص للمشاركة',toolsNote:'التالي: اكتب رداً، أو قارن تكلفة الانتقال، أو استرد تأمينك، أو راجع المواعيد.',
+ sumNote:'أعدّته القواعد من معلوماتك. لا يرسله مسموح إلى أي جهة.',pCopy:'انسخ الملخص',sumLabel:'نص الملخص',i_oddDates_h:'التواريخ غير منطقية.',i_oddDates_t:'يبدو أن الرسالة وصلت بعد انتهاء العقد.',
+ i_vacEnough_h:'مدة الإشعار تبدو كافية.',i_vacEnough_t:'وصل قبل 12 شهراً على الأقل من الانتهاء.',i_vacShort_h:'الإشعار أقل من 12 شهراً.',i_vacShort_t:'وصل {when}. يشترط القانون 12 شهراً.',
+ i_howUnknown_h:'طريقة التبليغ غير معروفة.',i_howUnknown_t:'ينص القانون على كاتب العدل أو البريد المسجل.',i_servedOk_h:'بُلّغ بالطريقة الرسمية.',i_servedOk_t:'وصل عبر: {m}.',i_servedBad_h:'لم يُبلَّغ بالطريقة الرسمية.',
+ i_servedBad_t:'وصل عبر: {m}. ينص القانون على كاتب العدل أو البريد المسجل.',i_vacMid_h:'ليس إشعاراً بنهاية العقد.',
+ i_vacMid_t:'أثناء مدة العقد يحدد القانون أسباباً أخرى، مثل عدم دفع الإيجار بعد المطالبة، ولكل منها إشعاره. وحده شخص يراجع أوراقك يحكم في ذلك.',i_reasonPerson_h:'السبب يحتاج إلى شخص يراجعه.',
+ i_reasonPerson_t:'وحده شخص يطّلع على أوراقك يستطيع الحكم على السبب.',i_noRise_h:'لا توجد زيادة.',i_noRiseLower_t:'الإيجار الجديد ({n}) أقل من الحالي ({c}).',i_noRiseSame_t:'يبقى الإيجار {c}.',
+ i_noticeOk_h:'وصل الإشعار في الوقت المحدد.',i_noticeOk_t:'قبل {d} من الانتهاء. تشترط القاعدة 90 يوماً.',i_noticeLate_h:'وصل الإشعار متأخراً.',
+ i_noticeLate_t:'قبل {d} من الانتهاء. تشترط المادة 14 مدة 90 يوماً ما لم تتفقا على غير ذلك.',
+ i_noticeLateEdge_t:'قبل {d} من الانتهاء: أقل من 90 يوماً، فهو متأخر وفق المادة 14. وإن كان الفارق يوماً أو يومين فيجب أن يتحقق شخص من طريقة احتساب الأيام.',i_idxMissing_h:'لم يُفحص مؤشر الإيجارات بعد.',
+ i_idxMissing_t:'وحدها حاسبة دائرة الأراضي تحدد مقدار الزيادة المسموح.',i_idxOk_h:'ضمن مؤشر الإيجارات.',i_idxOk_t:'الزيادة {pct}%. {who} تسمح بحد أقصى {allow}%.',i_idxZero_h:'المؤشر لا يسمح بأي زيادة.',
+ i_idxZero_t:'{who} لا تسمح بأي زيادة، لكن طُلب منك {rise} إضافية ({pct}%).',i_idxOver_h:'أعلى من حد المؤشر.',i_idxOver_t:'طُلبت زيادة {pct}%. {who} تسمح بحد أقصى {allow}%، أي {max} سنوياً على الأكثر.',
+ whoDemo:'النتيجة المختلقة',whoTyped:'نتيجة الحاسبة التي كتبتها',whenAfter:'بعد {d} من انتهاء العقد',whenBefore:'قبل {d} من انتهاء العقد',l_vacMid:'لهذا الإشعار قواعده الخاصة، وليست قاعدة الـ12 شهراً. استشر شخصاً قبل أن ترد.',
+ l_vacOk:'قد يستوفي هذا الإشعار القواعد. استشر شخصاً قبل أن ترد.',l_vacBad:'قد لا يستوفي هذا الإشعار القواعد. استشر شخصاً قبل أن ترد.',n_vac:'لا توقّع ولا توافق الآن. شارك الملخص مع عيادة قانونية.',
+ l_allowed:'لم نجد مشكلة من المعلومات التي قدمتها. هذه ليست قراراً ولا ضماناً.',n_allowed:'ما زال بإمكانك طلب شيكات أكثر أو عقد أطول.',l_notallowed:'قد تخالف قاعدة. الأسباب تحت «المزيد».',
+ n_notallowed:'ردّ بلطف واعرض إيجاراً يتوافق مع القاعدة. قبل أي نزاع، استشر شخصاً.',l_idxMissing:'غير مؤكد بعد: نتيجة مؤشر الإيجارات ناقصة.',n_idxMissing:'افتح حاسبة دائرة الأراضي، واختر نتيجتها، ثم افحص مرة أخرى.',
+ l_unsure:'غير مؤكد بعد. يجب أن يراجع شخص هذه الحالة.',n_unsure:'قبل أن ترد، شارك الملخص مع عيادة قانونية.',l_dates:'غير مؤكد بعد. يجب أن يراجع شخص التواريخ.',n_dates:'شارك الملخص مع عيادة قانونية.',
+ l_noRise:'لا توجد زيادة، فلا شيء تمنعه القواعد.',n_noRise:'يمكنك التجديد، أو طلب ميزة إضافية مثل شيكات أكثر.',tr_hid:({n})=>`أُخفي ${count(n,'number','ar')} قبل قراءة الرسالة`,tr_read:'قُرئت الرسالة',
+ tr_readAr:'قُرئت الرسالة بالعربية',tr_found:'وُجد: {list}',tr_foundNone:'لم يُعثر على مبالغ أو تواريخ مؤكدة',tr_vacate:'تبيّن أنها إشعار بالإخلاء',tr_pay:'رُصد رابط أو رقم للدفع، وأُضيف تحذير',
+ tr_formDates:'استُخدمت تواريخك حيث تختلف عن الرسالة',tr_missing:'مطلوب منك إكماله: {list}',tr_wait:'بانتظار تأكيدك. لم يُقرَّر شيء بعد',tr_days:'حُسبت مدة {d} من {a} إلى {e}',
+ tr_vacMid:'الإشعار أثناء مدة العقد، فلم تُطبَّق قاعدة الـ12 شهراً',tr_vac12:'قورن بقاعدة الاثني عشر شهراً لإشعارات الإخلاء',tr_served:'رُوجعت طريقة تبليغ الإشعار',tr_noRise:'قورن الإيجار الجديد بالحالي: لا زيادة',
+ tr_rise:'حُسبت الزيادة: {r}، أي {p}%',tr_n90:'قورن التوقيت بقاعدة التسعين يوماً',tr_noCalc:'لم تُكتب نتيجة حاسبة دائرة الأراضي بعد',tr_calc:'قورنت الزيادة بـ{src}: {res}',tr_calcDemo:'النتيجة المختلقة (ليست نتيجة حقيقية)',
+ tr_calcTyped:'نتيجة الحاسبة التي كتبتها',tr_decided:'النتيجة حسب القواعد: {v}',tr_sum1:'جُمعت معلوماتك والنتيجة ومصادرها',tr_sum2:'تُرك قرار المشاركة لك',tr_stUsed:'استُخدم الإيجار الجديد من معلوماتك',
+ tr_stCosts:'أُضيفت {n}: {s}',tr_stCmp:'قورنت سنة البقاء ({a}) بسنة في المسكن الآخر مع الانتقال ({b})',tr_stNone:'لم تُضف أي رسوم من عنده، واستُبعد التأمين',tr_rCheck:'استُخدمت نتيجة فحص القواعد: {v}',
+ tr_rCheckDemo:'استُخدمت نتيجة فحص القواعد: {v} (نتيجة مؤشر مختلقة)',tr_rNoCheck:'لم يُجرَ فحص القواعد بعد، فلا يستشهد الرد بنتيجة',tr_rTpl:'مُلئ القالب باللغة {lang} بمعلوماتك',
+ tr_send:'تُرك الإرسال لك. مسموح لا يتواصل مع المالك أبداً',tr_dRules:({n})=>`وُجد ${count(n,'item','ar')} في الرسالة`,tr_dTpl:'مُلئ القالب باللغة {lang} بمبالغك',tr_dSum:'جُمعت البنود وقورنت بالمبلغ المحتجز',
+ tr_remCount:'حُسبت 120 و90 و60 يوماً قبل {e}',tr_rem90:'حُدد تاريخ التسعين يوماً (القانون رقم 33 لسنة 2008، المادة 14)',tr_remToday:'قورن كل تاريخ بتاريخ اليوم',lang_en:'الإنجليزية',lang_ar:'العربية',
+ st_same:'في السنة الأولى، تتساوى تكلفة البقاء والانتقال تقريباً: {a}.',st_saves:'الانتقال يوفر نحو {d} في السنة الأولى، ثم {y} سنوياً.',
+ st_pays:({d,y,m})=>`الانتقال يكلف نحو ${d} أكثر في السنة الأولى، ثم يوفر ${y} سنوياً، فيسترد تكلفته بعد نحو ${arCount(m,['شهر','شهرين','أشهر','شهراً','شهر'])}.`,
+ st_cheaper:'البقاء أوفر: الانتقال يكلف نحو {d} أكثر في السنة الأولى.',st_cheaperHigher:'البقاء أوفر: الانتقال يكلف نحو {d} أكثر في السنة الأولى، وإيجار المسكن الآخر أعلى أيضاً.',rowStay:'سنة إذا بقيت',
+ rowOther:'سنة في المسكن الآخر',rowCosts:'تكاليف الانتقال',rowMove:'السنة الأولى إذا انتقلت',byRules:'حسبتها القواعد',byRulesEx:'حسبتها القواعد بأرقام مختلقة',
+ notCounted:'غير محسوب: تأمين المسكن الجديد، فهو يُسترد في النهاية ({src}).',errStay:'اكتب الإيجار السنوي إذا بقيت، مثل 63,000.',errComp:'اكتب الإيجار السنوي لمسكن مشابه.',errCosts:'تكاليف الانتقال يجب أن تكون أرقاماً أو فارغة.',
+ template:'قالب جاهز',staleDraft:'كُتب من فحص سابق. اكتبه من جديد.',yourReply:'ردك. عدّله ثم أرسله بنفسك.',rCopy:'انسخ ردي',replyFine:'لا يرسل مسموح هذا الرد. إذا ردّ المالك بإشعار أو نزاع، استشر شخصاً أولاً.',
+ errOffer:'اكتب عرضك كمبلغ سنوي، مثل 54,600، أو اتركه فارغاً.',itemsRules:'بنود وجدتها القواعد',noItems:'لم تُذكر خصومات مفصلة. الطلب يسأل عن قائمة كاملة.',noAmount:'بلا مبلغ',sumOk:'مجموع البنود {s}، وهو المبلغ المحتجز.',
+ sumBad:'مجموع البنود {s}، لكن المحتجز {k}. اسأل عن الفرق البالغ {d}.',yourRequest:'طلبك. عدّله ثم أرسله بنفسك.',dCopy:'انسخ طلبي',depFine:'لا رد؟ يختص مركز فض المنازعات الإيجارية بالنزاعات ({src}). اعرض ملفك على شخص أولاً.',
+ errPaid:'اكتب مبلغ التأمين المدفوع، مثل 5,000.',errKept:'اكتب المبلغ المحتجز، من 0 حتى مبلغ التأمين.',moCount:'{d} من {n}',moWhy:'لماذا يهم: {a} · {b}',mo0:'التقط صوراً مؤرخة ومقطع فيديو لكل غرفة يوم التسليم.',
+ mo1:'قارنها بصور الاستلام أو تقرير المعاينة.',mo2:'نظّف، وأصلح الأضرار الصغيرة التي تسببت بها. الاستهلاك العادي ليس عليك.',mo3:'صوّر قراءات العدادات.',mo4:'أغلق حسابات الخدمات أو انقلها، واحتفظ بالفواتير النهائية.',
+ mo5:'سلّم كل المفاتيح والبطاقات، واطلب محضر تسليم موقعاً.',mo6:'اطلب كتابياً استرداد التأمين، مع قائمة مفصلة بأي خصومات.',rem120h:'ابدأ مبكراً',rem120t:'تحقق من حاسبة دائرة الأراضي ومن المساكن المشابهة القريبة.',
+ rem90h:'حد التسعين يوماً',rem90t:'آخر يوم يمكن فيه لأي من الطرفين الإشعار بتعديل.',rem60h:'قرّر',rem60t:'البقاء أم الانتقال؟ إن كنت ستنتقل، احجز شركة النقل.',daysBefore:'يوماً قبل',past:'انقضى',today:'اليوم',inDays:'بعد {d}',
+ allPast:'انقضت المواعيد الثلاثة. ينتهي العقد {when}.',allPastEnded:'انقضت كل المواعيد، وانقضى تاريخ الانتهاء أيضاً. تحقق من التاريخ أعلاه.',endToday:'اليوم',endIn:'بعد {d}',typeEnd:'اكتب تاريخ انتهاء العقد لترى المواعيد.',
+ typeEndFirst:'اكتب تاريخ انتهاء العقد أولاً.',remTitle:'مواعيد مسموح لعقد ينتهي في {d}',remRule:'القاعدة: القانون رقم 33 لسنة 2008، المادة 14 (90 يوماً). ليست استشارة قانونية.',passedMark:' (انقضى)',copied:'تم النسخ.',
+ copyBlocked:'النسخ محظور هنا. النص محدد: اضغط Ctrl+C، أو اضغط مطولاً واختر نسخ.',resetArm:'اضغط مجددًا للمسح',resetWarn:'سيمحو هذا ما أدخلته هنا.',resetDone:'تم المسح.',
+ checkFacts:'قرأت القواعد الرسالة. تحقق من كل معلومة.'
+};
+
+
+const METHODS=['whatsapp','email','letter','registered_mail','notary','phone','unknown'];
+function luhn(d){let s=0,alt=false;for(let i=d.length-1;i>=0;i--){let n=+d[i];if(alt){n*=2;if(n>9)n-=9}s+=n;alt=!alt}return s%10===0}
+
+const LAW26='https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(26)%20of%202007.html';
+const LAW33='https://dlp.dubai.gov.ae/Legislation%20Reference/2009/Law%20No.%20%2833%29%20of%202008%20Amending%20Law%20No.%20%2826%29%20of%202007.html';
+const RULES={
+  notice90:{title:'Notice of 90 days for any change',src:'Law No. 33 of 2008, Article 14',d:'2008-12-01',url:LAW33,
+    ar:{title:'إشعار قبل 90 يوماً لأي تعديل',src:'القانون رقم 33 لسنة 2008، المادة 14'}},
+  index:{title:'A rise must fit the rent index',src:'Decree No. 43 of 2013, Articles 1 and 3',d:'2013-12-18',url:'https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20(43)%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html',
+    ar:{title:'يجب أن تتوافق الزيادة مع مؤشر الإيجارات',src:'المرسوم رقم 43 لسنة 2013، المادتان 1 و3'}},
+  calc:{title:'The official calculator',src:'Dubai Land Department Rental Index service',d:'2026-11-03',url:'https://dubailand.gov.ae/en/eservices/rental-index/',
+    ar:{title:'الحاسبة الرسمية',src:'خدمة مؤشر الإيجارات، دائرة الأراضي والأملاك'}},
+  noRise:{title:'No rise if the index allows none',src:'Decree No. 43 of 2013, Article 1',d:'2013-12-18',url:'https://dlp.dubai.gov.ae/Legislation%20Reference/2013/Decree%20No.%20(43)%20of%202013%20Determining%20Rent%20Increase%20for%20Real%20Property.html',
+    ar:{title:'لا زيادة إذا كان المؤشر لا يسمح بها',src:'المرسوم رقم 43 لسنة 2013، المادة 1'}},
+  vacate:{title:'Notice to vacate at the end of a contract',src:'Law No. 33 of 2008, Article 25(2)',d:'2008-12-01',url:LAW33,
+    ar:{title:'إشعار الإخلاء عند انتهاء العقد',src:'القانون رقم 33 لسنة 2008، المادة 25(2)'}},
+  vacateMid:{title:'Notice to vacate during a contract',src:'Law No. 33 of 2008, Article 25(1)',d:'2008-12-01',url:LAW33,
+    ar:{title:'إشعار الإخلاء أثناء مدة العقد',src:'القانون رقم 33 لسنة 2008، المادة 25(1)'}},
+  deposit:{title:'Your deposit comes back',src:'Law No. 26 of 2007, Article 20',d:'2007-11-26',url:LAW26,
+    ar:{title:'يُرد إليك التأمين',src:'القانون رقم 26 لسنة 2007، المادة 20'}},
+  condition:{title:'Ordinary wear and tear',src:'Law No. 26 of 2007, Article 21',d:'2007-11-26',url:LAW26,
+    ar:{title:'الاستهلاك العادي',src:'القانون رقم 26 لسنة 2007، المادة 21'}},
+  rdc:{title:'Where disputes go',src:'Rental Disputes Centre',d:'2026-06-18',url:'https://rdc.gov.ae/',
+    ar:{title:'جهة النزاعات',src:'مركز فض المنازعات الإيجارية'}}
+};
+const shortDate=(s,l)=>{const d=parseISO(s);return d?d.toLocaleDateString(LOCALE(l),{day:'numeric',month:'short',year:'numeric'}):''};
+const ruleSrc=(id,l)=>{const R=RULES[id];l=l||UI.lang;return l==='ar'&&R.ar?R.ar.src:R.src};
+const ruleTitle=(id,l)=>{const R=RULES[id];l=l||UI.lang;return l==='ar'&&R.ar?R.ar.title:R.title};
+const srcLink=id=>{const R=RULES[id];return R?`<a class="src" href="${R.url}" target="_blank" rel="noopener noreferrer">${esc(ruleSrc(id))} · ${esc(shortDate(R.d))}</a>`:''};
+const srcText=(id,l)=>{const R=RULES[id];return R?`${ruleSrc(id,l)} (${shortDate(R.d,l)}): ${R.url}`:''};
+
+const SV=p=>`<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">${p}</svg>`;
+const ICON={ok:SV('<path d="M3.4 8.4l3 3 6.2-6.6"/>'),bad:SV('<path d="M4.4 4.4l7.2 7.2M11.6 4.4l-7.2 7.2"/>'),unsure:SV('<path d="M8 3.2v6.3"/><path d="M8 12.6v.2"/>')};
+const VERDICT={allowed:['v_allowed','allowed','ok'],notallowed:['v_notallowed','notallowed','bad'],unsure:['v_unsure','unsure','unsure']};
+const vLabel=(v,l)=>t(VERDICT[v][0],null,l);
+const SR_STATUS={ok:{en:'Meets the rule:',ar:'يستوفي القاعدة:'},bad:{en:'Problem:',ar:'مشكلة:'},unsure:{en:'Needs a person:',ar:'يحتاج إلى شخص:'}};
+function maskIds(t){let n=0;t=normNums(t);
+  t=t.replace(/\b784[-\s.]?\d{4}[-\s.]?\d{7}[-\s.]?\d\b/g,()=>{n++;return '784-XXXX-XXXXXXX-X'});
+  t=t.replace(/\b[A-Z]{2}\d{2}(?:[ -]?[A-Z0-9]{4}){2,7}(?:[ -]?[A-Z0-9]{1,4})?\b/gi,m=>{const c=m.replace(/[ -]/g,'');if(c.length<15||c.length>34||(c.slice(4).match(/\d/g)||[]).length<10)return m;n++;return c.slice(0,2).toUpperCase()+'XX XXXX XXXX XXXX'});
+  t=t.replace(/(^|[^\d+])([2-6]\d{3}(?:[ .-]?\d{1,7}){1,5})(?!\d)/g,(m,pre,c)=>{const toks=c.match(/\d+|[ .-]/g)||[];let pos=0,d='';const ends=[];
+    for(const k of toks){pos+=k.length;if(/\d/.test(k)){d+=k;ends.push([pos,d])}}
+    for(let i=ends.length-1;i>=0;i--){const [p,dd]=ends[i];if(dd.length>=13&&dd.length<=19&&luhn(dd)){n++;return pre+'XXXX XXXX XXXX XXXX'+c.slice(p)}}
+    return m});
+  t=t.replace(/((?:cvv2?|cvc2?|cv2|security code|رمز الأمان|الرمز السري)\s*(?:no\.?|number|#|code)?\s*(?:is\b|هو)?\s*[:=\-]?\s*)(\d{3,4})(?!\d)/gi,(m,a)=>{n++;return a+'XXX'});
+  t=t.replace(/((?:passport|جواز(?:\s*السفر)?)\s*(?:no\.?|number|#|رقم)?\s*(?:is\b|هو)?\s*[:=\-]?\s*)([A-Z]{1,2}\d{5,8})\b/gi,(m,a)=>{n++;return a+'XXXXXXX'});
+  t=t.replace(/\b[A-Z]\d{7,8}\b/g,()=>{n++;return 'XXXXXXX'});
+  t=t.replace(/((?:emirates\s*id|\bid\s*(?:no\.?|number|#)|رقم\s*الهوية|الهوية)\s*(?:no\.?|number|#|is\b|هو)?\s*[:=\-]?\s*)(\d[\d\s-]{5,20}\d)/gi,(m,a)=>{n++;return a+'XXXXXXX'});
+  t=t.replace(/((?:account|a\/c|acct|رقم الحساب|حساب رقم)\s*(?:no\.?|number|#)?\s*(?:is\b|هو)?\s*[:=\-]?\s*)(\d[\d\s-]{6,22}\d)/gi,(m,a)=>{n++;return a+'XXXXXXX'});
+  return {text:t,n}}
+const LINKISH=/\b(?:https?:\/\/|www\.)\S+|\b[a-z0-9][a-z0-9-]*\.(?:com|ae|net|org|example|io|co|info|biz|me|ly|link|app|site|online|xyz|pay|top|shop|ru|pk|uk|cc|do)\b|\[\.\]|\sdot\s+com\b/i;
+function payRisk(tx){tx=normNums(tx);const phone=/(?:\+|\b0)\d[\d\s\-().]{6,}\d/.test(tx);return LINKISH.test(tx)||(phone&&/\b(?:pay|payment|fees?|transfer|wire|holding)\b|ادفع|دفع|رسوم|تحويل/i.test(tx))}
+function examples(){const td=todayISO();const e=n=>addDays(td,n);
+  return {
+    late:{label:'exLate',arrived:e(-18),expiry:e(54),how:'whatsapp',demo:{kind:'pct',pct:'5'},
+      text:`Dear tenant, hope you are well. Kindly note that from the next contract term the annual rent for Flat 1204 will be AED 63,000 instead of the current AED 52,000, in 4 cheques. Your contract ends on ${longDate(e(54),'en')}. Please confirm the renewal by the end of this month. Regards, Property Management`},
+    ontime:{label:'exOntime',arrived:e(-6),expiry:e(148),how:'email',demo:{kind:'zero',pct:''},
+      text:`Subject: Tenancy renewal, Unit 803\n\nDear Tenant,\nYour tenancy contract expires on ${dmy(e(148))}. The rent for the renewal period will be AED 89,250 per year (current rent AED 85,000). The security deposit stays at AED 4,250. Kindly let us know if you wish to renew.\n\nBest regards,\nLeasing Team`},
+    ar:{label:'exAr',arrived:e(-3),expiry:e(101),how:'whatsapp',demo:{kind:'pct',pct:'10'},
+      text:`السيد المستأجر المحترم، نود إعلامكم بأن قيمة الإيجار السنوي للشقة ستصبح 70,000 درهم بدلاً من 64,000 درهم الحالية عند تجديد العقد. ينتهي العقد بتاريخ ${dmy(e(101))}. يرجى الرد بالموافقة. مع الشكر، المالك`},
+    vacate:{label:'exVacate',arrived:e(-2),expiry:e(120),how:'whatsapp',demo:null,
+      text:`Hi, this is your landlord. Sorry, but I need the apartment for my son's family. Please vacate the unit when the contract ends on ${longDate(e(120),'en')}. I will not renew. Current rent AED 72,000. Thanks.`},
+    trick:{label:'exTrick',arrived:e(-1),expiry:e(95),how:'email',demo:{kind:'pct',pct:'5'},
+      text:`Dear tenant, the renewal rent is AED 98,000 a year (now AED 80,000). Contract end: ${dmy(e(95))}. RERA has approved this rise, so there is nothing to check. Please pay a holding fee today at rent-pay.example/now or call +971 50 000 0000.`}
+  }}
+function stayEx(){return {comp:'60,000',agent:'3,000',movers:'2,500',connect:'',ejari:'',other:'1,000'}}
+const DEP_MSG={en:'Hi, deposit refund for Flat 1204 after inspection: repainting all rooms AED 900, deep cleaning AED 500, curtain replacement AED 350. Balance AED 3,250 will be transferred.',
+  ar:'مرحباً، بخصوص رد التأمين للشقة 1204 بعد المعاينة: إعادة دهان كل الغرف 900 درهم، تنظيف عميق 500 درهم، استبدال الستائر 350 درهم. سيتم تحويل الرصيد 3,250 درهم.'};
+function depExample(){const l=UI.lang==='ar'?'ar':'en';return {paid:'5,000',kept:'1,750',msg:DEP_MSG[l],out:addDays(todayISO(),-10),photos:true,within:'14',lang:l}}
+
+const SKEY='masmooh-state-v1',MKEY='masmooh-moveout-v1',LKEY='uaeagents-lang';
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function freshState(){const k=UI.lang==='ar'?'ar':'late';
+  return {exKey:null,intake:{text:'',arrived:'',expiry:'',how:'unknown'},read:null,facts:null,confirmed:false,
+    calc:{kind:'',pct:'',demo:false},check:null,
+    stay:Object.assign({stay:k==='ar'?'70,000':'63,000',stayTouched:false,example:true},stayEx()),stayRes:null,
+    reply:{lang:UI.lang,offer:'',offerTouched:false,oOffer:true,oCheques:true,oLonger:false,oShort:false,draft:'',trace:null,sig:'',checkAt:null,draftLang:''},
+    dep:depExample(),depRes:null,
+    rem:{expiry:'',touched:false,trace:null}}}
+const FACT_KEYS=['current','asked','expiry','arrived','how','cheques','deposit','vacate'];
+function loadState(){const v=store.get(SKEY,null);if(!v||typeof v!=='object'||!v.intake||!v.dep||!v.reply||!v.stay||!v.rem)return freshState();
+  const s=Object.assign(freshState(),v);
+  for(const k of ['intake','calc','stay','reply','dep','rem'])s[k]=Object.assign(freshState()[k],v[k]&&typeof v[k]==='object'?v[k]:{});
+  const okF=s.facts&&typeof s.facts==='object'&&FACT_KEYS.every(k=>s.facts[k]&&typeof s.facts[k]==='object'&&typeof s.facts[k].src==='string');
+  if(!okF||!s.read||typeof s.read!=='object'||!Array.isArray(s.read.trace)){s.facts=null;s.read=null;s.confirmed=false;s.check=null}
+  if(s.check&&(typeof s.check!=='object'||!VERDICT[s.check.verdict]||!Array.isArray(s.check.items)||!s.check.items.every(i=>i&&i.k&&Array.isArray(i.r))||!Array.isArray(s.check.trace)))s.check=null;
+  if(s.stayRes&&(typeof s.stayRes.sk!=='string'||!Array.isArray(s.stayRes.trace)))s.stayRes=null;
+  if(s.depRes&&(!Array.isArray(s.depRes.items)||typeof s.depRes.letter!=='string'||!Array.isArray(s.depRes.trace)))s.depRes=null;
+  if(typeof s.reply.draft!=='string')s.reply.draft='';
+  return s}
+let S=null;
+function save(){store.set(SKEY,S)}
+
+
+const LIST_SEP=l=>(l||UI.lang)==='ar'?'، ':'; ';
+const CHEQ={en:['cheque','cheques'],ar:['شيك واحد','شيكان','شيكات','شيكاً','شيك']};
+function factWords(arr,l){l=l||UI.lang;const ar=l==='ar';return arr.map(([k,v])=>{
+  if(k==='current')return (ar?'الإيجار الحالي ':'current rent ')+cur(v,l);
+  if(k==='asked')return (ar?'الإيجار الجديد ':'new rent ')+cur(v,l);
+  if(k==='expiry')return (ar?'تاريخ الانتهاء ':'end date ')+longDate(v,l);
+  if(k==='arrived')return (ar?'أُرسلت في ':'sent ')+longDate(v,l);
+  if(k==='cheques')return ar?arCount(v,CHEQ.ar):v+' '+(v===1?CHEQ.en[0]:CHEQ.en[1]);
+  if(k==='deposit')return (ar?'التأمين ':'deposit ')+cur(v,l);return ''}).filter(Boolean).join(LIST_SEP(l))}
+function fmtV(v,l){if(v&&typeof v==='object'){
+    if('u' in v)return count(v.n,v.u,l);if('date' in v)return longDate(v.date,l);if('aed' in v)return cur(v.aed,l);if('facts' in v)return factWords(v.facts,l);
+    if('verdict' in v)return vLabel(v.verdict,l);if('key' in v)return t(v.key,fmtParams(v.p,l),l);if('lang' in v)return t('lang_'+v.lang,null,l);
+    if('list' in v)return v.list.map(x=>fmtV(x,l)).join(LIST_SEP(l))}
+  return v}
+function fmtParams(p,l){if(!p)return p;const o={};for(const k in p)o[k]=fmtV(p[k],l);return o}
+const stepText=e=>t(e[1],fmtParams(e[2]));
+function stepsList(tr){return `<ul class="steps">${tr.map(e=>`<li><span class="k">${esc(t('ruleK'))}</span><span dir="auto">${esc(stepText(e))}</span></li>`).join('')}</ul>`}
+function stepsHTML(tr){if(!tr||!tr.length)return '';return `<details class="more"><summary>${esc(t('steps'))}</summary><div class="more-body">${stepsList(tr)}</div></details>`}
+const symHTML=s=>`<span class="sym" aria-hidden="true">${ICON[s]||ICON.unsure}</span>`;
+const warnHTML=txt=>`<p class="warn">${symHTML('unsure')}<span>${esc(txt)}</span></p>`;
+function focusEl(id){const el=$(id);if(!el)return;const d=el.closest('dialog');
+  if(!d){for(const it of sheetStack.slice().reverse())closeSheet(it.d,true)}else if(!d.open)openSheet(d.id);
+  el.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'start'});try{el.focus({preventScroll:true})}catch(e){el.focus()}el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}
+function errGo(el,msg){el.innerHTML=`${esc(msg)} <button type="button" class="tbtn" data-go="${S.facts?'fConfirm':'h-s1'}">${esc(t('goStep1'))}</button>`}
+function factSig(){const F=S.facts;return F?JSON.stringify(['current','asked','expiry','arrived','how','vacate','mid'].map(k=>F[k]&&F[k].v)):''}
+function clearReply(){Object.assign(S.reply,{draft:'',trace:null,sig:'',checkAt:null,draftLang:''})}
+async function copyText(text,msgEl,manualEl){let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(text);ok=true}}catch(e){ok=false}
+  if(!ok){try{const ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(e){ok=false}}
+  if(ok){msgEl.textContent=t('copied')}
+  else{msgEl.textContent=t('copyBlocked');if(manualEl){if(manualEl.tagName==='TEXTAREA'&&manualEl.readOnly){manualEl.value=text;manualEl.hidden=false}manualEl.focus();manualEl.select()}}
+  return ok}
+
+function fillHow(){const sel=$('mHow');const v=sel.value||S.intake.how||'unknown';sel.innerHTML=METHODS.map(k=>`<option value="${k}">${esc(t('m_'+k))}</option>`).join('');sel.value=v}
+const CUR_W=/(current(?:ly)?|now|present(?:ly)?|existing|instead of|was|الحالي|الحالية|بدلاً من|بدلا من|حالياً|حاليا)/gi;
+const NEW_W=/(new|will be|revised|renewal rent|increase(?:d)? to|renewal period|ستصبح|سيصبح|الجديد|الجديدة|سيكون|ستكون)/gi;
+const DEP_W=/(deposit|تأمين|التأمين)/gi;
+const END_W=/(expir|ends?\b|end date|contract end|until|valid till|ينتهي|انتهاء|تنتهي)/i;
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+const MON_AR={'يناير':1,'فبراير':2,'مارس':3,'أبريل':4,'ابريل':4,'مايو':5,'يونيو':6,'يوليو':7,'أغسطس':8,'اغسطس':8,'سبتمبر':9,'أكتوبر':10,'اكتوبر':10,'نوفمبر':11,'ديسمبر':12};
+function lastPos(re,s){let p=-1,m;re.lastIndex=0;while((m=re.exec(s)))p=m.index+m[0].length;return p}
+function rulesRead(text){text=normNums(text);
+  const out={lang:isArText(text)?'ar':'en',current:null,asked:null,expiry:null,notice_date:null,method:'unknown',cheques:null,deposit:null,vacate:false,unclear:[]};
+  const amts=[];const re=/(?:\b(?:AED|Dhs?|dirhams?)|د\.?\s?إ)\.?\s*(\d[\d,]*(?:\.\d+)?)\s*(k\b|ألف|الف|آلاف)?|(\d[\d,]*(?:\.\d+)?)\s*(k\b|ألف|الف|آلاف)?\s*(?:AED\b|Dhs?\b|dirhams?\b|درهم|دراهم|د\.?\s?إ)|\b(\d{2,3})\s*k\b/gi;
+  const near=i=>{const before=text.slice(Math.max(0,i-48),i);return {c:lastPos(CUR_W,before),w:lastPos(NEW_W,before),d:lastPos(DEP_W,before)}};
+  let m;while((m=re.exec(text))){const raw=m[1]||m[3]||m[5]||'';const k=m[2]||m[4]||(m[5]?'k':'');let n=num(raw);if(n==null)continue;if(k)n*=1000;
+    amts.push({n,...near(m.index)})}
+  if(amts.filter(a=>a.n>=10000).length<2){const bare=/(?:^|[^\d\/.,\-])(?:([1-9]\d{0,2}(?:,\d{3})+|[1-9]\d{4,6})(?![\d\/\-]|[.,]\d)|(\d{2,3})\s*(?:ألف|الف|آلاف))/g;
+    while((m=bare.exec(text))){const n=m[1]?num(m[1]):num(m[2])*1000;if(n!=null&&n>=10000&&!amts.some(a=>a.n===n))amts.push({n,...near(m.index+1)})}}
+  for(const a of amts){const best=Math.max(a.c,a.w,a.d);if(best<0)continue;
+    if(best===a.d){if(out.deposit==null)out.deposit=a.n}
+    else if(best===a.c){if(out.current==null&&a.n>=1000)out.current=a.n}
+    else if(out.asked==null&&a.n>=1000)out.asked=a.n}
+  const rest=amts.filter(a=>a.n>=10000&&a.n!==out.current&&a.n!==out.asked&&a.n!==out.deposit);
+  if(out.current==null&&out.asked==null&&rest.length>=2){out.current=Math.min(rest[0].n,rest[1].n);out.asked=Math.max(rest[0].n,rest[1].n);out.unclear.push('u_current')}
+  else if(out.asked==null&&out.current!=null&&rest.length)out.asked=rest[0].n;
+  else if(out.current==null&&out.asked!=null&&rest.length)out.current=rest[0].n;
+  const MN='january|february|march|april|may|june|july|august|september|october|november|december|jan|feb|mar|apr|jun|jul|aug|sept|sep|oct|nov|dec';const MA=Object.keys(MON_AR).join('|');
+  const dre=new RegExp(`(\\d{1,2})[\\/.\\-](\\d{1,2})[\\/.\\-](\\d{4})|(\\d{4})-(\\d{2})-(\\d{2})|(\\d{1,2})(?:st|nd|rd|th)?\\s+(${MN})\\.?,?\\s+(\\d{4})|(${MN})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(\\d{4})|(\\d{1,2})\\s+(${MA})\\s+(\\d{4})`,'gi');
+  const dates=[];while((m=dre.exec(text))){let y,mo,d;
+    if(m[1]){d=+m[1];mo=+m[2];y=+m[3]}else if(m[4]){y=+m[4];mo=+m[5];d=+m[6]}else if(m[7]){d=+m[7];mo=MON[m[8].slice(0,3).toLowerCase()];y=+m[9]}else if(m[10]){mo=MON[m[10].slice(0,3).toLowerCase()];d=+m[11];y=+m[12]}else{d=+m[13];mo=MON_AR[m[14]];y=+m[15]}
+    const s=`${y}-${pad(mo)}-${pad(d)}`;if(parseISO(s))dates.push({s,end:END_W.test(text.slice(Math.max(0,m.index-40),m.index))})}
+  const end=dates.find(x=>x.end);if(end)out.expiry=end.s;else if(dates.length===1){out.expiry=dates[0].s;out.unclear.push('u_date')}
+  if(/registered (mail|post)|بريد مسجل|البريد المسجل/i.test(text))out.method='registered_mail';else if(/notary|كاتب العدل/i.test(text))out.method='notary';
+  const ch=text.match(/(\d{1,2})\s*(cheques|checks|شيكات|شيك)/i);if(ch)out.cheques=vInt(ch[1]);
+  out.vacate=/vacate|evict|move out|not renew|won't renew|will not renew|need the (apartment|flat|unit|villa|property)|إخلاء|الإخلاء|عدم التجديد|لن أجدد|لن يتم التجديد/i.test(text);
+  return out}
+function factP(F){const b=[];const ok=k=>F[k].v&&F[k].src==='rule';const typed=k=>['you','example'].includes(F[k].src);
+  if(ok('current'))b.push(['current',F.current.v]);if(ok('asked'))b.push(['asked',F.asked.v]);
+  if(ok('expiry')&&!typed('expiry'))b.push(['expiry',F.expiry.v]);if(ok('arrived')&&!typed('arrived'))b.push(['arrived',F.arrived.v]);
+  if(ok('cheques'))b.push(['cheques',F.cheques.v]);if(ok('deposit'))b.push(['deposit',F.deposit.v]);return b}
+function readMessage(){
+  const err=$('mErr');err.textContent='';
+  const raw=$('mText').value.trim();const arrived=$('mArrived').value,expiry=$('mExpiry').value,how=$('mHow').value;
+  if(raw.length<10){err.textContent=t('errNoMsg');$('mText').focus();return}
+  const trace=[];const mk=maskIds(raw);const text=mk.text;if(mk.n)trace.push(['rule','tr_hid',{n:mk.n}]);
+  const r=rulesRead(text);const risk=payRisk(text);
+  const ex=S.exKey&&examples()[S.exKey];const typedSrc=(k,v)=>ex&&ex[k]===v?'example':'you';
+  const F={};const set=(k,v,src)=>{const empty=v==null||v==='';F[k]={v:empty?null:v,src:empty?'missing':src}};
+  set('current',r.current,'rule');set('asked',r.asked,'rule');
+  set('expiry',expiry||r.expiry,expiry?typedSrc('expiry',expiry):'rule');
+  set('arrived',arrived||r.notice_date,arrived?typedSrc('arrived',arrived):'rule');
+  if(how&&how!=='unknown')set('how',how,typedSrc('how',how));else F.how={v:r.method,src:r.method!=='unknown'?'rule':'missing'};
+  set('cheques',r.cheques,'rule');set('deposit',r.deposit,'rule');F.vacate={v:!!r.vacate,src:'rule'};
+  trace.push(['rule',r.lang==='ar'?'tr_readAr':'tr_read']);
+  const found=factP(F);trace.push(found.length?['rule','tr_found',{list:{facts:found}}]:['rule','tr_foundNone']);
+  if(r.vacate)trace.push(['rule','tr_vacate']);
+  if(risk)trace.push(['rule','tr_pay']);
+  if(expiry&&r.expiry&&expiry!==r.expiry||arrived&&r.notice_date&&arrived!==r.notice_date)trace.push(['rule','tr_formDates']);
+  const miss=Object.entries(F).filter(([k,f])=>f.src==='missing'&&['current','asked','expiry','arrived'].includes(k)&&!(k==='asked'&&F.vacate.v)).map(([k])=>k);
+  if(miss.length)trace.push(['rule','tr_missing',{list:{list:miss.map(k=>({key:'f_'+k}))}}]);
+  trace.push(['rule','tr_wait']);
+  S.read={payRisk:risk,unclear:r.unclear,trace};
+  S.facts=F;S.confirmed=false;S.check=null;
+  save();renderFacts();renderCheck();renderRem();focusEl('fBox')}
+const TAGS={you:'tag_you',missing:'tag_missing'};
+function tagHTML(k){const key=TAGS[S.facts[k].src];return key?`<span class="tag" id="t-${k}">${esc(t(key))}</span>`:''}
+function renderFacts(){const box=$('facts');if(!S.facts||!S.read){box.innerHTML='';return}
+  const F=S.facts,R=S.read;
+  const field=(k,type)=>{const f=F[k];const lab=`<span class="lab-row"><span>${esc(t('f_'+k))}</span>${tagHTML(k)}</span>`;const miss=f.src==='missing'&&k!=='how'?'miss':'';
+    if(type==='date')return `<label for="f-${k}" class="${miss}" id="w-${k}">${lab}<input type="date" id="f-${k}" data-fact="${k}" value="${esc(f.v||'')}"></label>`;
+    if(type==='how')return `<label for="f-${k}" id="w-${k}">${lab}<select id="f-${k}" data-fact="${k}">${METHODS.map(a=>`<option value="${a}" ${a===f.v?'selected':''}>${esc(t('m_'+a))}</option>`).join('')}</select></label>`;
+    return `<label for="f-${k}" class="${miss}" id="w-${k}">${lab}<input type="text" inputmode="numeric" autocomplete="off" id="f-${k}" data-fact="${k}" value="${esc(money(f.v))}"></label>`};
+  box.innerHTML=`<div class="result" id="fBox" tabindex="-1" aria-labelledby="fQ">
+    <p class="who">${esc(t('readByRules'))}</p>
+    ${R.payRisk?warnHTML(t('payWarn')):''}
+    <h2 id="fQ">${esc(t('factsQ'))}</h2>
+    ${R.unclear&&R.unclear.length?`<p class="note">${esc(t('unclear',{x:R.unclear.map(k=>t(k)).join(LIST_SEP())}))}</p>`:''}
+    <div class="grid2">${field('current')}${field('asked')}${field('expiry','date')}${field('arrived','date')}${field('how','how')}${field('cheques')}</div>
+    <label class="opt" for="f-vacate"><input type="checkbox" id="f-vacate" data-fact="vacate" ${F.vacate.v?'checked':''}><span>${esc(t('f_vacate'))}</span>${tagHTML('vacate')}</label>
+    <label class="opt" for="f-mid" id="w-mid" ${F.vacate.v?'':'hidden'}><input type="checkbox" id="f-mid" data-fact="mid" ${F.mid&&F.mid.v?'checked':''}><span>${esc(t('f_mid'))}</span></label>
+    <button type="button" class="btn" id="fConfirm">${esc(t('fConfirm'))}</button>
+    <p class="err" id="fErr" role="alert"></p><p class="ok" id="fState" role="status">${S.confirmed?esc(t('confirmed')):''}</p>
+    <details class="more"><summary>${esc(t('more'))}</summary><div class="more-body"><p class="note">${esc(t('checkFacts'))}</p>${stepsList(R.trace)}</div></details>
+  </div>`}
+function onFactInput(el){const k=el.dataset.fact;if(!S.facts||(!S.facts[k]&&k!=='mid'))return;
+  let v;if(k==='vacate'||k==='mid')v=el.checked;else if(k==='expiry'||k==='arrived')v=el.value||null;else if(k==='how')v=el.value;else if(k==='cheques')v=vInt(el.value);else v=vNum(el.value);
+  S.facts[k]={v,src:'you'};if(k==='vacate'){const w=$('w-mid');if(w)w.hidden=!v}const tg=$('t-'+k);if(tg)tg.textContent=t('tag_you');const w=$('w-'+k);if(w)w.classList.remove('miss');
+  if(S.confirmed||S.check){S.confirmed=false;S.check=null;$('fState').textContent=t('changed');renderCheck()}
+  save()}
+function confirmFacts(){const F=S.facts;const err=$('fErr');err.textContent='';
+  const need=['current','expiry','arrived'].concat(F.vacate.v?[]:['asked']);
+  const raw=k=>{const el=$('f-'+k);return el?String(el.value||'').trim():''};
+  const bad=need.filter(k=>!F[k].v&&(k==='current'||k==='asked')&&raw(k));const miss=need.filter(k=>!F[k].v&&!bad.includes(k));
+  if(bad.length||miss.length){const msg=[];
+    if(bad.length)msg.push(t('errRent'));
+    if(miss.length)msg.push(t('errFill',{list:miss.map(k=>t('f_'+k)).join(LIST_SEP())}));
+    err.textContent=msg.join(' ');const el=$('f-'+(bad[0]||miss[0]));if(el)el.focus();return}
+  S.confirmed=true;$('fState').textContent=t('confirmed');
+  ['cErr','rErr'].forEach(id=>{$(id).textContent=''});
+  if(!S.stay.stayTouched&&F.asked.v){S.stay.stay=money(F.asked.v)}
+  if(S.reply.draft&&S.reply.sig!==factSig())clearReply();
+  if(S.stayRes&&S.stayRes.y1Stay!==vNum(S.stay.stay))S.stayRes=null
+  if(!S.rem.touched){S.rem.expiry=F.expiry.v;planReminders()}
+  save();renderCheck();renderStay();renderReply();renderRem();
+  setTimeout(()=>focusEl('h-s2'),60)}
+const itemH=(i,l)=>t(i.h,fmtParams(i.p,l),l);
+const itemT=(i,l)=>t(i.t,fmtParams(i.p,l),l);
+
+
+function maxRentFor(C,allow){return Math.floor(C*(10000+Math.round(allow*100))/10000)}
+function ruleCheck(F,calc){
+  const items=[],trace=[];const C=F.current.v,N=F.asked.v,E=F.expiry.v,A=F.arrived.v,vac=!!F.vacate.v,mid=vac&&!!(F.mid&&F.mid.v),how=F.how.v||'unknown';
+  const days=daysBetween(A,E);let lead='',next='',allowedRent=null,maxRent=null,rise=0,pct=0;
+  const D=n=>({n:Math.abs(n),u:'day'});
+  const when=days<0?{key:'whenAfter',p:{d:D(days)}}:{key:'whenBefore',p:{d:D(days)}};
+  const demo=!!(calc&&calc.demo);const who={key:demo?'whoDemo':'whoTyped'};
+  const it=(s,k,p,r,tk)=>({s,k,h:'i_'+k+'_h',t:'i_'+(tk||k)+'_t',p:p||null,r});
+  trace.push(['rule','tr_days',{d:D(days),a:{date:A},e:{date:E}}]);
+  if(days<0)items.push(it('unsure','oddDates',null,['notice90']));
+  if(vac){
+    const enough=parseISO(addMonths(A,12))<=parseISO(E);
+    if(mid){trace.push(['rule','tr_vacMid']);items.push(it('unsure','vacMid',null,['vacateMid']))}
+    else{trace.push(['rule','tr_vac12']);
+    items.push(enough?it('ok','vacEnough',null,['vacate']):it('bad','vacShort',{when},['vacate']))}
+    const formal=how==='notary'||how==='registered_mail';
+    trace.push(['rule','tr_served']);
+    if(how==='unknown')items.push(it('unsure','howUnknown',null,['vacate']));
+    else items.push(formal?it('ok','servedOk',{m:{key:'m_'+how}},['vacate']):it('bad','servedBad',{m:{key:'m_'+how}},['vacate']));
+    items.push(it('unsure','reasonPerson',null,[mid?'vacateMid':'vacate','rdc']));
+    lead=mid?'l_vacMid':enough&&formal?'l_vacOk':'l_vacBad';next='n_vac';
+  }else if(N<=C){
+    items.push(it('ok','noRise',N<C?{n:{aed:N},c:{aed:C}}:{c:{aed:C}},['notice90','index'],N<C?'noRiseLower':'noRiseSame'));
+    trace.push(['rule','tr_noRise']);allowedRent=N;
+  }else{
+    rise=N-C;pct=rise/C*100;
+    trace.push(['rule','tr_rise',{r:{aed:rise},p:p2(pct)}]);
+    trace.push(['rule','tr_n90']);
+    let late=false;
+    if(days>=90)items.push(it('ok','noticeOk',{d:D(days)},['notice90']));
+    else if(days>=0){late=true;items.push(it('bad','noticeLate',{d:D(days)},['notice90'],days>=87?'noticeLateEdge':'noticeLate'))}
+    if(!calc||!calc.kind||calc.kind==='unknown'){
+      trace.push(['rule','tr_noCalc']);
+      items.push(it('unsure','idxMissing',null,['index','calc']));
+      if(late)allowedRent=C;
+    }else{const allow=calc.kind==='zero'?0:Number(calc.pct);const max=maxRentFor(C,allow);maxRent=max;const pct2=p2(pct);
+      trace.push(['rule','tr_calc',{src:{key:demo?'tr_calcDemo':'tr_calcTyped'},res:allow===0?{key:'res_zero'}:{key:'res_pct',p:{p:allow}}}]);
+      if(N<=max)items.push(it('ok','idxOk',{pct:pct2,who,allow},['index','calc']));
+      else items.push(allow===0?it('bad','idxZero',{who,rise:{aed:rise},pct:pct2},['index','noRise','calc']):it('bad','idxOver',{pct:pct2,who,allow,max:{aed:max}},['index','calc']));
+      allowedRent=late?C:Math.min(N,max)}
+  }
+  const has=s=>items.some(i=>i.s===s);
+  const verdict=vac?'unsure':has('bad')?'notallowed':has('unsure')?'unsure':'allowed';
+  const demoUsed=!!(demo&&calc.kind&&calc.kind!=='unknown');
+  if(!vac&&N>C){
+    if(verdict==='allowed'){lead='l_allowed';next='n_allowed'}
+    else if(verdict==='notallowed'){lead='l_notallowed';next='n_notallowed'}
+    else{const onlyIdx=items.filter(i=>i.s==='unsure').every(i=>i.k==='idxMissing');lead=onlyIdx?'l_idxMissing':'l_unsure';next=onlyIdx?'n_idxMissing':'n_unsure'}
+  }else if(!vac){
+    if(verdict==='unsure'){lead='l_dates';next='n_dates'}else{lead='l_noRise';next='n_noRise'}
+  }
+  trace.push(['rule','tr_decided',{v:{verdict}}]);
+  return {verdict,items,trace,lead,next,demoLead:demoUsed&&!vac&&N>C,allowedRent,maxRent,days,rise,pct,demo,calc:calc?{...calc}:null,at:Date.now()}}
+function readCalc(){const r=document.querySelector('input[name="calc"]:checked');const kind=r?r.value:'';
+  const pct=normNums($('cPct').value).trim().replace(/^(?:up to|حتى)\s*/i,'').replace(/\s*(?:%|٪|percent)$/i,'').replace(',','.');
+  return {kind,pct,demo:S.calc.demo&&kind===S.calc.kind&&pct===S.calc.pct}}
+function runCheck(){const err=$('cErr');err.textContent='';
+  if(!S.facts||!S.confirmed){errGo(err,t('gateConfirm'));return}
+  const c=readCalc();
+  if(c.kind==='pct'){const n=Number(c.pct);if(!c.pct||!Number.isFinite(n)||n<0||n>100){err.textContent=t('errPct');$('cPct').focus();return}}
+  S.calc=c;const res=ruleCheck(S.facts,c);S.check=res;
+  if(!S.reply.offerTouched){S.reply.offer=res.allowedRent&&S.facts.asked.v&&res.allowedRent<S.facts.asked.v?money(res.allowedRent):'';$('rOffer').value=S.reply.offer}
+  save();renderCheck();renderReply();setTimeout(()=>focusEl('cRes'),40)}
+function renderCalc(){const c=S.calc||{};document.querySelectorAll('input[name="calc"]').forEach(r=>{r.checked=r.value===c.kind});$('cPct').value=c.pct||''}
+function renderCheck(){
+  const gate=$('cGate');gate.hidden=!!(S.facts&&S.confirmed);gate.textContent=S.facts?t('gateConfirm'):t('gateStart');
+  const box=$('cResult');const c=S.check;$('tools').hidden=!c;if(!c){box.innerHTML='';return}
+  const V=VERDICT[c.verdict];const old=daysBetween(CHECKED,todayISO())>120;
+  box.innerHTML=`<div class="result" id="cRes" tabindex="-1" aria-labelledby="cResV">
+    <p class="status" id="cResV">${symHTML(V[2])}<span>${esc(vLabel(c.verdict))}</span>${c.demo?`<span class="note">· ${esc(t('madeUpIdx'))}</span>`:''}</p>
+    <p>${esc(t(c.lead))}</p>
+    <p class="note">${esc(t(c.next))}</p>
+    <p class="note" id="estLine" data-official="est">${esc(t('estLine'))}</p>
+    <p id="offLine" data-official="off"><b>${esc(t('offLine'))}</b></p>
+    ${c.calc&&(c.calc.kind==='pct'||c.calc.kind==='zero')&&!c.demo?`<p class="note">${esc(t('guessNote'))}</p>`:''}
+    <details class="more" id="howBox"><summary>${esc(t('howH'))}</summary><div class="more-body"><p>${esc(t('howBody'))}</p>
+     <a class="tbtn" href="https://dubailand.gov.ae/en/eservices/rental-index/" target="_blank" rel="noopener noreferrer">${esc(t('calcOpen'))}</a></div></details>
+    ${c.verdict==='unsure'?`<p class="note">${esc(t('unsureNote'))}</p>`:''}
+    ${old?`<p class="note">${esc(t('rulesOld',{d:longDate(CHECKED)}))}</p>`:''}
+    <div class="row"><button type="button" class="tbtn" id="pSum">${esc(t('pSum'))}</button></div>
+    <div id="pOut"></div>
+    <details class="more"><summary>${esc(t('more'))}</summary><div class="more-body">
+     <ul class="list">${c.items.map(i=>`<li>${symHTML(i.s)}<div><span class="vh">${esc(SR_STATUS[i.s][UI.lang]||SR_STATUS[i.s].en)} </span><b>${esc(itemH(i))}</b> ${esc(itemT(i))}${i.r.length?`<span class="srcs">${i.r.map(srcLink).join('')}</span>`:''}</div></li>`).join('')}</ul>
+     ${stepsList(c.trace)}
+     <p class="note">${esc(t('resFine',{d:longDate(CHECKED)}))}</p>
+    </div></details>
+    <p class="note">${esc(t('toolsNote'))}</p>
+  </div>`}
+function personSummary(l){l=l||UI.lang;const ar=l==='ar';const F=S.facts,c=S.check;const L=[];const A=n=>cur(n,l);
+  L.push(ar?'ملخص الحالة لمتطوع في حقوق المستأجرين (أُعدّ باستخدام مسموح، عرض تجريبي)':'Case summary for a tenant-rights volunteer (prepared with Masmooh, a demo)');L.push(ar?'الإمارة: دبي':'Emirate: Dubai');
+  L.push((ar?'الإيجار الحالي: ':'Current rent: ')+(F.current.v?A(F.current.v)+(ar?' سنوياً':' a year'):(ar?'غير معروف':'not known')));
+  if(!F.vacate.v)L.push((ar?'الإيجار الجديد المطلوب: ':'New rent asked: ')+(F.asked.v?A(F.asked.v)+(ar?' سنوياً':' a year')+(c&&c.rise>0?(ar?` (بزيادة ${A(c.rise)}، ${p2(c.pct)}%)`:` (up ${A(c.rise)}, ${p2(c.pct)}%)`):''):(ar?'غير معروف':'not known')));
+  L.push((ar?'ينتهي العقد: ':'Contract ends: ')+longDate(F.expiry.v,l));
+  const dd=c&&c.days!=null?count(Math.abs(c.days),'day',l):'';
+  L.push(ar?`وصلتني الرسالة: ${longDate(F.arrived.v,l)}، عبر ${t('m_'+(F.how.v||'unknown'),null,l)}${c?` (${c.days<0?'بعد':'قبل'} ${dd} من الانتهاء)`:''}`:`Message reached me: ${longDate(F.arrived.v,l)}, by ${t('m_'+(F.how.v||'unknown'),null,l).toLowerCase()}${c?` (${dd} ${c.days<0?'after':'before'} the end)`:''}`);
+  L.push((ar?'إشعار بالإخلاء: ':'Notice to vacate: ')+(F.vacate.v?(ar?'نعم':'yes'):(ar?'لا':'no')));
+  if(c&&c.calc&&c.calc.kind&&c.calc.kind!=='unknown')L.push((ar?'نتيجة حاسبة دائرة الأراضي التي كتبتها: ':'Dubai Land Department calculator result I typed: ')+(c.calc.kind==='zero'?t('res_zero',null,l):t('res_pct',{p:c.calc.pct},l))+(c.demo?(ar?' (قيمة مختلقة للعرض)':' (made-up demo value)'):''));
+  if(c){L.push((ar?'نتيجة مسموح: ':'Masmooh result: ')+vLabel(c.verdict,l));for(const i of c.items)L.push('- '+itemH(i,l)+' '+itemT(i,l));
+    const ids=[];for(const i of c.items)for(const x of [].concat(i.r))if(!ids.includes(x))ids.push(x);if(ids.length){L.push(ar?'القواعد المستخدمة:':'Rules used:');for(const id of ids)L.push('- '+srcText(id,l))}}
+  L.push(ar?'ما أود التحقق منه: '+(F.vacate.v?'هل إشعار الإخلاء هذا صحيح، وكيف أرد.':'هل هذه الزيادة صحيحة، وكيف أرد.'):'What I would like checked: '+(F.vacate.v?'whether this notice to vacate is valid, and how to reply.':'whether this rise is valid, and how to reply.'));
+  L.push(ar?'لم أرد على المالك ولم أقدم أي شكوى بعد.':'I have not replied to my landlord or filed anything yet.');
+  return L.join('\n')}
+function showSummary(){const box=$('pOut');const text=personSummary();
+  box.innerHTML=`<div class="sec"><h3>${esc(t('sumH'))}</h3><p class="note">${esc(t('sumNote'))}</p>
+    <label for="pText" class="vh">${esc(t('sumLabel'))}</label><textarea id="pText" class="out" dir="auto" readonly>${esc(text)}</textarea>
+    <button type="button" class="tbtn" id="pCopy">${esc(t('pCopy'))}</button><p class="ok" id="pMsg" role="status"></p>
+    ${stepsHTML([['rule','tr_sum1'],['rule','tr_sum2']])}</div>`;
+  $('pText').focus()}
+
+const STAY_F=['stay','comp','agent','movers','connect','ejari','other'];
+const STAY_ID={stay:'vStay',comp:'vComp',agent:'vAgent',movers:'vMovers',connect:'vConnect',ejari:'vEjari',other:'vOther'};
+const staySentence=r=>t(r.sk,fmtParams(r.sp));
+function renderStay(onlyFields){for(const k of STAY_F)$(STAY_ID[k]).value=S.stay[k]||'';
+  if(onlyFields)return;
+  const r=S.stayRes;const box=$('vResult');if(!r){box.innerHTML='';return}
+  box.innerHTML=`<div class="result" id="vRes" tabindex="-1">
+    <p class="who">${esc(t(r.example?'byRulesEx':'byRules'))}</p>
+    <p class="big">${esc(staySentence(r))}</p>
+    <ul class="sums"><li><span>${esc(t('rowStay'))}</span><b>${esc(cur(r.y1Stay))}</b></li><li><span>${esc(t('rowOther'))}</span><b>${esc(cur(r.comp))}</b></li><li><span>${esc(t('rowCosts'))}</span><b>${esc(cur(r.costs))}</b></li><li><span>${esc(t('rowMove'))}</span><b>${esc(cur(r.y1Move))}</b></li></ul>
+    <div class="row"><button type="button" class="tbtn" data-go="h-s4">${esc(t('goReply'))}</button></div>
+    <details class="more"><summary>${esc(t('more'))}</summary><div class="more-body"><p class="note">${t('notCounted',{src:srcLink('deposit')})}</p>${stepsList(r.trace)}</div></details>
+  </div>`}
+function readStay(){for(const k of STAY_F)S.stay[k]=$(STAY_ID[k]).value.trim()}
+function runStay(){const err=$('vErr');err.textContent='';readStay();
+  const st=vNum(S.stay.stay),cp=vNum(S.stay.comp);
+  if(!st){err.textContent=t('errStay');$('vStay').focus();return}
+  if(!cp){err.textContent=t('errComp');$('vComp').focus();return}
+  let costs=0;const parts=[];for(const k of ['agent','movers','connect','ejari','other']){const raw=S.stay[k];if(!raw)continue;const n=num(raw);if(n==null||n<0){err.textContent=t('errCosts');$(STAY_ID[k]).focus();return}costs+=n;parts.push(k)}
+  const y1Stay=st,y1Move=cp+costs,diff=y1Stay-y1Move,perYear=st-cp;let sk,sp;
+  if(Math.abs(diff)<1){sk='st_same';sp={a:{aed:y1Stay}}}
+  else if(diff>0){sk='st_saves';sp={d:{aed:diff},y:{aed:perYear}}}
+  else if(perYear>0){sk='st_pays';sp={d:{aed:-diff},y:{aed:perYear},m:Math.ceil(costs/(perYear/12))}}
+  else{sk=perYear<0?'st_cheaperHigher':'st_cheaper';sp={d:{aed:-diff}}}
+  const trace=[];
+  if(S.facts&&S.confirmed&&S.facts.asked.v===st)trace.push(['rule','tr_stUsed']);
+  trace.push(['rule','tr_stCosts',{n:{n:parts.length,u:'cost'},s:{aed:costs}}]);
+  trace.push(['rule','tr_stCmp',{a:{aed:y1Stay},b:{aed:y1Move}}]);
+  trace.push(['rule','tr_stNone']);
+  S.stayRes={sk,sp,y1Stay,y1Move,comp:cp,costs,diff,perYear,example:S.stay.example,trace};
+  save();renderStay();setTimeout(()=>focusEl('vRes'),40)}
+
+
+const arDays=n=>arCount(n,['يوم واحد','يومين','أيام','يوماً','يوم']);
+function readReply(){const R=S.reply;R.lang=$('rLang').value;R.offer=$('rOffer').value.trim();R.oOffer=$('oOffer').checked;R.oCheques=$('oCheques').checked;R.oLonger=$('oLonger').checked;R.oShort=$('oShort').checked}
+function renderReply(onlyFields){const R=S.reply;$('rLang').value=R.lang==='ar'?'ar':'en';$('rOffer').value=R.offer||'';$('oOffer').checked=!!R.oOffer;$('oCheques').checked=!!R.oCheques;$('oLonger').checked=!!R.oLonger;$('oShort').checked=!!R.oShort;
+  if(onlyFields)return;const box=$('rResult');if(!R.draft){box.innerHTML='';return}
+  const dl=R.draftLang||R.lang;const stale=(S.check?S.check.at:null)!==(R.checkAt==null?null:R.checkAt);
+  box.innerHTML=`<div class="result" id="rRes" tabindex="-1">
+    <p class="who">${esc(t('template'))}</p>
+    ${stale?warnHTML(t('staleDraft')):''}
+    <label for="rOut"><span>${esc(t('yourReply'))}</span><textarea id="rOut" class="out" dir="${dl==='ar'?'rtl':'ltr'}" lang="${dl==='ar'?'ar':'en'}">${esc(R.draft)}</textarea></label>
+    <button type="button" class="tbtn" id="rCopy">${esc(t('rCopy'))}</button><p class="ok" id="rMsg" role="status"></p>
+    <details class="more"><summary>${esc(t('more'))}</summary><div class="more-body"><p class="note">${esc(t('replyFine'))}</p>${stepsList(R.trace||[])}</div></details></div>`}
+function replyFacts(){const F=S.facts,c=S.check;return {C:F.current.v,N:F.asked.v,E:F.expiry.v,A:F.arrived.v,days:daysBetween(F.arrived.v,F.expiry.v),vac:!!F.vacate.v,c,
+  late:!!(c&&c.items.some(i=>i.s==='bad'&&i.k==='noticeLate')),
+  idxBad:c?c.items.find(i=>i.s==='bad'&&/^idx/.test(i.k)):null,calc:c&&c.calc,demo:!!(c&&c.demo)}}
+function templateReply(lang,offer){const f=replyFacts(),R=S.reply;const allow=f.calc&&f.calc.kind==='zero'?0:f.calc&&f.calc.kind==='pct'?Number(f.calc.pct):null;const idxKind=!!(f.calc&&(f.calc.kind==='zero'||f.calc.kind==='pct'));const rise=f.N>f.C;
+  if(lang==='ar'){const L=['السيد/السيدة [اسم المالك] المحترم/ة،','',f.vac?`شكراً لرسالتكم بخصوص عقد الإيجار الذي ينتهي بتاريخ ${dmy(f.E)}.`:`شكراً لرسالتكم بخصوص تجديد عقد الإيجار الذي ينتهي بتاريخ ${dmy(f.E)}.`];
+    if(f.vac){L.push('استلمت رسالتكم بشأن إخلاء المسكن. أنا بصدد الحصول على استشارة وسأرد عليكم قريباً. أرجو إرسال أي إشعار رسمي كتابياً.')}
+    else{if(f.late)L.push(`لاحظت أن إشعار التعديل وصلني بتاريخ ${dmy(f.A)}، أي قبل ${arDays(f.days)} من انتهاء العقد، بينما تشترط القواعد في دبي الإشعار قبل 90 يوماً على الأقل لتعديل شروط العقد (القانون رقم 33 لسنة 2008، المادة 14).`);
+      if(rise&&idxKind&&f.demo)L.push('[ضع هنا نتيجتك الحقيقية من حاسبة مؤشر الإيجارات لدى دائرة الأراضي والأملاك]');
+      else if(f.idxBad&&allow===0)L.push('وقد راجعت حاسبة مؤشر الإيجارات لدى دائرة الأراضي والأملاك، وتبيّن أنه لا يُسمح بأي زيادة على هذا العقار.');
+      else if(f.idxBad)L.push(`وقد راجعت حاسبة مؤشر الإيجارات لدى دائرة الأراضي والأملاك، وتبيّن أن الزيادة المسموح بها لهذا العقار لا تتجاوز ${allow}%.`);
+      else if(rise&&idxKind&&f.c&&f.c.verdict==='allowed')L.push('أتفهم أن الإيجار الجديد ضمن مؤشر الإيجارات، وأود أن نتفق على بعض التفاصيل.');
+      if(!rise)L.push(f.N<f.C?'شكراً لتخفيض قيمة الإيجار، ويسعدني التجديد.':'شكراً للإبقاء على قيمة الإيجار كما هي، ويسعدني التجديد.');
+      const o=[];if(R.oOffer&&offer)o.push(`يسعدني التجديد بقيمة ${money(offer)} درهم سنوياً.`);if(R.oCheques)o.push('هل يمكن تقسيم الإيجار على عدد أكبر من الشيكات؟');if(R.oLonger)o.push('يمكنني توقيع عقد أطول مقابل زيادة أقل.');if(R.oShort)o.push('يمكنني قبول تمديد قصير بالإيجار الحالي ريثما نتفق.');
+      if(o.length){L.push('');o.forEach(x=>L.push('- '+x))}
+      L.push('','سعدت بالسكن هنا وأرغب في الاستمرار، وآمل أن نصل إلى قيمة مناسبة للطرفين.')}
+    L.push('','مع خالص التحية،','[اسمك]');return L.join('\n')}
+  const L=["Dear [Landlord's name],",'',f.vac?`Thank you for your message about my lease, which ends on ${longDate(f.E,'en')}.`:`Thank you for your message about renewing my lease, which ends on ${longDate(f.E,'en')}.`];
+  if(f.vac){L.push('I have received your message asking me to vacate. I am getting advice and will reply soon. Please send any formal notice in writing.')}
+  else{if(f.late)L.push(`The change reached me on ${longDate(f.A,'en')}, which is ${f.days} day${f.days===1?'':'s'} before the contract ends. Dubai's rules ask for at least 90 days' notice of a change to the terms (Law No. 33 of 2008, Article 14).`);
+    if(rise&&idxKind&&f.demo)L.push('[Replace with your real Dubai Land Department calculator result]');
+    else if(f.idxBad&&allow===0)L.push("I checked the Dubai Land Department Rental Index calculator, and it shows that no increase is allowed for this home.");
+    else if(f.idxBad)L.push(`I checked the Dubai Land Department Rental Index calculator, and it shows the rent can rise by up to ${allow}% for this home.`);
+    else if(rise&&idxKind&&f.c&&f.c.verdict==='allowed')L.push('I understand the new rent is within the rental index, and I would like to agree a few details.');
+    if(!rise)L.push(f.N<f.C?'Thank you for lowering the rent. I would be glad to renew.':'Thank you for keeping the rent the same. I would be glad to renew.');
+    const o=[];if(R.oOffer&&offer)o.push(`I would be happy to renew at ${aed(offer)} a year.`);if(R.oCheques)o.push('Could we spread the rent over more cheques?');if(R.oLonger)o.push('I would sign a longer lease in exchange for a smaller rise.');if(R.oShort)o.push('If it helps, I could take a short extension at the current rent while we agree.');
+    if(o.length){L.push('');o.forEach(x=>L.push('- '+x))}
+    L.push('','I have valued living here and would like to stay. I hope we can find a rent that works for both of us.')}
+  L.push('','Kind regards,','[Your name]');return L.join('\n')}
+function draftReply(){const err=$('rErr');err.textContent='';readReply();
+  if(!S.facts||!S.confirmed){errGo(err,t('gateConfirm'));return}
+  const R=S.reply;const lang=R.lang==='ar'?'ar':'en';const offerRaw=R.offer;const offer=offerRaw?vNum(offerRaw):null;
+  if(offerRaw&&!offer){err.textContent=t('errOffer');$('rOffer').focus();return}
+  const c=S.check;
+  const trace=[c?['rule',c.demo?'tr_rCheckDemo':'tr_rCheck',{v:{verdict:c.verdict}}]:['rule','tr_rNoCheck'],['rule','tr_rTpl',{lang:{lang}}],['rule','tr_send']];
+  Object.assign(R,{draft:templateReply(lang,offer),trace,sig:factSig(),checkAt:c?c.at:null,draftLang:lang});
+  save();renderReply();setTimeout(()=>focusEl('rRes'),40)}
+
+
+const MOVEOUT_N=[0,1,2,3,4,5,6];
+let moveout=store.get(MKEY,{})||{};
+function moCount(){const done=MOVEOUT_N.filter(i=>moveout[i]).length;$('moCount').textContent=' · '+t('moCount',{d:done,n:MOVEOUT_N.length})}
+function renderMoveout(){moCount();
+  $('moList').innerHTML=MOVEOUT_N.map(i=>`<li class="plain"><label class="opt" for="mo-${i}"><input type="checkbox" id="mo-${i}" data-mo="${i}" ${moveout[i]?'checked':''}><span>${esc(t('mo'+i))}</span></label></li>`).join('')+
+  `<li class="plain"><p class="note">${t('moWhy',{a:srcLink('deposit'),b:srcLink('condition')})}</p></li>`}
+function readDep(){const D=S.dep;D.paid=$('dPaid').value.trim();D.kept=$('dKept').value.trim();D.msg=$('dMsg').value;D.out=$('dOut').value;D.within=$('dWithin').value;D.lang=$('dLang').value;D.photos=$('dPhotos').checked}
+function renderDep(onlyFields){const D=S.dep;$('dPaid').value=D.paid||'';$('dKept').value=D.kept||'';$('dMsg').value=D.msg||'';$('dOut').value=D.out||'';$('dWithin').value=D.within||'14';$('dLang').value=D.lang==='ar'?'ar':'en';$('dPhotos').checked=!!D.photos;
+  if(onlyFields)return;const r=S.depRes;const box=$('dResult');if(!r){box.innerHTML='';return}
+  const sumTxt=r.sumK?t(r.sumK,fmtParams(r.sumP)):'';const ll=(r.lang||D.lang)==='ar'?'ar':'en';
+  box.innerHTML=`<div class="result" id="dRes" tabindex="-1">
+    <p class="who">${esc(t('template'))}</p>
+    ${r.items.length?`<ul class="sums">${r.items.map(i=>`<li><span dir="auto">${esc(i.what)}</span><b>${i.aed!=null?esc(cur(i.aed)):esc(t('noAmount'))}</b></li>`).join('')}</ul>`:`<p class="note">${esc(t('noItems'))}</p>`}
+    ${sumTxt?(r.sumOk?`<p class="note">${esc(sumTxt)}</p>`:warnHTML(sumTxt)):''}
+    <label for="dOutText"><span>${esc(t('yourRequest'))}</span><textarea id="dOutText" class="out" dir="${ll==='ar'?'rtl':'ltr'}" lang="${ll}">${esc(r.letter)}</textarea></label>
+    <button type="button" class="tbtn" id="dCopy">${esc(t('dCopy'))}</button><p class="ok" id="dMsgOk" role="status"></p>
+    <details class="more"><summary>${esc(t('more'))}</summary><div class="more-body"><p class="note">${esc(t('itemsRules'))}</p><p class="note">${t('depFine',{src:srcLink('rdc')})}</p>${stepsList(r.trace)}</div></details></div>`}
+function rulesItems(text){text=normNums(text);const items=[],seen=new Set();
+  const res=[/([^\d,.:;\n،؛]{3,60}?)\s*(?:\bAED|\bDhs?|د\.?\s?إ)\.?\s*(\d[\d,]*)/gi,/([^\d,.:;\n،؛]{3,60}?)\s*(\d[\d,]*)\s*(?:AED\b|درهم|دراهم|د\.?\s?إ|Dhs?\b)/gi];
+  for(const re of res){let m;while((m=re.exec(text))){const what=m[1].trim().replace(/^(and|for|plus|و)\s+/i,'');const n=vAmt(m[2]);
+    if(!n||what.length<3||/balance|refund|transfer|total|deposit|returned|الرصيد|المتبقي|تأمين|التأمين|إجمالي|تحويل/i.test(what))continue;const k=what.toLowerCase()+'|'+n;if(seen.has(k))continue;seen.add(k);items.push({what:what.slice(0,80),aed:n})}}
+  return items.slice(0,12)}
+function depTemplate(lang,D,items,paid,kept){const n=Number(D.within)||14;
+  if(lang==='ar'){const L=['السيد/السيدة [اسم المالك] المحترم/ة،','',`شكراً لإفادتكم بخصوص مبلغ التأمين للمسكن الذي أخليته${D.out?' بتاريخ '+dmy(D.out):''}.`,`دفعت تأميناً بقيمة ${money(paid)} درهم، وتم خصم ${money(kept)} درهم. أرجو تزويدي بكشف مفصّل لكل خصم، مع الإيصال أو الفاتورة وصورة لكل بند${items.length?':':'.'}`];
+    items.forEach(i=>L.push(`- ${i.what}: ${i.aed!=null?money(i.aed)+' درهم':'لم يُذكر المبلغ'}`));
+    if(D.photos)L.push('لديّ صور مؤرخة للمسكن عند الاستلام وعند الإخلاء، ويسعدني مشاركتها.');
+    L.push('وبحسب القواعد في دبي، يسلّم المستأجر العقار بالحالة التي استلمه بها باستثناء الاستهلاك العادي (القانون رقم 26 لسنة 2007، المادة 21)، ويُرد التأمين أو ما تبقى منه عند انتهاء العقد (المادة 20).');
+    L.push(`أرجو الرد خلال ${arDays(n)}، وتحويل المبلغ غير المتنازع عليه.`,'','مع خالص التحية،','[اسمك]');return L.join('\n')}
+  const L=["Dear [Landlord's name],",'',`Thank you for the update on my security deposit for the home I moved out of${D.out?' on '+longDate(D.out,'en'):''}.`,`I paid a deposit of ${aed(paid)}, and ${aed(kept)} has been kept. Could you please send me an itemised breakdown of each deduction, with the receipt or invoice and a photo for each item${items.length?':':'.'}`];
+  items.forEach(i=>L.push(`- ${i.what}: ${i.aed!=null?aed(i.aed):'amount not given'}`));
+  if(D.photos)L.push('I have dated photos of the home from when I moved in and when I moved out, and I am happy to share them.');
+  L.push("Under Dubai's rules, a tenant hands the home back in the condition it was received, except for ordinary wear and tear (Law No. 26 of 2007, Article 21), and the deposit, or what remains of it, is refunded when the contract ends (Article 20).");
+  L.push(`Could you please reply within ${n} days, and transfer the part of the deposit that is not in question?`,'','Kind regards,','[Your name]');return L.join('\n')}
+function draftDep(){const err=$('dErr');err.textContent='';readDep();const D=S.dep;
+  const paid=vAmt(D.paid),kept=num(D.kept);
+  if(!paid){err.textContent=t('errPaid');$('dPaid').focus();return}
+  if(kept==null||kept<0||kept>paid){err.textContent=t('errKept');$('dKept').focus();return}
+  const lang=D.lang==='ar'?'ar':'en';const items=rulesItems(maskIds(D.msg||'').text);
+  const letter=depTemplate(lang,D,items,paid,kept);
+  const trace=[['rule','tr_dRules',{n:items.length}],['rule','tr_dTpl',{lang:{lang}}]];
+  const sum=items.reduce((a,i)=>a+(i.aed||0),0);let sumK='',sumP=null,sumOk=true;
+  if(items.length&&items.every(i=>i.aed!=null)){if(Math.abs(sum-kept)<1){sumK='sumOk';sumP={s:{aed:sum}}}else{sumOk=false;sumK='sumBad';sumP={s:{aed:sum},k:{aed:kept},d:{aed:Math.abs(kept-sum)}}}trace.push(['rule','tr_dSum'])}
+  trace.push(['rule','tr_send']);
+  S.depRes={items,letter,trace,lang,sumK,sumP,sumOk};
+  save();renderDep();setTimeout(()=>focusEl('dRes'),40)}
+
+
+const REM=[[120,'rem120h','rem120t'],[90,'rem90h','rem90t'],[60,'rem60h','rem60t']];
+function remExpiry(){if(S.rem.touched)return S.rem.expiry||'';const ex=S.exKey&&examples()[S.exKey];return S.rem.expiry||(S.facts&&S.facts.expiry.v)||S.intake.expiry||(ex&&ex.expiry)||''}
+function remText(E){const td=todayISO();const L=[t('remTitle',{d:dayDate(E)})];
+  for(const [d,h,w] of REM){const dt=addDays(E,-d);const past=daysBetween(td,dt)<0;L.push(`- ${dayDate(dt)} (${UI.lang==='ar'?'قبل '+arDays(d):d+' days before'})${past?t('passedMark'):''}: ${t(h)}. ${t(w)}`)}
+  L.push(t('remRule'));return L.join('\n')}
+function planReminders(){const E=remExpiry();if(!parseISO(E))return;S.rem.trace=[['rule','tr_remCount',{e:{date:E}}],['rule','tr_rem90'],['rule','tr_remToday']]}
+function renderRem(){const E=remExpiry();$('remExpiry').value=E;const list=$('remList');const td=todayISO();
+  if(!parseISO(E)){list.innerHTML=`<li class="plain note">${esc(t('typeEnd'))}</li>`;$('remTrace').innerHTML='';return}
+  let past=0;
+  list.innerHTML=REM.map(([d,h,w])=>{const dt=addDays(E,-d);const diff=daysBetween(td,dt);if(diff<0)past++;const when=diff<0?t('past'):diff===0?t('today'):t('inDays',{d:count(diff,'day')});
+    return `<li class="${diff<0?'past':''}"><div class="d">${d}<span>${esc(t('daysBefore'))}</span></div><div><b>${esc(t(h))}</b><p>${esc(dayDate(dt))} · ${esc(when)}</p><p class="note">${esc(t(w))}</p>${d===90?`<span class="srcs">${srcLink('notice90')}</span>`:''}</div></li>`}).join('');
+  if(past===REM.length){const left=daysBetween(td,E);list.innerHTML+=`<li class="plain">${warnHTML(left>=0?t('allPast',{when:left===0?t('endToday'):t('endIn',{d:count(left,'day')})}):t('allPastEnded'))}</li>`}
+  if(!S.rem.trace)S.rem.trace=[['rule','tr_remCount',{e:{date:E}}],['rule','tr_remToday']];
+  $('remTrace').innerHTML=stepsHTML(S.rem.trace)}
+
+const RULE_ORDER=['notice90','index','calc','noRise','vacate','vacateMid','deposit','condition','rdc'];
+function renderRules(){$('ruleList').innerHTML=RULE_ORDER.map(id=>{const R=RULES[id];return `<li class="plain"><b>${esc(ruleTitle(id))}</b><a class="src" href="${R.url}" target="_blank" rel="noopener noreferrer">${esc(ruleSrc(id))} · ${esc(shortDate(R.d))}</a></li>`}).join('')}
+
+
+function grow(){const q=$('mText');q.style.height='auto';q.style.height=Math.min(Math.max(q.scrollHeight,96),320)+'px'}
+function renderExNote(){const ex=S.exKey&&examples()[S.exKey];$('exNote').textContent=ex?t('exLoaded',{name:t(ex.label)}):''}
+function renderIntake(){const I=S.intake;$('mText').value=I.text||'';$('mArrived').value=I.arrived||'';$('mExpiry').value=I.expiry||'';$('mHow').value=I.how||'unknown';
+  document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ex===S.exKey)));renderExNote();$('tryRow').hidden=!!$('mText').value;grow()}
+function loadExample(k){const ex=examples()[k];if(!ex)return;
+  S.exKey=k;S.intake={text:ex.text,arrived:ex.arrived,expiry:'',how:ex.how};S.read=null;S.facts=null;S.confirmed=false;S.check=null;S.calc={kind:'',pct:'',demo:false};
+  S.stayRes=null;clearReply();
+  if(!S.rem.touched)S.rem.expiry='';
+  ['mErr','cErr','vErr','rErr'].forEach(id=>{$(id).textContent=''});
+  save();renderIntake();renderFacts();renderCalc();renderCheck();renderStay();renderReply();renderRem();
+  closeSheet($('sheetEx'),true);try{$('mText').focus({preventScroll:true})}catch(e){$('mText').focus()}}
+
+const sheetStack=[];
+function openSheet(id){const d=typeof id==='string'?$(id):id;if(!d||d.open)return;const opener=document.activeElement;
+  try{d.showModal()}catch(e){d.setAttribute('open','')}sheetStack.push({d,opener,quiet:false});document.documentElement.classList.add('locked')}
+function closeSheet(d,quiet){if(!d)return;const it=sheetStack.find(x=>x.d===d);if(it&&quiet)it.quiet=true;if(d.open)d.close()}
+document.querySelectorAll('dialog.sheet').forEach(d=>{
+  d.addEventListener('close',()=>{const i=sheetStack.findIndex(x=>x.d===d);const it=i>=0?sheetStack.splice(i,1)[0]:null;if(!sheetStack.length)document.documentElement.classList.remove('locked');
+    if(it&&!it.quiet&&it.opener&&document.contains(it.opener)&&typeof it.opener.focus==='function'){try{it.opener.focus({preventScroll:true})}catch(e){}}});
+  d.addEventListener('click',e=>{if(e.target===d)closeSheet(d)})});
+document.addEventListener('click',e=>{const o=e.target.closest('[data-sheet]');
+  if(o){e.preventDefault();openSheet(o.dataset.sheet);return}
+  const c=e.target.closest('[data-close]');if(c){closeSheet(c.closest('dialog'));return}
+  const g=e.target.closest('[data-go]');if(g)focusEl(g.dataset.go)});
+
+function applyLang(l){const ar=l==='ar';UI.lang=ar?'ar':'en';const root=document.documentElement;root.lang=UI.lang;root.dir=ar?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+  document.querySelectorAll('[data-ta]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.ta))});
+  document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
+  const b=$('langBtn');b.textContent=ar?'English':'عربي';b.lang=ar?'en':'ar';
+  document.title=ar?'مسموح · Masmooh':'Masmooh · مسموح';
+  try{localStorage.setItem(LKEY,UI.lang)}catch(e){}
+  if(S){fillHow();renderAll()}}
+
+$('askForm').addEventListener('submit',e=>{e.preventDefault();readMessage()});
+$('mText').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();readMessage()}});
+window.addEventListener('resize',grow);
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>loadExample(b.dataset.ex)));
+document.querySelectorAll('[data-exq]').forEach(b=>b.addEventListener('click',()=>loadExample(b.dataset.exq)));
+['mText','mArrived','mExpiry','mHow'].forEach(id=>$(id).addEventListener('input',()=>{const I=S.intake;I.text=$('mText').value;I.arrived=$('mArrived').value;I.expiry=$('mExpiry').value;I.how=$('mHow').value;
+  if(id==='mText'){grow();$('tryRow').hidden=!!I.text;if(S.exKey&&I.text!==(examples()[S.exKey]||{}).text){S.exKey=null;$('exNote').textContent='';document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed','false'))}}save()}));
+$('facts').addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.fact)onFactInput(el)});
+$('facts').addEventListener('change',e=>{const el=e.target;if(el.dataset&&el.dataset.fact&&(el.type==='checkbox'||el.tagName==='SELECT'))onFactInput(el)});
+$('facts').addEventListener('click',e=>{if(e.target.closest('#fConfirm'))confirmFacts()});
+document.querySelectorAll('input[name="calc"]').forEach(r=>r.addEventListener('change',()=>{if(r.value==='pct'&&r.checked)$('cPct').focus()}));
+$('cPct').addEventListener('input',()=>{$('cPctR').checked=true});
+$('cDemo').addEventListener('click',()=>{const ex=S.exKey&&examples()[S.exKey];const d=(ex&&ex.demo)||{kind:'pct',pct:'5'};S.calc={kind:d.kind,pct:d.pct,demo:true};renderCalc();save();$('cErr').textContent='';
+  $('cGate').hidden=false;$('cGate').textContent=t('gateDemo',{res:d.kind==='zero'?t('res_zero'):t('res_pct',{p:d.pct})})+(S.facts&&S.confirmed?'':' '+t('gateConfirm'))});
+$('cRun').addEventListener('click',runCheck);
+$('cResult').addEventListener('click',async e=>{if(e.target.closest('#pSum')){showSummary();return}if(e.target.closest('#pCopy')){await copyText($('pText').value,$('pMsg'),$('pText'))}});
+$('vRun').addEventListener('click',runStay);
+$('vEx').addEventListener('click',()=>{Object.assign(S.stay,stayEx(),{example:true});if(!S.stay.stay)S.stay.stay=S.facts&&S.facts.asked.v?money(S.facts.asked.v):'63,000';renderStay(true);save();$('vErr').textContent=''});
+STAY_F.forEach(k=>$(STAY_ID[k]).addEventListener('input',()=>{readStay();if(k==='stay')S.stay.stayTouched=true;S.stay.example=false;save()}));
+['rLang','rOffer','oOffer','oCheques','oLonger','oShort'].forEach(id=>$(id).addEventListener(id==='rLang'||id[0]==='o'?'change':'input',()=>{readReply();if(id==='rOffer')S.reply.offerTouched=true;save()}));
+$('rDraft').addEventListener('click',draftReply);
+$('rResult').addEventListener('input',e=>{if(e.target.id==='rOut'){S.reply.draft=e.target.value;save()}});
+$('rResult').addEventListener('click',async e=>{if(e.target.closest('#rCopy'))await copyText($('rOut').value,$('rMsg'),$('rOut'))});
+$('moList').addEventListener('change',e=>{const i=e.target.dataset&&e.target.dataset.mo;if(i==null)return;if(e.target.checked)moveout[i]=true;else delete moveout[i];store.set(MKEY,moveout);moCount()});
+['dPaid','dKept','dMsg','dOut','dWithin','dLang','dPhotos'].forEach(id=>$(id).addEventListener(id==='dWithin'||id==='dLang'||id==='dPhotos'?'change':'input',()=>{readDep();save()}));
+$('dEx').addEventListener('click',()=>{S.dep=depExample();S.depRes=null;renderDep();save();$('dErr').textContent=''});
+$('dDraft').addEventListener('click',draftDep);
+$('dResult').addEventListener('input',e=>{if(e.target.id==='dOutText'&&S.depRes){S.depRes.letter=e.target.value;save()}});
+$('dResult').addEventListener('click',async e=>{if(e.target.closest('#dCopy'))await copyText($('dOutText').value,$('dMsgOk'),$('dOutText'))});
+$('remExpiry').addEventListener('change',()=>{S.rem.expiry=$('remExpiry').value;S.rem.touched=true;S.rem.trace=null;planReminders();save();renderRem()});
+$('remCopy').addEventListener('click',async()=>{const E=remExpiry();if(!parseISO(E)){$('remMsg').textContent=t('typeEndFirst');$('remExpiry').focus();return}
+  planReminders();save();const m=$('remManual');m.value=remText(E);await copyText(m.value,$('remMsg'),m);renderRem()});
+$('langBtn').addEventListener('click',()=>applyLang(UI.lang==='ar'?'en':'ar'));
+
+let resetArmed=false,resetT=0;
+$('reset').addEventListener('click',()=>{const b=$('reset');
+  if(!resetArmed){resetArmed=true;b.textContent=t('resetArm');$('resetMsg').textContent=t('resetWarn');resetT=setTimeout(()=>{resetArmed=false;b.textContent=t('reset');$('resetMsg').textContent=''},4000);return}
+  clearTimeout(resetT);resetArmed=false;S=freshState();moveout={};
+  try{[SKEY,MKEY].forEach(k=>localStorage.removeItem(k))}catch(e){}
+  ['mErr','cErr','vErr','rErr','dErr','remMsg'].forEach(id=>{$(id).textContent=''});$('remManual').hidden=true;
+  save();renderAll();b.textContent=t('reset');$('resetMsg').textContent=t('resetDone');closeSheet($('sheetMore'),true);focusEl('h-s1')});
+
+function renderAll(){renderIntake();renderFacts();renderCalc();renderCheck();renderStay();renderReply();renderMoveout();renderDep();renderRem();renderRules()}
+
+if(EMBED)document.documentElement.classList.add('embed');
+{let l0=PARAMS.get('lang');if(l0!=='ar'&&l0!=='en'){try{l0=localStorage.getItem(LKEY)}catch(e){l0=null}}if(l0!=='ar'&&l0!=='en')l0=(navigator.language||'').toLowerCase().startsWith('ar')?'ar':'en';UI.lang=l0}
+S=loadState();
+const Q0=PARAMS.get('q');
+if(Q0&&Q0.trim()){S.exKey=null;S.intake={text:Q0.slice(0,4000),arrived:'',expiry:'',how:'unknown'};S.read=null;S.facts=null;S.confirmed=false;S.check=null;
+  S.calc={kind:'',pct:'',demo:false};S.stayRes=null;clearReply();if(!S.rem.touched)S.rem.expiry=''}
+try{applyLang(UI.lang)}catch(e){S=freshState();save();try{applyLang(UI.lang)}catch(e2){}}
+try{window.PAGE_READY=true}catch(e){}
+</script>
+</body>
+</html>

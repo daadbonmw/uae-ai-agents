@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<script>(function(){try{var U=window.URLSearchParams;if(!U)return;var m=/^#q=([\s\S]*)$/.exec(location.hash||""),q=null,h=false;if(m){try{q=decodeURIComponent(m[1])}catch(e){q=m[1]}h=!!q}if(!q)q=new URLSearchParams(location.search).get("q");if(!q&&!/(^|[?&])embed=1(&|$)/.test(location.search.slice(1))){try{var s=localStorage.getItem("uaeagents-pass"),o=s?JSON.parse(s):null;if(o&&(!(Date.now()-o.at<30000)||location.pathname.slice(-String(o.p).length)===o.p))localStorage.removeItem("uaeagents-pass");if(o&&typeof o.q==="string"&&o.q&&Date.now()-o.at<30000&&location.pathname.slice(-String(o.p).length)===o.p){q=o.q;h=true}}catch(e){}}if(h){var W=function(i){var p=new U(i);if(i===location.search&&!p.has("q"))p.append("q",q);return p};W.prototype=U.prototype;window.URLSearchParams=W}function go(){if(window.URLSearchParams!==U)window.URLSearchParams=U;if(m&&history.replaceState){try{history.replaceState(history.state,"",location.pathname+location.search)}catch(e){}}var b=q&&""?document.getElementById(""):null;if(!b)return;b.value=q;b.dispatchEvent(new Event("input",{bubbles:true}));try{b.focus({preventScroll:true})}catch(e){}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()}catch(e){}})();</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1B1D21" media="(prefers-color-scheme: dark)">
+<title>Zaheb · زاهب</title>
+<meta name="description" content="Zaheb: interview practice, a first-90-days plan and Emiratisation hiring help, in English and Arabic.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2392722A' d='M12 2a10 10 0 1 1 0 20H2V12A10 10 0 0 1 12 2z'/%3E%3C/svg%3E">
+<script>
+(function(){try{var q=new URLSearchParams(location.search),r=document.documentElement,l=(q.get('lang')||'').toLowerCase(),e=q.get('embed')==='1';
+function g(k){try{return localStorage.getItem(k)}catch(x){return null}}
+var ok=function(v){return v==='ar'||v==='en'},land=g('uaeagents-lang'),own=null;try{own=JSON.parse(g('zaheb-lang-v1'))}catch(x){}
+if(e)r.classList.add('embed');
+if(!ok(l))l=e&&ok(land)?land:ok(own)?own:ok(land)?land:(/^ar\b/i.test(navigator.language||'')?'ar':'en');
+r.lang=l;r.dir=l==='ar'?'rtl':'ltr'}catch(x){}})();
+</script>
+<script id="guard">
+
+(function(){var shown=false;
+function fail(){if(shown||window.PAGE_READY)return;shown=true;var el=document.getElementById('bootNote');
+if(!el){el=document.createElement('p');el.id='bootNote';var m=document.getElementById('main')||document.body;if(!m)return;m.insertBefore(el,m.firstChild)}
+el.className='bootnote bootfail';el.setAttribute('role','alert');
+el.innerHTML='<span lang="en" dir="ltr">This page could not start on this phone or browser. Please update your browser. On an iPhone: update iOS in Settings. On Android: update Chrome and “Android System WebView” from the Play Store. If you opened this link inside another app, open it in your phone’s browser instead.</span><span lang="ar" dir="rtl">تعذّر تشغيل هذه الصفحة على هذا الهاتف أو المتصفح. حدّث المتصفح. في الآيفون: حدّث نظام iOS من الإعدادات. في أندرويد: حدّث Chrome و«Android System WebView» من متجر Play. وإذا فتحت الرابط من داخل تطبيق آخر، افتحه في متصفح هاتفك بدلاً من ذلك.</span>'}
+window.PAGE_BOOT_FAIL=fail;
+if(window.addEventListener){window.addEventListener('error',function(e){if(e&&e.target&&e.target!==window)return;if(!window.PAGE_READY)setTimeout(function(){if(document.readyState!=='loading')fail()},0)},true);
+document.addEventListener('DOMContentLoaded',function(){if(!window.PAGE_READY)setTimeout(fail,1500)})}
+else{setTimeout(fail,8000)}})();</script>
+<link rel="stylesheet" href="../fonts/rubik.css">
+<style>
+/* Zaheb: white, one government green, warm-grey tiles, Rubik.
+   Three sizes only: 15px notes, 17px body and controls, 28px the page title. Weights 400 and 600. */
+:root{
+ --bg:#FFFFFF;--ink:#232528;--muted:#5F646D;--tile:#F7F7F7;--tile-hi:#EDEEF0;--line:#E1E3E5;
+ --brand:#21633E;--on-brand:#FFFFFF;--link:#21633E;--spot:#B68A35;--tint:#F9F7ED;--focus:#21633E;
+ --gold:#B68A35;--gold-ink:#92722A;--gold-line:#D7BC6D;--band-a:#FFFFFF;--band-b:#FAF3E3;
+ --field:#FFFFFF;--field-ink:#232528;--hint:#66686E;--edge:#808288;
+ color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root{
+ --bg:#0E0F12;--ink:#F7F7F7;--muted:#9EA2A9;--tile:#1B1D21;--tile-hi:#232528;--line:#3E4046;
+ --brand:#2F663C;--link:#6FB97F;--spot:#CBA344;--tint:#2A2417;--focus:#A0D5AB;
+ --gold:#CBA344;--gold-ink:#D7BC6D;--gold-line:#7C5E24;--band-a:#1B1D21;--band-b:#19160E;
+ --field:#0E0F12;--field-ink:#F7F7F7;--hint:#9EA2A9;--edge:#6F727B;
+ color-scheme:dark;
+}}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+html.locked{overflow:hidden}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:400 17px/1.5 Rubik,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-wrap:break-word}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+h1,h2,h3,p,ul,ol,fieldset,legend,figure{margin:0;padding:0}
+h1,h2,h3{font-weight:600}
+h2,h3{font-size:17px;line-height:1.35}
+b,strong{font-weight:600}
+a{color:var(--link);text-underline-offset:3px}
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[tabindex="-1"]:focus-visible{outline:none}
+.skip{position:absolute;inset-inline-start:8px;top:8px;z-index:9;transform:translateY(-300%);padding:10px 16px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;--focus:var(--bg)}
+.skip:focus{transform:none}
+/* The skip link appears over the green band, so its ring is drawn inside the pill. */
+.skip:focus-visible{outline-offset:-6px}
+.wrap{max-width:1000px;margin-inline:auto;padding-inline:16px}
+
+/* Green top: the name, then each side's title and main input */
+.top{background:linear-gradient(180deg,var(--band-a),var(--band-b));color:var(--ink);box-shadow:inset 0 4px 0 var(--gold)}
+.band{background:var(--band-b);color:var(--ink)}
+.top .wrap{padding-top:6px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:56px}
+.brand{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:8px;min-width:0;font-weight:600}
+.brand .o{font-weight:400;color:var(--muted)}
+.mark{width:30px;height:30px;flex:none;align-self:center;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.mark .s{fill:var(--spot);stroke:none}
+.bar-end{display:flex;align-items:center;gap:4px;flex:none}
+.lang,.pill-o{min-width:44px;min-height:44px;padding:0 16px;border:1.5px solid var(--muted);border-radius:22px;background:transparent;color:var(--ink);font-size:15px;font-weight:600;line-height:1;cursor:pointer}
+.ibtn{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:inherit;cursor:pointer}
+.ibtn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.choose{display:flex;flex-direction:column;gap:10px;margin-bottom:4px}
+.choose .go{width:100%;min-height:56px;border-radius:28px;background:var(--brand);color:var(--on-brand)}
+.choose .go+.go{background:transparent;color:var(--ink);border:1.5px solid var(--muted)}
+.band [data-back]{margin-top:8px}
+.band{border-end-start-radius:28px;border-end-end-radius:28px}
+.band .wrap{padding-top:4px;padding-bottom:20px}
+h1{margin:14px 0 16px;font-size:28px;line-height:1.15;color:var(--gold-ink)}
+:root[lang=en] h1{letter-spacing:-.01em}
+.field{display:flex;align-items:center;gap:6px;min-height:56px;padding:6px;padding-inline-start:16px;border-radius:28px;background:var(--field);color:var(--field-ink);box-shadow:inset 0 0 0 1.5px var(--gold-line)}
+.selwrap{position:relative;flex:1;min-width:0;display:flex}
+.selwrap select{flex:1;min-width:0;min-height:44px;padding:0;padding-inline-end:30px;border:0;background:transparent;color:inherit;font-size:17px;-webkit-appearance:none;appearance:none;cursor:pointer;text-overflow:ellipsis}
+.selwrap select option{color:var(--ink);background:var(--bg)}
+.chev{position:absolute;inset-inline-end:4px;top:50%;width:20px;height:20px;margin-top:-10px;pointer-events:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.go{flex:none;min-height:44px;padding:0 22px;border:0;border-radius:22px;background:var(--brand);color:#FFFFFF;font-size:17px;font-weight:600;cursor:pointer}
+/* Start sits on the white field, not on the green band, so its focus ring uses the field's ink instead of the band's white. */
+.field .go{--focus:var(--field-ink)}
+@supports selector(a:has(b)){
+ .selwrap select:focus{outline:none}
+ .field:has(select:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+}
+.soft{margin:10px 4px 0;font-size:15px;line-height:22px;color:var(--muted)}
+#paneChoose h1{margin-bottom:8px}
+#paneChoose .soft{margin:0 4px 16px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:end}
+.nums label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:15px;line-height:20px;color:var(--muted)}
+.nums input{width:100%;min-height:52px;padding:0 14px;border:0;border-radius:18px;background:var(--field);color:var(--field-ink);font-size:17px;font-weight:600;-moz-appearance:textfield;appearance:textfield}
+.nums input::-webkit-outer-spin-button,.nums input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.exrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:15px}
+/* The example that is loaded shows as a pressed (filled) pill, instead of an extra "Example" tag. */
+.exrow .pill-o[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+
+/* Content: warm-grey tiles on white */
+.content{padding-top:16px;padding-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{min-width:0;padding:16px;border-radius:22px;background:var(--tile);color:var(--ink)}
+.tile.wide,.tile.wide-m{grid-column:1/-1}
+.tile.link{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;grid-template-areas:"ico ." ". ." "name name" "line line";min-height:144px;width:100%;margin:0;border:0;text-align:start;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tile.link.wide-m{grid-template-rows:auto auto;grid-template-areas:"ico name" "ico line";align-items:center;column-gap:14px;min-height:88px}
+.tile.link.wide-m .name{margin-top:0;align-self:end}
+.tile.link.wide-m .line{align-self:start}
+.ico{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ico .s{fill:var(--spot);stroke:none}
+.tile .ico{grid-area:ico;width:48px;height:48px;margin:-4px;margin-inline-end:0}
+.tile .name{grid-area:name;margin-top:10px;font-weight:600}
+.tile .line{grid-area:line;margin-top:2px;font-size:15px;line-height:21px;color:var(--muted)}
+.thead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.thead .ico{width:40px;height:40px;margin:-4px;margin-inline-end:0}
+.thead h2{flex:1;min-width:0}
+.after{display:flex;flex-direction:column;align-items:center;gap:4px;padding-top:8px;padding-bottom:32px}
+.foot{font-size:15px;color:var(--muted);text-align:center;padding-bottom:24px}
+
+/* Shared pieces */
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:2px 12px;border-radius:15px;background:var(--tile-hi);color:var(--ink);font-size:15px;line-height:20px;font-weight:600;white-space:nowrap}
+.tile .chip{background:var(--bg)}
+.note{font-size:15px;line-height:22px;color:var(--muted)}
+.err{font-size:15px;line-height:22px;font-weight:600;color:var(--ink)}
+.err:empty{display:none}
+.status{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:16px;background:var(--tint);color:var(--ink);font-weight:600}
+.status .sym{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--bg);line-height:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--brand);color:#FFFFFF;font-weight:600;cursor:pointer;text-align:center}
+.btn.full{width:100%}
+.tbtn{min-height:44px;padding:0 6px;border:0;background:transparent;color:var(--link);font-weight:600;cursor:pointer;text-align:start}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.grow{flex:1}
+.form{display:flex;flex-direction:column;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:15px;font-weight:600}
+.input{width:100%;min-height:48px;padding:10px 14px;border:1.5px solid var(--edge);border-radius:14px;background:var(--field);color:var(--field-ink);font-size:17px;font-weight:400}
+textarea.input{min-height:112px;line-height:1.45;resize:vertical}
+select.input{cursor:pointer}
+.input::placeholder{color:var(--hint);opacity:1}
+.fs{border:0;min-width:0}
+.fs legend{margin-bottom:8px;font-size:15px;font-weight:600}
+.checks{display:flex;flex-wrap:wrap;gap:6px}
+.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--tile);font-size:15px;cursor:pointer}
+.ck input{width:18px;height:18px;margin:0;accent-color:var(--brand)}
+@supports selector(a:has(b)){.ck:has(input:checked){background:var(--tint)}}
+.exline{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font-size:15px;color:var(--muted)}
+.exline .tbtn{font-size:15px}
+.exline .tbtn[aria-pressed=true]{padding:0 14px;border-radius:22px;background:var(--tint);color:var(--ink)}
+details.more>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--link);font-weight:600;cursor:pointer;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+/* A down chevron in both directions (physical borders, so right-to-left does not turn it sideways). */
+details.more>summary::after{content:'';width:7px;height:7px;margin-top:-4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+details.more[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}
+.more-body{display:flex;flex-direction:column;gap:14px;padding-top:4px}
+.blk{display:flex;flex-direction:column;gap:6px}
+.blk ul,.blk ol,.list{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px}
+.chips,.blk ul.chips{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:6px;padding:0;list-style:none}
+.blk .roles,.blk .trace{padding:0}
+.chips li{padding:4px 12px;border-radius:15px;background:var(--tile);font-size:15px}
+.result{display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.rhead{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.roles,.weeks{list-style:none;display:flex;flex-direction:column;gap:8px}
+.roles li{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border-radius:16px;background:var(--tile)}
+.weeks li{display:grid;grid-template-columns:minmax(0,8em) minmax(0,1fr);gap:10px;padding:10px 14px;border-radius:16px;background:var(--tile)}
+.weeks li b{color:var(--muted);font-weight:400}
+.trace{list-style:none;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:21px}
+.trace li{display:flex;align-items:baseline;gap:8px}
+.trace .k{flex:none;min-width:3.4em;font-weight:600;color:var(--muted)}
+
+/* Target tile */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.stat{display:flex;flex-direction:column;gap:2px;min-width:0;padding:10px 12px;border-radius:16px;background:var(--bg)}
+.stat b{font-size:28px;line-height:1.15;font-variant-numeric:tabular-nums}
+.stat span{font-size:15px;line-height:20px;color:var(--muted)}
+.meter{height:10px;margin-top:12px;border-radius:5px;background:var(--tile-hi);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:5px;background:var(--spot)}
+.tgtnote{margin-top:10px}
+.calc{font-variant-numeric:tabular-nums}
+
+/* Interview chat */
+.chat{list-style:none;display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.msg{display:flex;flex-direction:column;gap:4px;max-width:92%;min-width:0;padding:10px 14px;border-radius:18px;background:var(--tile);align-self:flex-start;overflow-wrap:anywhere}
+.msg.me{align-self:flex-end;background:var(--tint);white-space:pre-line}
+.msg.fb{align-self:stretch;max-width:100%}
+.msg .meta{font-size:15px;color:var(--muted)}
+.ivform{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#ivBox>details.more{margin-top:8px}
+.summary{display:flex;flex-direction:column;gap:6px;margin-top:14px;padding:14px;border-radius:18px;background:var(--tile)}
+
+/* Sheets: slide up on phones, a side sheet on desktop, as on the landing page */
+dialog.sheet{position:fixed;inset:auto 0 0 0;width:100%;max-width:none;height:calc(100vh - 10px);height:calc(100dvh - 10px);max-height:none;margin:0;padding:0;border:0;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg);color:var(--ink)}
+dialog.sheet[open]{display:flex;flex-direction:column}
+dialog.sheet::backdrop{background:rgba(14,15,18,.5)}
+.sheet-bar{flex:none;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px;padding-inline-start:16px;border-bottom:1px solid var(--line)}
+.sheet-bar .ico{width:32px;height:32px;flex:none}
+.sheet-name{flex:1;min-width:0}
+.sheet-bar .ibtn{color:var(--ink)}
+.sheet-body{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 16px 32px;display:flex;flex-direction:column;gap:14px}
+.sheet-body>*{flex:none}
+
+@media (hover:hover){
+ .tile.link:hover{background:var(--tile-hi)}
+ .ibtn:hover{background:rgba(127,127,127,.16)}
+ .lang:hover,.pill-o:not([aria-pressed=true]):hover{background:rgba(127,127,127,.16)}
+}
+@media (prefers-reduced-motion:no-preference){
+ .tile.link{transition:transform .18s cubic-bezier(.3,.7,.4,1),background-color .18s}
+ .tile.link:active{transform:scale(.97)}
+ .tile.link .s{transition:transform .32s cubic-bezier(.3,.7,.4,1)}
+ .go,.lang,.ibtn,.btn,.pill-o{transition:transform .15s,background-color .15s}
+ .go:active,.lang:active,.ibtn:active,.btn:active,.pill-o:active{transform:scale(.95)}
+ .meter i{transition:width .5s ease}
+ dialog.sheet[open]{animation:sheet .34s cubic-bezier(.2,.85,.25,1)}
+ dialog.sheet[open]::backdrop{animation:fade .24s ease-out}
+ @keyframes sheet{from{transform:translateY(48px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes fade{from{opacity:0}to{opacity:1}}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .tile.link:hover .s{transform:translate(2px,-2px)}
+}
+
+/* Desktop */
+@media (min-width:760px){
+ .band{border-end-start-radius:40px;border-end-end-radius:40px}
+ .top .wrap{padding-inline:32px}
+ .band .wrap{padding:8px 32px 28px}
+ h1{margin:28px 0 20px}
+ .field,.nums{max-width:640px}
+ .wrap.content,.wrap.after{padding-inline:32px}
+ .content{padding-top:28px}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .tile{padding:20px;border-radius:26px}
+ .tile.wide{grid-column:span 2}
+ .tile.wide-m{grid-column:auto}
+ .tile.link,.tile.link.wide-m{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto auto;grid-template-areas:"ico ." ". ." "name name" "line line";align-items:stretch;min-height:184px}
+ .tile.link.wide-m .name{margin-top:10px;align-self:auto}
+ .tile .ico{width:56px;height:56px}
+ .thead .ico{width:44px;height:44px}
+ .btn.full{width:auto;min-width:260px;align-self:flex-start}
+ dialog.sheet{inset-block:0;inset-inline-start:auto;inset-inline-end:0;width:min(600px,100vw);height:100vh;height:100dvh;border-radius:0;border-start-start-radius:24px;border-end-start-radius:24px}
+}
+@media (min-width:760px) and (prefers-reduced-motion:no-preference){
+ dialog.sheet[open]{animation-name:side}
+ [dir=rtl] dialog.sheet[open]{animation-name:side-rtl}
+ @keyframes side{from{transform:translateX(48px);opacity:.3}to{transform:none;opacity:1}}
+ @keyframes side-rtl{from{transform:translateX(-48px);opacity:.3}to{transform:none;opacity:1}}
+}
+@media (max-width:359px){
+ .tile{padding:12px}
+ .nums{gap:6px}
+ .nums input{padding:0 10px}
+}
+
+/* Embedded in the landing page's sheet: no name bar, tighter top */
+.embed .bar{display:none}
+.embed .top .wrap{padding-top:10px}
+.embed h1{margin-top:10px}
+@media (min-width:760px){.embed h1{margin-top:16px}}
+.bootnote{margin:16px 0;padding:12px 16px;color:var(--muted);font-size:15px;line-height:1.5}
+.bootnote span{display:block}
+.bootnote span+span{margin-top:6px}
+.bootfail{color:var(--ink,inherit)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<p id="announce" class="vh" role="status" aria-live="polite"></p>
+
+<header class="top">
+ <div class="wrap">
+  <div class="bar">
+   <span class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M27.2 17.6c1.5 4.8 2.4 9.6 2.4 14.2a2.4 2.4 0 0 1-4.8 0c0-4.6.9-9.4 2.4-14.2z"/><path d="M6 43V21.5c0-3 1.8-5.6 4.6-6.6L18 12M42 43V21.5c0-3-1.8-5.6-4.6-6.6L30 12M18 12c0 3.3 2.7 6 6 6s6-2.7 6-6c-1.7-1.3-3.8-2-6-2s-4.3.7-6 2zM24 18v12"/></svg><span data-i="brand">Zaheb</span><span class="o" id="brandO" lang="ar">زاهب</span></span>
+   <span class="bar-end">
+    <button type="button" class="lang" id="langAr" lang="ar">عربي</button>
+    <button type="button" class="lang" id="langEn" lang="en" hidden>English</button>
+   </span>
+  </div>
+ </div>
+</header>
+
+<main id="main" tabindex="-1">
+ <p class="bootnote" id="bootNote" role="status"><span lang="en" dir="ltr">Loading…</span><span lang="ar" dir="rtl">جارٍ التحميل…</span></p>
+ <!-- ===================== CHOICE ===================== -->
+ <section id="paneChoose" aria-labelledby="chH">
+  <div class="band"><div class="wrap">
+   <h1 id="chH" data-i="chooseH">What brings you here?</h1>
+   <p class="soft" data-i="chooseSub">Practise job interviews, or plan how your firm hires Emiratis.</p>
+   <div class="choose">
+    <button type="button" class="go" id="chSeek" data-i="chSeek">I’m looking for a job</button>
+    <button type="button" class="go" id="chHire" data-i="chHire">I’m hiring</button>
+   </div>
+   <div class="exrow"><span data-i="tryEx">Try an example</span><button type="button" class="pill-o" data-try="sales" data-i="trySales">Interview for a sales job</button><button type="button" class="pill-o" data-try="it" data-i="tryIt">Plan for starting an IT job</button><button type="button" class="pill-o" data-try="logi" data-i="tryLogi">Logistics firm, 180 staff</button></div>
+   <details class="more"><summary data-i="howH">How to use it</summary><ol class="list more-body"><li data-i="how1">Tap “I’m looking for a job” or “I’m hiring” to start.</li><li data-i="how2">Job seekers: pick a job, tap Start, get feedback on answers.</li><li data-i="how3">Employers: type three staff numbers, then open Hiring plan.</li></ol></details>
+  </div></div>
+ </section>
+ <!-- ===================== JOB SEEKER ===================== -->
+ <section id="paneSeek" aria-labelledby="seekH" hidden>
+  <div class="band"><div class="wrap">
+   <button type="button" class="pill-o" data-back data-i="back">Back</button>
+   <h1 id="seekH" data-i="seekH">Ready for the interview?</h1>
+   <div class="field">
+    <label for="ivRole" class="vh" data-i="fRole">Type of job</label>
+    <span class="selwrap"><select id="ivRole" data-role-select></select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span>
+    <button type="button" class="go" id="ivStart" data-i="btnStart">Start</button>
+   </div>
+   <p class="soft" data-i="seekHelp">Pick a job, then Start. Practice only: it cannot predict your result.</p>
+  </div></div>
+  <div class="wrap content">
+   <div class="tiles">
+    <button type="button" class="tile link wide-m" id="ivTile" data-sheet="sheetIv"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M28 22h10a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-1v5l-6-5h-3a5 5 0 0 1-5-5v-6a5 5 0 0 1 5-5z"/><path d="M10 6h18a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H17l-7 6v-6a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5zM12 13h12M12 18h7"/></svg><span class="name" data-i="ivTile">Practice</span><span class="line" id="ivLine"></span></button>
+    <button type="button" class="tile link" id="mapTile" data-sheet="sheetMap"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M31.5 16.5 27 27l-10.5 4.5L21 21z"/><circle cx="24" cy="24" r="17"/><path d="M24 3v4M24 41v4M3 24h4M41 24h4"/></svg><span class="name" data-i="mapTile">Job ideas</span></button>
+    <button type="button" class="tile link" id="p90Tile" data-sheet="sheet90"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="s" x="26" y="27" width="10" height="8" rx="2"/><rect x="6" y="10" width="36" height="31" rx="5"/><path d="M15 6v8M33 6v8M6 19h36M13 27h6M13 33h6"/></svg><span class="name" data-i="p90Tile">Starting a job</span></button>
+   </div>
+  </div>
+ </section>
+
+ <!-- ===================== EMPLOYER ===================== -->
+ <section id="paneHire" aria-labelledby="hireH" hidden>
+  <div class="band"><div class="wrap">
+   <button type="button" class="pill-o" data-back data-i="back">Back</button>
+   <h1 id="hireH" data-i="hireH">Hiring Emiratis</h1>
+   <div class="nums" id="empForm">
+    <label for="eSize"><span data-i="fSize">Staff</span><input type="number" id="eSize" inputmode="numeric" min="0" step="1"></label>
+    <label for="eSkilled"><span data-i="fSkilled">Skilled roles</span><input type="number" id="eSkilled" inputmode="numeric" min="0" step="1"></label>
+    <label for="eEmirati"><span data-i="fEmirati">Emiratis in them</span><input type="number" id="eEmirati" inputmode="numeric" min="0" step="1"></label>
+   </div>
+   <div class="exrow"><span data-i="exTry">Try:</span><button type="button" class="pill-o" data-eex="logi" data-i="exLogi" aria-pressed="false">Logistics, 180</button><button type="button" class="pill-o" data-eex="small" data-i="exSmall" aria-pressed="false">Small firm, 35</button><span id="empEx" class="vh"></span></div>
+  </div></div>
+  <div class="wrap content">
+   <div class="tiles">
+    <section class="tile wide" aria-labelledby="e2H">
+     <div class="thead"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="s" cx="22" cy="26" r="5"/><circle cx="22" cy="26" r="16"/><circle cx="22" cy="26" r="9.5"/><path d="M22 26 38 10M33 9.5l5.5.5.5 5.5"/></svg><h2 id="e2H" data-i="e2H">Emiratisation target</h2><span class="chip" data-i="ruleTag">Rule</span></div>
+     <div id="tgtOut"></div>
+    </section>
+    <button type="button" class="tile link wide-m" id="hireTile" data-sheet="sheetHire"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="s" cx="36" cy="14" r="7"/><path d="M36 10.5v7M32.5 14h7"/><circle cx="18" cy="17" r="7"/><path d="M5 41v-3a10 10 0 0 1 10-10h6a10 10 0 0 1 10 10v3"/></svg><span class="name" data-i="hireTile">Hiring plan</span></button>
+   </div>
+  </div>
+ </section>
+
+ <div class="wrap after">
+  <button type="button" class="tbtn" id="moreBtn" data-sheet="sheetMore" aria-haspopup="dialog" data-i="more">More</button>
+ </div>
+</main>
+<footer class="foot wrap"><p data-i="notGov">Not legal advice. Not a government service.</p></footer>
+
+<!-- ===================== SHEETS ===================== -->
+<dialog class="sheet" id="sheetIv" aria-labelledby="ivH">
+ <div class="sheet-bar"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M28 22h10a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-1v5l-6-5h-3a5 5 0 0 1-5-5v-6a5 5 0 0 1 5-5z"/><path d="M10 6h18a5 5 0 0 1 5 5v8a5 5 0 0 1-5 5H17l-7 6v-6a5 5 0 0 1-5-5v-8a5 5 0 0 1 5-5zM12 13h12M12 18h7"/></svg><h2 class="sheet-name" id="ivH" data-i="ivTile">Practice</h2><button type="button" class="ibtn" data-close aria-label="Close" data-ia="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body"><div id="ivBox"></div></div>
+</dialog>
+
+<dialog class="sheet" id="sheetMap" aria-labelledby="s1H">
+ <div class="sheet-bar"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="s" d="M31.5 16.5 27 27l-10.5 4.5L21 21z"/><circle cx="24" cy="24" r="17"/><path d="M24 3v4M24 41v4M3 24h4M41 24h4"/></svg><h2 class="sheet-name" id="s1H" data-i="mapTile">Job ideas</h2><button type="button" class="ibtn" data-close aria-label="Close" data-ia="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <p class="note" data-i="s1Sub">Ideas, not job matches or offers.</p>
+  <div class="exline"><span data-i="exTry">Try:</span><button type="button" class="tbtn" data-ex="mariam" data-i="exMariam" aria-pressed="false">Mariam</button><button type="button" class="tbtn" data-ex="saeed" data-i="exSaeed" aria-pressed="false">Saeed</button><button type="button" class="tbtn" id="clearBtn" data-i="exClear">Clear</button><button type="button" class="tbtn" id="undoBtn" data-i="undo" hidden>Undo</button><span id="profEx" class="vh"></span></div>
+  <div id="profileForm" class="form">
+   <label class="f" for="pSkills"><span data-i="fSkills">Skills and interests</span><textarea id="pSkills" class="input" dir="auto" maxlength="800" data-ip="fSkillsPh"></textarea></label>
+   <label class="f" for="pField"><span data-i="fField">Field of study</span><input type="text" id="pField" class="input" maxlength="80" dir="auto" data-ip="fFieldPh"></label>
+   <fieldset class="fs"><legend data-i="fSectors">Sectors</legend>
+    <div class="checks">
+     <label class="ck" for="sec-logistics"><input type="checkbox" id="sec-logistics" name="pSector" value="logistics"><span data-i="sec_logistics">Logistics</span></label>
+     <label class="ck" for="sec-finance"><input type="checkbox" id="sec-finance" name="pSector" value="finance"><span data-i="sec_finance">Finance</span></label>
+     <label class="ck" for="sec-retail"><input type="checkbox" id="sec-retail" name="pSector" value="retail"><span data-i="sec_retail">Retail</span></label>
+     <label class="ck" for="sec-hospitality"><input type="checkbox" id="sec-hospitality" name="pSector" value="hospitality"><span data-i="sec_hospitality">Hospitality</span></label>
+     <label class="ck" for="sec-tech"><input type="checkbox" id="sec-tech" name="pSector" value="tech"><span data-i="sec_tech">Technology</span></label>
+     <label class="ck" for="sec-health"><input type="checkbox" id="sec-health" name="pSector" value="health"><span data-i="sec_health">Healthcare</span></label>
+     <label class="ck" for="sec-energy"><input type="checkbox" id="sec-energy" name="pSector" value="energy"><span data-i="sec_energy">Energy</span></label>
+     <label class="ck" for="sec-media"><input type="checkbox" id="sec-media" name="pSector" value="media"><span data-i="sec_media">Media</span></label>
+     <label class="ck" for="sec-construction"><input type="checkbox" id="sec-construction" name="pSector" value="construction"><span data-i="sec_construction">Construction</span></label>
+    </div>
+   </fieldset>
+   <details class="more"><summary data-i="moreDetails">More details</summary><div class="more-body">
+    <label class="f" for="pName"><span data-i="fName">Name (optional)</span><input type="text" id="pName" class="input" maxlength="60" autocomplete="off" dir="auto"></label>
+    <label class="f" for="pEmirate"><span data-i="fEmirate">Emirate</span><select id="pEmirate" class="input"><option value="abu_dhabi" data-i="em_abu_dhabi">Abu Dhabi</option><option value="dubai" data-i="em_dubai">Dubai</option><option value="sharjah" data-i="em_sharjah">Sharjah</option><option value="ajman" data-i="em_ajman">Ajman</option><option value="uaq" data-i="em_uaq">Umm Al Quwain</option><option value="rak" data-i="em_rak">Ras Al Khaimah</option><option value="fujairah" data-i="em_fujairah">Fujairah</option></select></label>
+    <label class="f" for="pEdu"><span data-i="fEdu">Education</span><select id="pEdu" class="input"><option value="school" data-i="edu_school">School</option><option value="diploma" data-i="edu_diploma">Diploma</option><option value="bachelor" data-i="edu_bachelor">Bachelor’s</option><option value="master" data-i="edu_master">Master’s or higher</option><option value="other" data-i="edu_other">Other</option></select></label>
+    <label class="f" for="pLoc"><span data-i="fLoc">Where</span><select id="pLoc" class="input"><option value="near" data-i="loc_near">Near home</option><option value="uae" data-i="loc_uae">Anywhere in the UAE</option><option value="hybrid" data-i="loc_hybrid">Remote or hybrid</option></select></label>
+    <label class="f" for="pHours"><span data-i="fHours">Hours</span><select id="pHours" class="input"><option value="full" data-i="hrs_full">Full time</option><option value="part" data-i="hrs_part">Part time</option><option value="shifts" data-i="hrs_shifts">Shifts</option><option value="flex" data-i="hrs_flex">Flexible</option></select></label>
+    <label class="f" for="pCV"><span data-i="fCV">CV text (optional)</span><textarea id="pCV" class="input" dir="auto" maxlength="6000" data-ip="fCVPh"></textarea></label>
+   </div></details>
+   <p class="note" id="savedNote" aria-live="polite"></p>
+  </div>
+  <button type="button" class="btn full" id="mapBtn" data-i="btnMap">Show job ideas</button>
+  <p class="err" id="mapErr" role="alert"></p>
+  <div id="mapOut"></div>
+ </div>
+</dialog>
+
+<dialog class="sheet" id="sheet90" aria-labelledby="s4H">
+ <div class="sheet-bar"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect class="s" x="26" y="27" width="10" height="8" rx="2"/><rect x="6" y="10" width="36" height="31" rx="5"/><path d="M15 6v8M33 6v8M6 19h36M13 27h6M13 33h6"/></svg><h2 class="sheet-name" id="s4H" data-i="p90Tile">Starting a job</h2><button type="button" class="ibtn" data-close aria-label="Close" data-ia="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <label class="f" for="p90Role"><span data-i="fRole">Type of job</span><select id="p90Role" class="input" data-role-select></select></label>
+  <button type="button" class="btn full" id="p90Btn" data-i="btnPlan90">Make my plan</button>
+  <p class="err" id="p90Err" role="alert"></p>
+  <div id="p90Out"></div>
+ </div>
+</dialog>
+
+<dialog class="sheet" id="sheetHire" aria-labelledby="e3H">
+ <div class="sheet-bar"><svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle class="s" cx="36" cy="14" r="7"/><path d="M36 10.5v7M32.5 14h7"/><circle cx="18" cy="17" r="7"/><path d="M5 41v-3a10 10 0 0 1 10-10h6a10 10 0 0 1 10 10v3"/></svg><h2 class="sheet-name" id="e3H" data-i="hireTile">Hiring plan</h2><button type="button" class="ibtn" data-close aria-label="Close" data-ia="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <p class="note" data-i="e1Sub">Leaves out words on gender, religion, age, family, health.</p>
+  <div id="empPlan" class="form">
+   <label class="f" for="eSector"><span data-i="fSector">Sector</span><select id="eSector" class="input"><option value="logistics" data-i="es_logistics">Logistics</option><option value="retail" data-i="es_retail">Retail</option><option value="hospitality" data-i="es_hospitality">Hospitality</option><option value="finance" data-i="es_finance">Banking and finance</option><option value="construction" data-i="es_construction">Construction</option><option value="tech" data-i="es_tech">Technology</option><option value="health" data-i="es_health">Healthcare</option><option value="manufacturing" data-i="es_manufacturing">Manufacturing</option><option value="other" data-i="es_other">Another sector</option></select></label>
+   <label class="f" for="ePlans"><span data-i="fPlans">Your hiring plans</span><textarea id="ePlans" class="input" dir="auto" maxlength="1500" data-ip="fPlansPh"></textarea></label>
+   <div id="fairOut"></div>
+  </div>
+   <button type="button" class="btn full" id="hireBtn" data-i="btnHire">Plan my hiring</button>
+  <p class="err" id="hireErr" role="alert"></p>
+  <div id="hireOut"></div>
+ </div>
+</dialog>
+
+<dialog class="sheet" id="sheetMore" aria-labelledby="moreH">
+ <div class="sheet-bar"><h2 class="sheet-name" id="moreH" data-i="more">More</h2><button type="button" class="ibtn" data-close aria-label="Close" data-ia="close"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+ <div class="sheet-body">
+  <p class="note" data-i="demoNote">Demo with made-up examples. General information, not legal advice.</p>
+  <p class="note" data-i="privRules">Nothing you type leaves your device.</p>
+  <p class="note"><span data-i="srcLabel">Sources:</span> <a href="https://www.mohre.gov.ae" target="_blank" rel="noopener noreferrer" data-i="mohre">MoHRE</a> · <a href="https://nafis.gov.ae" target="_blank" rel="noopener noreferrer" data-i="nafis">Nafis</a></p>
+  <div class="actions"><button type="button" class="tbtn" id="langMore"></button><button type="button" class="tbtn" id="reset" data-i="reset">Clear my data</button></div>
+ </div>
+</dialog>
+
+<script>
+'use strict';
+try{window.PAGE_STARTED=true;const bn=document.getElementById('bootNote');if(bn&&bn.parentNode)bn.parentNode.removeChild(bn)}catch(e){}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const QS=new URLSearchParams(location.search);
+const EMBED=document.documentElement.classList.contains('embed');
+
+const I18N={
+en:{
+skip:'Skip to content',brand:'Zaheb',close:'Close',more:'More',moreDetails:'More details',back:'Back',chooseH:'What brings you here?',chSeek:'I’m looking for a job',
+chooseSub:'Practise job interviews, or plan how your firm hires Emiratis.',tryEx:'Try an example',trySales:'Interview for a sales job',tryIt:'Plan for starting an IT job',tryLogi:'Logistics firm, 180 staff',
+howH:'How to use it',how1:'Tap “I’m looking for a job” or “I’m hiring” to start.',how2:'Job seekers: pick a job, tap Start, get feedback on answers.',how3:'Employers: type three staff numbers, then open Hiring plan.',
+chHire:'I’m hiring',privRules:'Nothing you type leaves your device.',demoNote:'Demo with made-up examples. General information, not legal advice.',
+seekH:'Ready for the interview?',fRole:'Type of job',btnStart:'Start',seekHelp:'Pick a job, then Start. Practice only: it cannot predict your result.',
+ivTile:'Practice',ivLine:'Questions and feedback',ivLineQ:'Question {n} of {t}',ivLineDone:'Finished',mapTile:'Job ideas',p90Tile:'Starting a job',
+hireH:'Hiring Emiratis',fSize:'Staff',fSkilled:'Skilled roles',fEmirati:'Emiratis in them',exTry:'Try:',exLogi:'Logistics, 180',exSmall:'Small firm, 35',
+e2H:'Emiratisation target',hireTile:'Hiring plan',ruleTag:'Rule',exampleTag:'Example',kRule:'Rule',ruleNote:'“Rule” means a fixed step worked out on your device.',traceH:'Steps taken',copy:'Copy',copied:'Copied',
+copyFallback:'Select and copy:',copy_map:'Copy strengths',copy_p90:'Copy plan',copy_hire:'Copy plan',ivEmpty:'Pick a job, then Start.',ivQ:'{n} of {t}',ivYou:'You',
+ivAnswerLabel:'Your answer',ivAnswerPh:'Your words',ivSend:'Send',ivEnd:'End',ivRestart:'New practice',notGov:'Not legal advice. Not a government service.',
+ivSelf:'Self-check: {m} of {t}',ivPractice:'This is practice feedback worked out on your phone from simple rules. It is not an assessment by any employer or official body.',ivMissing:'Missing:',ivMet:'Met:',ivSumH:'Summary',ivSumRules:'You met {m} of {t} points.',ivSumEarly:'Ended before any answer.',
+ivNeed:'Type an answer first.',ivRulesNote:'Rule: 8 set questions, 5 checks each.',an_ivFirst:'Question 1 of {t}: {q}',an_ivNext:'Question {n} of {t}: {q}',
+an_ivDone:'Practice finished.',tr_iv_role:'Job type: {role}',tr_iv_bank:'Question bank of 8',tr_iv_rulesCoach:'Answers rule-checked: {n}',tr_local:'Nothing sent; ran here',
+s1Sub:'Ideas, not job matches or offers.',exMariam:'Mariam',exSaeed:'Saeed',exClear:'Clear',undo:'Undo',an_cleared:'Cleared. Undo available.',
+an_loaded:'Example loaded. Undo available.',an_restored:'Profile restored.',fSkills:'Skills and interests',fSkillsPh:'e.g. Excel, organising events',
+fField:'Field of study',fFieldPh:'e.g. Business',fSectors:'Sectors',sec_logistics:'Logistics',sec_finance:'Finance',sec_retail:'Retail',sec_hospitality:'Hospitality',
+sec_tech:'Technology',sec_health:'Healthcare',sec_energy:'Energy',sec_media:'Media',sec_construction:'Construction',fName:'Name (optional)',fEmirate:'Emirate',
+em_abu_dhabi:'Abu Dhabi',em_dubai:'Dubai',em_sharjah:'Sharjah',em_ajman:'Ajman',em_uaq:'Umm Al Quwain',em_rak:'Ras Al Khaimah',em_fujairah:'Fujairah',fEdu:'Education',
+edu_school:'School',edu_diploma:'Diploma',edu_bachelor:'Bachelor’s',edu_master:'Master’s or higher',edu_other:'Other',fLoc:'Where',loc_near:'Near home',
+loc_uae:'Anywhere in the UAE',loc_hybrid:'Remote or hybrid',fHours:'Hours',hrs_full:'Full time',hrs_part:'Part time',hrs_shifts:'Shifts',hrs_flex:'Flexible',
+fCV:'CV text (optional)',fCVPh:'Paste your CV',saved:'Saved on this device.',btnMap:'Show job ideas',needSkills:'Add a few skills first.',an_mapDone:'Ready: {n} job areas.',
+strengthsH:'Strengths',transferH:'Skills that carry over',rolesH:'Job areas',firstTasks:'First tasks',toBuild:'Skills to build',cvTipsH:'CV edits',nextH:'Next steps',
+whyRule:'Matches: {hits}.',whyDefault:'A common first step.',rulesMapNote:'Rule: keyword match.',tip_noCV:'Paste a CV for edits.',tip_numbers:'Add a number to one line.',
+tip_volunteer:'Add your volunteering.',tip_action:'Start lines with action words.',tip_long:'Keep it to two pages.',tip_short:'One line per project or role.',
+ns_1:'Read five adverts in one area.',ns_2:'Chat with someone in that field.',ns_3:'Practise answers, then update your CV.',tr_readProfile:'Read your profile',
+tr_youDecide:'Ideas, not an offer',tr_rKeywords:'Keywords matched: {list}',
+tr_rStrengths:'Strengths from your words',tr_rTips:'CV checked on {n} rules',btnPlan90:'Make my plan',an_p90Done:'Plan ready.',p90For:'For: {role}',p90Weeks:'Milestones',
+p90People:'Who to meet',p90Feedback:'Asking for feedback',tr_p_role:'Job type: {role}',tr_p_rulesWeeks:'Standard 90-day template',tr_p_people:'People named by role',
+tr_p_fb:'Feedback phrases: {n}',tr_p_decide:'Goals agreed with your manager',tgtNeed:'Enter the three numbers.',tgtBad:'Check the numbers',
+tgtInvalid:'Whole numbers, each no bigger than the one before.',tgtGapStatus:'Rough gap: {g}',tgtMetStatus:'No gap in this estimate',
+tgtRough:'Rough estimate for {y}, not your official figure. Confirm with MoHRE.',
+tgtRule:'Firms with 50 or more staff must grow Emirati staff in skilled jobs by 2% a year, 10% in total by the end of 2026.',tgtSmallStatus:'Under 50 staff',
+tgtSmallLine:'The 2% a year target is for firms with 50 or more staff.',st_need:'Estimate',st_now:'Now',st_gap:'Gap',tgtBarLabel:'Progress',tgtProgress:'{c} of {r} ({p}%)',
+tgtUntil:'End of {y} · {days} left',tgtPassed:'Targets after {y} are set by MoHRE.',
+tgtSmall:'Firms with 20–49 staff in 14 listed sectors had to hire 1 Emirati in 2024 and a 2nd in 2025, and must keep them. Ask MoHRE if your sector is covered.',
+tgtHealth:'Healthcare facilities: the target may be split by job type. Ask MoHRE.',tgtNeedLine:'Estimate = 10% of skilled roles, rounded up. MoHRE sets the exact count.',
+tgtCalc1:'10% of {k} = {x} → {r}',tgtGapLine:'Gap = estimate − now (min 0)',tgtCalc2:'{r} − {c} = {g}',tgtSrc:'Source: MoHRE.',
+tr_t_read:'Read: {s} staff, {k} skilled, {c} Emiratis',tr_t_big:'50+ staff: yearly target applies',tr_t_small:'Under 50 staff: 50+ target not applied',
+tr_t_calc:'Estimate {r}, now {c}, gap {g}',e1Sub:'Leaves out words on gender, religion, age, family, health.',fSector:'Sector',es_logistics:'Logistics',es_retail:'Retail',
+es_hospitality:'Hospitality',es_finance:'Banking and finance',es_construction:'Construction',es_tech:'Technology',es_health:'Healthcare',es_manufacturing:'Manufacturing',
+es_other:'Another sector',fPlans:'Your hiring plans',fPlansPh:'e.g. 8 warehouse roles',fairOk:'No unfair words.',fairH:'Unfair words left out: {n}',
+fairWhy:'Describe skills instead.',fc_gender:'gender',fc_religion:'religion',fc_age:'age',fc_family:'family',fc_health:'health',an_fair:'Unfair words left out: {n}.',
+btnHire:'Plan my hiring',an_hireDone:'Hiring plan ready.',an_hireDoneFair:'Plan ready. Unfair words left out: {n}.',h_roles:'Roles to open',h_where:'Where to find talent',
+h_buddy:'Buddy plan',h_retain:'Keeping people',h_week:'First week',tgtEstimate:'Estimate, not legal advice. Confirm with MoHRE.',
+tr_e_target:'Fixed formula: needed {r}, now {c}, gap {g}',tr_e_fair:'Left out ({n}): {list}',tr_e_fairNone:'No unfair words',tr_e_rules:'Standard plan',
+tr_e_decide:'Every decision is yours',srcLabel:'Sources:',mohre:'MoHRE',nafis:'Nafis',reset:'Clear my data',resetConfirm:'Tap again to clear',cleared:'Cleared.'
+},
+ar:{
+skip:'انتقال إلى المحتوى',brand:'زاهب',close:'إغلاق',more:'المزيد',moreDetails:'تفاصيل أخرى',back:'رجوع',chooseH:'ما الذي تبحث عنه؟',chSeek:'أبحث عن عمل',
+chooseSub:'تدريب على مقابلات العمل، أو تخطيط توظيف المواطنين في شركتك.',tryEx:'جرّب مثالًا',trySales:'مقابلة لوظيفة مبيعات',tryIt:'خطة لبداية وظيفة تقنية',tryLogi:'شركة لوجستيات، 180 موظفاً',
+howH:'طريقة الاستخدام',how1:'الضغط على «أبحث عن عمل» أو «أبحث عن موظفين» للبدء.',how2:'للباحث عن عمل: اختيار وظيفة ثم «بدء»، وملاحظات على كل إجابة.',how3:'لصاحب العمل: إدخال ثلاثة أرقام للموظفين، ثم «خطة التوظيف».',
+chHire:'أبحث عن موظفين',privRules:'لا شيء مما تكتبه يغادر جهازك.',demoNote:'عرض تجريبي بأمثلة مختلقة. معلومات عامة، وليست استشارة قانونية.',seekH:'الاستعداد للمقابلة',
+fRole:'نوع الوظيفة',btnStart:'بدء',seekHelp:'اختيار وظيفة، ثم «بدء». للتدريب فقط، ولا تتنبأ بنتيجتك.',ivTile:'التدريب',ivLine:'أسئلة وملاحظات',
+ivLineQ:'السؤال {n} من {t}',ivLineDone:'اكتمل',mapTile:'أفكار وظيفية',p90Tile:'بداية وظيفة جديدة',hireH:'توظيف المواطنين',fSize:'الموظفون',fSkilled:'الوظائف المهارية',
+fEmirati:'المواطنون فيها',exTry:'مثال:',exLogi:'لوجستيات، 180',exSmall:'شركة صغيرة، 35',e2H:'هدف التوطين',hireTile:'خطة التوظيف',ruleTag:'قاعدة',exampleTag:'مثال',
+kRule:'قاعدة',ruleNote:'«قاعدة» تعني خطوة ثابتة تُحسب على جهازك.',traceH:'الخطوات المتخذة',copy:'نسخ',copied:'تم النسخ',copyFallback:'تحديد النص ونسخه:',copy_map:'نسخ نقاط القوة',copy_p90:'نسخ الخطة',
+copy_hire:'نسخ خطة التوظيف',ivEmpty:'اختيار وظيفة، ثم «بدء».',ivQ:'{n} من {t}',ivYou:'أنت',ivAnswerLabel:'إجابتك',ivAnswerPh:'الإجابة بكلماتك',ivSend:'إرسال',ivEnd:'إنهاء',
+ivRestart:'تدريب جديد',notGov:'ليست استشارة قانونية ولا خدمة حكومية.',ivSelf:'تحقق ذاتي: {m} من {t}',ivPractice:'هذه ملاحظات تدريبية تُحسب على هاتفك بقواعد بسيطة، وليست تقييماً من أي جهة عمل أو جهة رسمية.',ivMissing:'ينقص:',ivMet:'المستوفى:',ivSumH:'الملخص',ivSumRules:'المستوفى: {m} من {t}.',
+ivSumEarly:'انتهى قبل أي إجابة.',ivNeed:'الإجابة مطلوبة أولاً.',ivRulesNote:'قاعدة: 8 أسئلة ثابتة و5 فحوص.',an_ivFirst:'السؤال 1 من {t}: {q}',
+an_ivNext:'السؤال {n} من {t}: {q}',an_ivDone:'انتهى التدريب.',tr_iv_role:'نوع الوظيفة: {role}',tr_iv_bank:'بنك من 8 أسئلة',tr_iv_rulesCoach:'إجابات فحصتها القاعدة: {n}',
+tr_local:'لم يُرسَل شيء',s1Sub:'أفكار، وليست وظائف مطابقة أو عروضاً.',exMariam:'مريم',exSaeed:'سعيد',exClear:'مسح',undo:'تراجع',an_cleared:'مُسح. التراجع متاح.',
+an_loaded:'حُمّل المثال. التراجع متاح.',an_restored:'عاد الملف.',fSkills:'المهارات والاهتمامات',fSkillsPh:'مثلاً: إكسل، تنظيم الفعاليات',fField:'مجال الدراسة',
+fFieldPh:'مثلاً: إدارة الأعمال',fSectors:'القطاعات',sec_logistics:'اللوجستيات',sec_finance:'المالية',sec_retail:'التجزئة',sec_hospitality:'الضيافة',sec_tech:'التكنولوجيا',
+sec_health:'الصحة',sec_energy:'الطاقة',sec_media:'الإعلام',sec_construction:'البناء',fName:'الاسم (اختياري)',fEmirate:'الإمارة',em_abu_dhabi:'أبوظبي',em_dubai:'دبي',
+em_sharjah:'الشارقة',em_ajman:'عجمان',em_uaq:'أم القيوين',em_rak:'رأس الخيمة',em_fujairah:'الفجيرة',fEdu:'التعليم',edu_school:'الثانوية',edu_diploma:'دبلوم',
+edu_bachelor:'بكالوريوس',edu_master:'ماجستير أو أعلى',edu_other:'غير ذلك',fLoc:'مكان العمل',loc_near:'قرب المنزل',loc_uae:'أي مكان في الإمارات',loc_hybrid:'عن بُعد أو مرن',
+fHours:'الدوام',hrs_full:'كامل',hrs_part:'جزئي',hrs_shifts:'مناوبات',hrs_flex:'مرن',fCV:'نص السيرة الذاتية (اختياري)',fCVPh:'لصق السيرة هنا',saved:'حُفظ على جهازك.',
+btnMap:'عرض أفكار وظيفية',needSkills:'بعض المهارات مطلوبة أولاً.',an_mapDone:'جاهز: مجالات وظيفية ({n}).',strengthsH:'نقاط القوة',transferH:'مهارات تنتقل معك',
+rolesH:'مجالات وظيفية',firstTasks:'مهام أولى',toBuild:'مهارات للتطوير',cvTipsH:'تعديلات السيرة',nextH:'الخطوات التالية',whyRule:'تطابق: {hits}.',whyDefault:'بداية شائعة.',
+rulesMapNote:'قاعدة: مطابقة الكلمات.',tip_noCV:'لصق السيرة يتيح التعديلات.',tip_numbers:'إضافة رقم إلى سطر.',tip_volunteer:'إضافة العمل التطوعي.',
+tip_action:'بدء الأسطر بأفعال إنجاز.',tip_long:'صفحتان كحد أقصى.',tip_short:'سطر لكل مشروع أو دور.',ns_1:'قراءة خمسة إعلانات في مجال واحد.',
+ns_2:'حديث مع شخص يعمل في المجال.',ns_3:'التدرّب، ثم تحديث السيرة.',tr_readProfile:'قرأ ملفك',
+tr_youDecide:'أفكار، لا عرض عمل',tr_rKeywords:'كلمات مطابقة: {list}',tr_rStrengths:'نقاط القوة من كلماتك',tr_rTips:'فحص السيرة بقواعد: {n}',btnPlan90:'إعداد خطتي',
+an_p90Done:'الخطة جاهزة.',p90For:'لـ: {role}',p90Weeks:'المحطات',p90People:'لقاءات مهمة',p90Feedback:'طلب الملاحظات',tr_p_role:'نوع الوظيفة: {role}',
+tr_p_rulesWeeks:'نموذج قياسي',tr_p_people:'لقاءات بحسب الدور',tr_p_fb:'عبارات الملاحظات: {n}',tr_p_decide:'الأهداف بالاتفاق مع المدير',tgtNeed:'الأرقام الثلاثة مطلوبة.',
+tgtBad:'الأرقام تحتاج إلى مراجعة',tgtInvalid:'أعداد صحيحة، كل منها لا يزيد على ما قبله.',tgtGapStatus:'فجوة تقريبية: {g}',tgtMetStatus:'لا فجوة في هذا التقدير',
+tgtRough:'تقدير تقريبي لعام {y}، وليس رقمك الرسمي. تأكد من الوزارة.',
+tgtRule:'على المنشآت التي يعمل بها 50 موظفاً فأكثر زيادة نسبة المواطنين في الوظائف المهارية 2% سنوياً، بإجمالي 10% بنهاية 2026.',tgtSmallStatus:'أقل من 50 موظفاً',
+tgtSmallLine:'هدف 2% سنوياً للمنشآت التي يعمل بها 50 موظفاً فأكثر.',st_need:'التقدير',st_now:'الحالي',st_gap:'الفجوة',tgtBarLabel:'التقدم',tgtProgress:'{c} من {r} ({p}%)',
+tgtUntil:'نهاية {y} · المتبقي: {days}',tgtPassed:'تحدد الوزارة مستهدفات ما بعد {y}.',
+tgtSmall:'على المنشآت التي يعمل بها 20-49 موظفاً في 14 قطاعاً محدداً توظيف مواطن في 2024 وآخر في 2025 والاحتفاظ بهما. اسأل الوزارة هل قطاعك مشمول.',
+tgtHealth:'المنشآت الصحية: قد يُقسَّم الهدف حسب نوع الوظيفة. اسأل الوزارة.',tgtNeedLine:'التقدير = 10% من الوظائف المهارية، بالتقريب للأعلى. تحدد الوزارة العدد الدقيق.',
+tgtCalc1:'10% من {k} = {x} ← {r}',tgtGapLine:'الفجوة = التقدير − الحالي (≥ 0)',tgtCalc2:'{r} − {c} = {g}',tgtSrc:'المصدر: وزارة الموارد البشرية والتوطين.',
+tr_t_read:'الأرقام: الموظفون {s}، المهارية {k}، المواطنون {c}',tr_t_big:'50 فأكثر: ينطبق الهدف السنوي',tr_t_small:'أقل من 50: لا ينطبق هدف 50 فأكثر',
+tr_t_calc:'التقدير {r}، الحالي {c}، الفجوة {g}',e1Sub:'تُستبعد الكلمات المتعلقة بالجنس والدين والعمر والأسرة والصحة.',fSector:'القطاع',es_logistics:'اللوجستيات',es_retail:'التجزئة',
+es_hospitality:'الضيافة',es_finance:'البنوك والمالية',es_construction:'البناء',es_tech:'التكنولوجيا',es_health:'الرعاية الصحية',es_manufacturing:'التصنيع',
+es_other:'قطاع آخر',fPlans:'خطط التوظيف لديك',fPlansPh:'مثلاً: 8 وظائف مستودع',fairOk:'لا كلمات غير عادلة.',fairH:'كلمات غير عادلة استُبعدت: {n}',
+fairWhy:'الأفضل وصف المهارات.',fc_gender:'الجنس',fc_religion:'الدين',fc_age:'العمر',fc_family:'الأسرة',fc_health:'الصحة',an_fair:'استُبعدت كلمات غير عادلة: {n}.',
+btnHire:'تخطيط التوظيف',an_hireDone:'خطة التوظيف جاهزة.',an_hireDoneFair:'الخطة جاهزة. استُبعدت كلمات غير عادلة: {n}.',h_roles:'وظائف للفتح',h_where:'مصادر المواهب',
+h_buddy:'الزميل المرافق',h_retain:'الاستبقاء',h_week:'الأسبوع الأول',tgtEstimate:'تقدير، وليس استشارة قانونية. المرجع: الوزارة.',
+tr_e_target:'معادلة ثابتة: المطلوب {r}، الحالي {c}، الفجوة {g}',tr_e_fair:'مستبعد ({n}): {list}',tr_e_fairNone:'لا كلمات غير عادلة',tr_e_rules:'خطة قياسية',
+tr_e_decide:'القرار لك',srcLabel:'المصادر:',mohre:'وزارة الموارد البشرية والتوطين',nafis:'نافس',reset:'امسح بياناتي',resetConfirm:'اضغط مجددًا للمسح',cleared:'تم المسح.'
+}};
+let LANG=document.documentElement.lang==='ar'?'ar':'en';
+function t(k,v){let s=I18N[LANG]&&I18N[LANG][k];if(s==null)s=I18N.en[k];if(s==null)return k;if(v)s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?String(v[x]):m);return s}
+const T=(k,v)=>esc(t(k,v));
+const L=o=>o==null?'':typeof o==='string'?o:(o[LANG]!=null?o[LANG]:o.en);
+const qm=w=>LANG==='ar'?'«'+w+'»':'“'+w+'”';
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const AR_PR=(()=>{try{return new Intl.PluralRules('ar')}catch(e){return null}})();
+const DAYS={en:{one:'{n} day',other:'{n} days'},ar:{zero:'{n} يوم',one:'يوم واحد',two:'يومان',few:'{n} أيام',many:'{n} يوماً',other:'{n} يوم'}};
+function countOf(forms,n){const f=forms[LANG]||forms.en;const c=LANG==='ar'&&AR_PR?AR_PR.select(n):(n===1?'one':'other');return (f[c]||f.other).replace('{n}',n)}
+
+const FAM={
+ ops:{en:'Operations and logistics',ar:'العمليات واللوجستيات',
+  kw:['logistic','supply','operation','warehouse','shipping','delivery','planning','schedul','inventory','stock','لوجست','عمليات','مستودع','شحن','توصيل','مخزون','إمداد'],
+  tasks:{en:['Track orders and shipments','Report delays each morning'],ar:['متابعة الطلبات والشحنات','الإبلاغ عن التأخير صباحاً']},
+  build:{en:['Advanced Excel','Supply chain basics'],ar:['إكسل متقدم','أساسيات سلاسل الإمداد']}},
+ cs:{en:'Customer service',ar:'خدمة العملاء',
+  kw:['customer','client','service','volunteer','helping','guest','communicat','عملاء','العملاء','خدمة','تطوع','ضيوف','مساعدة'],
+  tasks:{en:['Answer customers','Follow up each case'],ar:['الرد على العملاء','تسجيل الحالات ومتابعتها']},
+  build:{en:['Calm complaint handling','Short, clear replies'],ar:['الهدوء مع الشكاوى','ردود قصيرة وواضحة']}},
+ sales:{en:'Sales and business development',ar:'المبيعات وتطوير الأعمال',
+  kw:['sales','selling','negotiat','retail','business','target','مبيعات','بيع','تفاوض','تجزئة','تجارة'],
+  tasks:{en:['Research possible clients','Draft follow-up emails'],ar:['البحث عن عملاء محتملين','كتابة رسائل المتابعة']},
+  build:{en:['Asking good questions','Negotiation basics'],ar:['طرح الأسئلة الجيدة','أساسيات التفاوض']}},
+ mkt:{en:'Marketing and communications',ar:'التسويق والاتصال',
+  kw:['social media','marketing','content','design','instagram','tiktok','writing','brand','video','photo','التواصل الاجتماعي','تواصل اجتماعي','تسويق','محتوى','تصميم','كتابة','تصوير'],
+  tasks:{en:['Plan social media posts','Report what worked'],ar:['تخطيط المنشورات','تقرير عمّا نجح']},
+  build:{en:['Social media numbers','Basic design tools'],ar:['إحصاءات التواصل','أدوات التصميم']}},
+ fin:{en:'Finance and accounting support',ar:'الدعم المالي والمحاسبي',
+  kw:['finance','accounting','accountant','budget','numbers','audit','bank','invoice','مالية','محاسبة','ميزانية','أرقام','بنك','فواتير'],
+  tasks:{en:['Check invoices and payments','Match bank statements'],ar:['مراجعة الفواتير والمدفوعات','مطابقة كشوف الحساب']},
+  build:{en:['Excel formulas','Accounting basics'],ar:['معادلات إكسل','أساسيات المحاسبة']}},
+ data:{en:'Data and reporting',ar:'البيانات والتقارير',
+  kw:['data','excel','analys','report','dashboard','statistic','python','sql','power bi','بيانات','إكسل','اكسل','تحليل','تقارير','إحصاء'],
+  tasks:{en:['Clean spreadsheet data','Build simple dashboards'],ar:['تنظيف البيانات','إعداد لوحات بسيطة']},
+  build:{en:['A dashboard tool','Basic SQL'],ar:['أداة لوحات معلومات','أساسيات SQL']}},
+ hr:{en:'People and HR support',ar:'دعم الموارد البشرية',
+  kw:['human resources','recruit','training','event','organis','organiz','people','موارد بشرية','توظيف','تدريب','فعاليات','تنظيم'],
+  tasks:{en:['Schedule interviews','Welcome new joiners'],ar:['جدولة المقابلات','استقبال الموظفين الجدد']},
+  build:{en:['Keeping data private','HR systems'],ar:['سرية المعلومات','أنظمة الموارد البشرية']}},
+ it:{en:'IT support and technology',ar:'الدعم التقني',
+  kw:['computer','network','software','coding','programming','technolog','it support','troubleshoot','حاسوب','الحاسوب','كمبيوتر','شبكات','الشبكات','برمجة','تقنية','التقنية','برمجيات','دعم فني'],
+  tasks:{en:['Help with laptops','Solve support tickets'],ar:['المساعدة في الأجهزة','حل طلبات الدعم']},
+  build:{en:['Networking basics','Safe habits online'],ar:['أساسيات الشبكات','الأمان الرقمي']}},
+ proj:{en:'Project coordination',ar:'تنسيق المشاريع',
+  kw:['project','coordinat','plan','team','lead','deadline','club','مشروع','مشاريع','تنسيق','فريق','قيادة'],
+  tasks:{en:['Keep the task list current','Follow up deadlines'],ar:['تحديث قائمة المهام','متابعة المواعيد']},
+  build:{en:['A planning tool','Short meetings'],ar:['أداة تخطيط','اجتماعات قصيرة']}}
+};
+const SECTOR_FAM={logistics:'ops',finance:'fin',retail:'sales',hospitality:'cs',tech:'it',health:'cs',energy:'proj',media:'mkt',construction:'proj'};
+const TRANSFER={
+ comm:{en:'Clear communication',ar:'تواصل واضح',kw:['social media','volunteer','customer','present','communicat','تواصل','تطوع','عرض']},
+ team:{en:'Teamwork',ar:'العمل ضمن فريق',kw:['volunteer','team','club','فريق','تطوع','نادي']},
+ org:{en:'Organising and planning',ar:'التنظيم والتخطيط',kw:['organis','organiz','event','planning','schedul','تنظيم','فعاليات','تخطيط']},
+ num:{en:'Working with numbers',ar:'التعامل مع الأرقام',kw:['excel','finance','account','budget','data','إكسل','اكسل','أرقام','بيانات']},
+ digital:{en:'Digital tools',ar:'الأدوات الرقمية',kw:['excel','social media','instagram','computer','software','حاسوب','الحاسوب','تقنية','برمجة']},
+ problem:{en:'Solving problems',ar:'حل المشكلات',kw:['problem','troubleshoot','fix','المشكلات','مشكلة','أصلح','إصلاح']},
+ service:{en:'Looking after people',ar:'الاهتمام بالناس',kw:['customer','guest','helping','people','عملاء','ضيوف','مساعدة','الناس']}
+};
+const BANK=[
+ {en:'Tell me about yourself.',ar:'نبذة قصيرة عنك، من فضلك.'},
+ {en:'Why do you want to work in this field?',ar:'ما سبب اهتمامك بهذا المجال؟'},
+ {en:'Tell me about a time you worked in a team.',ar:'مثال على عملك ضمن فريق؟'},
+ {en:'Describe a problem you solved.',ar:'مثال على مشكلة حللتها؟'},
+ {en:'What is one strength, and one thing to improve?',ar:'نقطة قوة لديك، وجانب للتطوير؟'},
+ {en:'Tell me about a time you were very busy.',ar:'موقف كان فيه ضغط عمل كبير؟'},
+ {en:'Where would you like to be in two years?',ar:'ما هدفك المهني بعد سنتين؟'},
+ {en:'Do you have any questions for us?',ar:'هل لديك أسئلة لنا؟'}
+];
+const SELF=[
+ {id:'example',en:'A real example',ar:'مثال حقيقي',re:/for example|for instance|\bwhen i\b|\bonce\b|last (?:year|summer|semester)|at (?:university|college|school)|during my|in my (?:internship|job|role|project|club)|e\.g\.|مثلاً|مثلا|عندما|ذات مرة|خلال|في الجامعة|أثناء/i},
+ {id:'you',en:'What you did yourself',ar:'ما قمت به بنفسك',re:/\bi(?:[’']ve| have| had)? (?:also |then |personally |once |first |just )?(?:(?!(?:need|feed|seed|proceed)\b)[a-z]+ed|did|done|made|led|ran|run|built|wrote|written|took|taken|found|taught|won|sold|set up|gave|got|kept|met|spoke|drove|chose|began|brought|went|put|paid|lead|manage|handle|organi[sz]e|help|build|create|plan|teach|train|support|coordinate|design|develop|deliver|look after|take care|work|serve|sell|fix|write)\b|\bmyself\b|\bon my own\b|\bmy (?:own )?(?:role|part|job|task|idea)\b|قمت|عملت|نظّمت|نظمت|ساعدت|تعلّمت|تعلمت|أدرت|قدت|أنجزت/i},
+ {id:'result',en:'A result or a number',ar:'نتيجة أو رقم',re:/[0-9٠-٩]|result|so that|which meant|increase|improv|grew|saved|reduced|raised|نتيجة|زاد|زادت|تحسّن|تحسن|وفّر|وفر|ارتفع|خفّض|خفض/i},
+ {id:'role',en:'Linked to the job',ar:'ربط بالوظيفة',re:/\b(?:this|the|your) (?:role|job|position|team|company)\b|\bhere\b|this field|الوظيفة|هذا الدور|شركتكم|فريقكم|هذا المجال|لديكم/i},
+ {id:'length',en:'30 to 250 words',ar:'من 30 إلى 250 كلمة',re:null}
+];
+const P90={
+ weeks:[
+  {when:{en:'Week 1',ar:'الأسبوع 1'},focus:{en:'Settle in and listen',ar:'الاستقرار والإصغاء'},ms:{en:['Agree goals with your manager','Learn the tools'],ar:['الاتفاق على الأهداف مع المدير','تعلّم الأدوات']}},
+  {when:{en:'Week 2',ar:'الأسبوع 2'},focus:{en:'Learn how work flows',ar:'فهم سير العمل'},ms:{en:['Shadow a colleague in {role}','Agree a first task'],ar:['مرافقة زميل في مجال {role}','الاتفاق على أول مهمة']}},
+  {when:{en:'Weeks 3 to 4',ar:'الأسبوعان 3 و4'},focus:{en:'Deliver a first task',ar:'إنجاز أول مهمة'},ms:{en:['Finish it and ask for feedback'],ar:['إنهاؤها وطلب الملاحظات']}},
+  {when:{en:'Weeks 5 to 8',ar:'الأسابيع 5 إلى 8'},focus:{en:'Own a regular task',ar:'تولّي مهمة منتظمة'},ms:{en:['Run one weekly task','Suggest one improvement'],ar:['تولّي مهمة أسبوعية','اقتراح تحسين واحد']}},
+  {when:{en:'Weeks 9 to 12',ar:'الأسابيع 9 إلى 12'},focus:{en:'Show results',ar:'عرض النتائج'},ms:{en:['List what you delivered','Ask for a 90-day review'],ar:['قائمة بما أُنجز','طلب مراجعة الـ90 يوماً']}}],
+ people:[
+  {who:{en:'Your manager',ar:'المدير'},why:{en:'Goals',ar:'الأهداف'}},
+  {who:{en:'Your buddy',ar:'الزميل المرافق'},why:{en:'Everyday questions',ar:'الأسئلة اليومية'}},
+  {who:{en:'Two teammates',ar:'زميلان من الفريق'},why:{en:'How work gets done',ar:'كيف يُنجز العمل'}},
+  {who:{en:'The HR team',ar:'الموارد البشرية'},why:{en:'Training and career path',ar:'التدريب والمسار المهني'}}],
+ fb:{en:['“Could I get feedback on my first task?”','“What could I do better?”','“How can my work help you more?”'],ar:['«هل من ملاحظات على مهمتي الأولى؟»','«ما الذي يمكن تحسينه؟»','«كيف يصبح عملي أكثر فائدة؟»']}
+};
+const HIRE={
+ rolesGap:{en:['Open {g} skilled roles to Emirati talent.','Give each role a clear brief and a manager.'],ar:['فتح وظائف مهارية للمواهب المواطنة (العدد: {g}).','وصف ومدير لكل وظيفة.']},
+ rolesMet:{en:['Keep these roles filled.','Mark new roles that suit Emirati graduates.'],ar:['الحفاظ على هذه الوظائف.','تحديد وظائف جديدة تناسب الخريجين المواطنين.']},
+ rolesSmall:{en:['Mark planned roles that suit Emirati graduates.'],ar:['تحديد الوظائف المخططة المناسبة للخريجين المواطنين.']},
+ where:{en:['University careers offices','National talent programmes','Career fairs','Internships'],ar:['مكاتب التوجيه في الجامعات','برامج المواهب الوطنية','معارض التوظيف','التدريب العملي']},
+ buddy:{en:['A buddy from the same team','15 minutes a day in week one','Reviews at day 30, 60 and 90'],ar:['زميل مرافق من الفريق نفسه','15 دقيقة يومياً في الأسبوع الأول','مراجعات في الأيام 30 و60 و90']},
+ retain:{en:['A written career path per role','Training time in year one','A “stay” talk at 3 and 6 months'],ar:['مسار مهني مكتوب لكل وظيفة','وقت للتدريب في السنة الأولى','حديث عن البقاء بعد 3 و6 أشهر']},
+ week:{en:['Laptop and accounts ready','A welcome from the manager','A real task by day three'],ar:['الحاسوب والحسابات جاهزة','ترحيب من المدير','مهمة حقيقية بحلول اليوم الثالث']}
+};
+const EX={
+ mariam:{
+  en:{name:'Mariam',emirate:'sharjah',edu:'bachelor',field:'Business administration',skills:'Excel, social media, volunteering. I organised charity events at university and ran the social media page for our student club. I like planning and working with people.',sectors:['logistics','retail','media'],loc:'uae',hours:'full',
+   cv:'Mariam (made-up example)\nEmail: mariam.example@example.com\n\nBachelor of Business Administration, university in Sharjah, 2026\n\nSkills: Excel, social media, Arabic and English\n\nExperience\n- Volunteer, university charity events: helped organise events and sold tickets\n- Social media lead, student business club: ran the club social media page\n- Summer internship, retail store: helped with stock counts and customers'},
+  ar:{name:'مريم',emirate:'sharjah',edu:'bachelor',field:'إدارة الأعمال',skills:'إكسل، التواصل الاجتماعي، التطوع. نظّمت فعاليات خيرية في الجامعة وأدرت صفحة التواصل الاجتماعي لنادي الطلبة. أحب التخطيط والعمل مع الناس.',sectors:['logistics','retail','media'],loc:'uae',hours:'full',
+   cv:'مريم (مثال افتراضي)\nالبريد: mariam.example@example.com\n\nبكالوريوس إدارة الأعمال، جامعة في الشارقة، 2026\n\nالمهارات: إكسل، التواصل الاجتماعي، العربية والإنجليزية\n\nالخبرة\n- متطوعة، فعاليات خيرية جامعية: المساعدة في التنظيم وبيع التذاكر\n- مسؤولة التواصل الاجتماعي، نادي طلبة الأعمال: إدارة صفحة النادي\n- تدريب صيفي، متجر تجزئة: جرد المخزون وخدمة العملاء'}},
+ saeed:{name:'سعيد',emirate:'ajman',edu:'diploma',field:'تقنية المعلومات',skills:'أحب حل المشكلات التقنية ومساعدة الناس. أصلح أجهزة الحاسوب لعائلتي وأصدقائي، وأعرف أساسيات الشبكات. أتحدث العربية والإنجليزية.',sectors:['tech','health'],loc:'near',hours:'shifts',cv:''}
+};
+const exProfile=k=>{const x=EX[k];const p=x.en&&x.ar?x[LANG]:x;return {...p,sectors:[...p.sectors]}};
+const EX_ALL=[EX.mariam.en,EX.mariam.ar,EX.saeed];
+const EXE={
+ logi:{size:'180',skilled:'60',emirati:'3',sector:'logistics',plans:{en:'We plan to hire about 12 people next year: two warehouse supervisors, a planning analyst and customer service staff. Ideally young men under 30, because the roles include site visits. We want people who stay and grow with us.',ar:'نخطط لتوظيف نحو 12 شخصاً في العام المقبل: مشرفَين للمستودع ومحلل تخطيط وموظفين لخدمة العملاء. ويُفضَّل أن يكونوا شباباً من الذكور دون 30 عاماً، لأن الوظائف تتضمن زيارات ميدانية. نريد أشخاصاً يبقون معنا وينمون.'}},
+ small:{size:'35',skilled:'12',emirati:'1',sector:'other',plans:{en:'We are a design studio. We may hire two junior designers and one office coordinator next year.',ar:'نحن استوديو تصميم. قد نوظّف مصممَين مبتدئَين ومنسق مكتب واحداً في العام المقبل.'}}
+};
+const FAIR_EN={
+ gender:/\b(?:male|female|males|females|men|women|man|woman|lady|ladies|gentleman|gentlemen|boy|boys|girl|girls|guys|lads|gender|sex)\b/gi,
+ religion:/\b(?:religion|religious|muslims?|christians?|hindus?|jews?|jewish|buddhists?|sikhs?|faith|hijab|hijabs|abaya|niqab|headscarf|headscarves|prayers?|praying|pray|fasting)\b/gi,
+ age:/\b(?:under|below|over|above|younger than|older than|aged)\s+[0-9]{2}\b(?!\s*(?:%|percent|employees|staff|people|persons|roles|positions|jobs|hires|workers|candidates|new|more|days?|weeks?|months?|years? (?:of )?experience|years? in\b|hours?|minutes?|sites?|branches|stores|locations|clients|customers))|\b(?:max(?:imum)?|no older than|not older than|no younger than|up to)\s+(?:age\s+)?[0-9]{2}\b(?!\s*(?:%|percent|employees|staff|people|persons|roles|positions|jobs|hires|workers|candidates|new|more|days?|weeks?|months?|years? (?:of )?experience|hours?|minutes?|sites?|branches|stores|locations|clients|customers|kg|km|items|units))|\b(?:under|below|over|above|younger than|older than|no older than|max(?:imum)?)\s+(?:the\s+age\s+of\s+)?(?:twenty|thirty|forty|fifty|sixty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\b|\b[0-9]{2}\s*(?:-|–|to|and)\s*[0-9]{2}\s*(?:years old|yrs old|years of age)\b|\b(?:between|from)\s+[0-9]{2}\s+(?:and|to)\s+[0-9]{2}\b(?!\s*(?:%|percent|employees|staff|people|roles|jobs|hires|workers|new|days?|weeks?|months?|years? (?:of )?experience|hours?))|\b[0-9]{2}\s*(?:years old|yrs old|or younger|or older|and under|and below)\b|\bborn (?:in|after|before) (?:19|20)[0-9]{2}\b|\b[1-9]0s\b|\b(?:twenties|thirties|forties|fifties)\b|\b(?:young|younger|older|elderly|youthful)\s+(?:men|women|people|persons?|candidates?|applicants?|staff|workers?|employees?|graduates?|guys|ladies|blood)\b|\bfresh blood\b|\bdigital natives?\b|\b(?:age|ages|aged|elderly|youthful)\b/gi,
+ family:/\b(?:married|unmarried|spouse|wife|husband|children|kids|pregnant|pregnancy|maternity|marital|family status|family commitments?|dependants?|dependents?|school runs?|mothers?(?!\s+tongue)|fathers?|mums?|moms?)\b|\b(?:be|are|is|only|preferably|ideally)\s+single\b|\bsingle\s+(?:candidates?|applicants?|people|men|women|persons?)\b/gi,
+ health:/\b(?:health|disabled|disability|disabilities|illness|medical (?:issues?|conditions?|problems?|history)|chronic|physically fit|fit and healthy|wheelchair|mental(?:ly)? (?:ill|illness|issues?|problems?|conditions?))\b/gi
+};
+const nAr=s=>String(s).replace(/[ً-ْٰـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي');
+const FAIR_AR={
+ gender:['ذكور','أنثى','إناث','رجل','رجال','امرأة','مرأة','نساء','سيدة','سيدات','فتيات','فتاة','فتى','شبان'],
+ religion:['دين','ديانة','مسلم','مسلمة','مسلمين','مسلمون','مسيحي','مسيحية','مسيحيين','هندوسي','يهودي','عقيدة','متدين','متدينة','حجاب','محجبة','محجبات','صلاة','صيام'],
+ age:['عمر','سن','شاب','شابة','شباب','شبابا','شابا','مسن','مسنين'],
+ family:['متزوج','متزوجة','متزوجين','متزوجات','أعزب','عزباء','عزاب','أطفال','حامل','حوامل','زوجة','زوج','أمهات','معالين','أبناء'],
+ health:['صحة','صحي','صحية','إعاقة','معاق','معاقين','مرض','أمراض']
+};
+for(const k in FAIR_AR)FAIR_AR[k]=new Set(FAIR_AR[k].map(nAr));
+const FAIR_AR_RE={gender:/(^|[^\p{L}\p{M}])((?:[وف]\p{M}*)?ذ\p{M}*ك\p{M}*ر\p{M}*ا\p{M}*)(?![\p{L}\p{M}])/gu,age:/(?:أقل|اقل|أكبر|اكبر|دون|فوق|تحت)\s+(?:من\s+)?(?:سن\s+)?(?:[0-9٠-٩]{2}\s*(?:عاماً|عاما|عام|سنة|سنوات)?|(?:ال)?(?:عشرين|ثلاثين|أربعين|اربعين|خمسين))/g,family:/الحالة\s+الاجتماعية/g};
+const FAIR_SAFE=/health\s*(?:and|&)\s*safety|health\s*insurance|health\s+(?:workers?|sector|services?|centres?|centers?|clinics?|care|professionals?|and well-?being|awareness)|healthcare|mental health (?:support|services?|days?|awareness|programmes?|programs?|resources|first aid)|prayer\s+(?:rooms?|spaces?|areas?)|الصحة\s*و\s*السلامة|الرعاية\s+الصحية|القطاع\s+الصحي|الخدمات\s+الصحية|التأمين\s+الصحي|(?:ال)?مركز\s+(?:ال)?صحي|(?:ال)?مراكز\s+(?:ال)?صحية|(?:ال)?مصلى|غرفة\s+(?:ال)?صلاة|حامل(?:اً|ًا|ا|ة|ه|ات|ي|ين|و|ون)?\s+(?:لل|ل|ال)?(?:شهاد|مؤهل|درج|رخص|بكالوريوس|دبلوم|ماجستير|دكتوراه|جنسي|جواز|إقام|اقام|تأشير|تاشير)[؀-ۿ]*|(?:بيئ|ثقاف)(?:ة|ه)\s+(?:(?:ال)?عمل\s+)?(?:ال)?صحي(?:ة|ه)|(?:وجبات|عادات)\s+(?:ال)?صحي(?:ة|ه)/gi;
+function arVariants(tok){const v=new Set([tok]);const add=(f,min)=>{for(const x of [...v]){const y=f(x);if(y&&y!==x&&y.length>=(min||2))v.add(y)}};
+  add(x=>x.replace(/^[وف]/,''));add(x=>x.replace(/^لل/,''));add(x=>x.replace(/^[بلك]/,''));add(x=>x.replace(/^ال/,''));
+  add(x=>x.length>=4?x.replace(/ا$/,''):'');add(x=>x.replace(/ة$/,''),3);add(x=>x.replace(/ات$/,''),3);add(x=>{const y=x.replace(/(?:ها|هم|هن|كم|كن|ه|ك)$/,'');return y==='حامل'?'':y},3);return [...v]}
+function splitSentences(text){return String(text||'').match(/[^.!?؟\n]*[.!?؟]+[ \t]*|[^.!?؟\n]+[ \t]*|\n+/g)||[]}
+function fairScan(text){
+  const sents=splitSentences(text);const hits=[];
+  sents.forEach((s,i)=>{const clean=s.replace(FAIR_SAFE,' ');
+    for(const [cat,re] of Object.entries(FAIR_EN)){re.lastIndex=0;let m;while((m=re.exec(clean)))hits.push({w:m[0].trim(),cat,i})}
+    for(const [cat,re] of Object.entries(FAIR_AR_RE)){re.lastIndex=0;let m;while((m=re.exec(clean)))hits.push({w:(m[2]!=null?m[2]:m[0]).trim(),cat,i})}
+    for(const raw of clean.match(/[\p{L}\p{M}]+/gu)||[]){if(!/[؀-ۿ]/.test(raw))continue;const vs=arVariants(nAr(raw));
+      for(const [cat,set] of Object.entries(FAIR_AR)){if(vs.some(x=>set.has(x))){hits.push({w:raw,cat,i});break}}}});
+  const seen=new Set();const uniq=hits.filter(h=>{const k=h.cat+'|'+h.w.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+  return {sents,hits:uniq,flagged:new Set(hits.map(h=>h.i))};
+}
+
+const SHEETS=['sheetIv','sheetMap','sheet90','sheetHire','sheetMore'];
+const useHist=!EMBED&&window.self===window.top;
+let curSheet=null,sheetFrom=null,afterClose=null,closeSeq=0;
+function openSheet(id,from){const d=$(id);if(!d)return;closeSeq++;
+  if(curSheet&&curSheet!==id){const c=$(curSheet);curSheet=null;if(c&&c.open)c.close();if(useHist){try{history.replaceState({zs:id},'')}catch(e){}}}
+  else if(!curSheet){sheetFrom=from||document.activeElement;if(useHist){try{history.pushState({zs:id},'')}catch(e){}}}
+  curSheet=id;
+  if(!d.open){try{d.showModal()}catch(e){d.setAttribute('open','')}}
+  document.documentElement.classList.add('locked');
+  const f=d.querySelector('[data-close]');if(f)f.focus({preventScroll:true})}
+function finishClose(){const id=curSheet;curSheet=null;const d=id&&$(id);if(d&&d.open)d.close();document.documentElement.classList.remove('locked');
+  const a=afterClose;afterClose=null;const f=sheetFrom;sheetFrom=null;
+  if(a){a();return}
+  try{if(f&&f.isConnected&&!f.closest('dialog'))f.focus({preventScroll:true})}catch(e){}}
+function closeSheet(then){if(!curSheet){if(then)then();return}afterClose=then||null;
+  if(useHist&&history.state&&history.state.zs){history.back();const id=curSheet,n=++closeSeq;setTimeout(()=>{if(curSheet===id&&closeSeq===n)finishClose()},450)}
+  else finishClose()}
+window.addEventListener('popstate',()=>{if(curSheet&&!(history.state&&history.state.zs===curSheet))finishClose()});
+SHEETS.forEach(id=>{const d=$(id);
+  d.addEventListener('cancel',e=>{e.preventDefault();closeSheet()});
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))closeSheet()});
+  d.addEventListener('close',()=>{if(curSheet!==id)return;curSheet=null;document.documentElement.classList.remove('locked');if(useHist&&history.state&&history.state.zs)history.back()})});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sheet]');if(!b)return;e.preventDefault();openSheet(b.dataset.sheet,b.closest('dialog')?sheetFrom:b)});
+
+const famName=id=>FAM[id]?L(FAM[id]):'';
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const words=s=>(String(s||'').trim().match(/\S+/g)||[]).length;
+function findWord(text,kw){try{const re=new RegExp('[\\p{L}\\p{M}]*'+kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[\\p{L}\\p{M}]*','iu');const m=String(text).match(re);return m?m[0]:''}catch(e){return String(text).toLowerCase().includes(kw)?kw:''}}
+const list=(tag,a)=>`<${tag} class="list">${a.map(x=>`<li dir="auto">${esc(x)}</li>`).join('')}</${tag}>`;
+const ul=a=>list('ul',a),ol=a=>list('ol',a);
+const chips=a=>`<ul class="chips">${a.map(x=>`<li dir="auto">${esc(x)}</li>`).join('')}</ul>`;
+const listSep=()=>LANG==='ar'?'، ':', ';
+const traceHTML=steps=>`<div class="blk"><h3>${T('traceH')}</h3><p class="note">${T('ruleNote')}</p><ul class="trace">${steps.map(x=>`<li><span class="k">${T('kRule')}</span><span dir="auto">${esc(x)}</span></li>`).join('')}</ul></div>`;
+const moreHTML=inner=>inner?`<details class="more"><summary>${T('more')}</summary><div class="more-body">${inner}</div></details>`:'';
+const blk=(k,inner)=>`<div class="blk"><h3>${T(k)}</h3>${inner}</div>`;
+const statusHTML=(sym,text)=>`<p class="status"><span class="sym" aria-hidden="true">${sym}</span><span>${esc(text)}</span></p>`;
+const resultHead=(r,key)=>`<div class="rhead"><span class="chip">${T('ruleTag')}</span>${r.example?`<span class="chip">${T('exampleTag')}</span>`:''}<span class="grow"></span><button type="button" class="tbtn" data-copy="${key}" aria-label="${T('copy_'+key)}">${T('copy')}</button></div><div id="copy-${key}"></div>`;
+let anTimer=null;
+function announce(msg){const el=$('announce');if(!el||!msg)return;clearTimeout(anTimer);el.textContent='';anTimer=setTimeout(()=>{el.textContent=msg},60)}
+function setErr(id,k){const el=$(id);if(!el)return;el.dataset.k=k||'';el.textContent=k?t(k):''}
+
+const KEY='zaheb-demo-v1', LKEY='zaheb-lang-v1';
+const PF={name:'pName',emirate:'pEmirate',edu:'pEdu',field:'pField',skills:'pSkills',loc:'pLoc',hours:'pHours',cv:'pCV'};
+const EF={size:'eSize',skilled:'eSkilled',emirati:'eEmirati',sector:'eSector',plans:'ePlans'};
+const SEED_ANSWER={en:'I’m Mariam, a Business graduate from Sharjah. At university I volunteered at charity events and helped sell tickets. I’m good with Excel, and I ran our student club’s social media page. Now I want my first job.',
+ ar:'أنا مريم، خريجة إدارة أعمال من الشارقة. في الجامعة تطوعت في فعاليات خيرية وساعدت في تنظيم بيع التذاكر لإحداها. أجيد إكسل، وأدرت صفحة التواصل الاجتماعي لنادي الطلبة. أبحث الآن عن أول وظيفة أخطط فيها للعمل وأنظّمه.'};
+function seedInterview(role){const a=SEED_ANSWER[LANG];return {role,example:true,done:false,items:[{bank:0,a,checks:selfCheck(a)},{bank:1}]}}
+function seed(){
+  const profile=exProfile('mariam');
+  const map=rulesMap(profile);map.example=true;
+  const rolePick=map.families[0].id;
+  const emp={...EXE.logi,plans:L(EXE.logi.plans)};
+  const hire={example:true,snap:target(emp),removed:fairScan(emp.plans).hits.map(h=>({w:h.w,cat:h.cat}))};
+  return {pristine:true,profile,map,rolePick,iv:seedInterview(rolePick),p90:{role:rolePick,example:true},emp,hire,ivDraft:''}}
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(v&&v.profile&&typeof v.profile==='object'&&v.emp&&typeof v.emp==='object'){const d=seed();
+      return {...d,...v,profile:{...d.profile,...v.profile},emp:{...d.emp,...v.emp},pristine:v.pristine===true}}}catch(e){}return seed()}
+let S;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){return false}}
+function touch(){if(S.pristine)S.pristine=false}
+
+function readProfile(){const p={};for(const k in PF)p[k]=$(PF[k]).value;p.sectors=[...document.querySelectorAll('input[name=pSector]:checked')].map(x=>x.value);return p}
+function writeProfile(p){for(const k in PF){const el=$(PF[k]);if(el.tagName==='SELECT'){el.value=p[k]||'';if(!el.value)el.selectedIndex=0}else el.value=p[k]||''}
+  document.querySelectorAll('input[name=pSector]').forEach(x=>{x.checked=(p.sectors||[]).includes(x.value)})}
+let saveTimer=null;
+let savedShown=false;
+function markSaved(){if(savedShown)return;savedShown=true;$('savedNote').textContent=t('saved')}
+$('profileForm').addEventListener('input',()=>{S.profile=readProfile();touch();renderExMarks();clearTimeout(saveTimer);saveTimer=setTimeout(()=>{if(save())markSaved()},400)});
+$('profileForm').addEventListener('change',()=>{S.profile=readProfile();touch();if(save())markSaved()});
+let undoProfile=null,undoTimer=null;
+const isExampleProfile=p=>EX_ALL.some(x=>x.skills===p.skills&&x.cv===p.cv);
+const hasProfileData=p=>!!String((p.name||'')+(p.field||'')+(p.skills||'')+(p.cv||'')).trim();
+function replaceProfile(p,anKey){const prev=readProfile();const canUndo=hasProfileData(prev)&&!isExampleProfile(prev);
+  writeProfile(p);S.profile=p;touch();const ok=save();renderExMarks();if(ok)markSaved();clearTimeout(undoTimer);
+  if(canUndo){undoProfile=prev;$('undoBtn').hidden=false;announce(t(anKey));undoTimer=setTimeout(()=>{undoProfile=null;$('undoBtn').hidden=true},8000)}
+  else{undoProfile=null;$('undoBtn').hidden=true}}
+document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{replaceProfile(exProfile(b.dataset.ex),'an_loaded');$('mapBtn').focus()}));
+$('clearBtn').addEventListener('click',()=>{replaceProfile({name:'',emirate:'dubai',edu:'bachelor',field:'',skills:'',sectors:[],loc:'uae',hours:'full',cv:''},'an_cleared');$($('undoBtn').hidden?'pSkills':'undoBtn').focus()});
+$('undoBtn').addEventListener('click',()=>{if(!undoProfile)return;const p=undoProfile;undoProfile=null;clearTimeout(undoTimer);writeProfile(p);S.profile=p;save();renderExMarks();$('undoBtn').hidden=true;announce(t('an_restored'));$('pSkills').focus()});
+
+function rulesMap(p){
+  const text=[p.field,p.skills,p.cv].join(' \n ');
+  const scored=Object.keys(FAM).map((id,order)=>{const hits=[];for(const kw of FAM[id].kw){const w=findWord(text,kw);if(w&&!hits.some(h=>h.w&&h.w.toLowerCase()===w.toLowerCase()))hits.push({w})}
+    for(const s of p.sectors||[])if(SECTOR_FAM[s]===id)hits.push({s});return {id,hits,order}});
+  scored.sort((a,b)=>b.hits.length-a.hits.length||a.order-b.order);
+  const fams=scored.filter(x=>x.hits.length).slice(0,3).map(x=>({id:x.id,hits:x.hits.slice(0,5)}));
+  for(const d of ['ops','cs','proj'])if(fams.length<3&&!fams.some(f=>f.id===d))fams.push({id:d,hits:[]});
+  const strengths=String(p.skills||'').split(/[,،.\n;؛]+/).map(s=>s.trim()).filter(s=>s&&words(s)<=4&&s.length<=40).slice(0,5).map(cap);
+  const transfer=Object.keys(TRANSFER).filter(k=>TRANSFER[k].kw.some(kw=>findWord(text,kw))).slice(0,5);
+  return {families:fams,strengths,transfer,tips:cvTips(p),steps:['ns_1','ns_2','ns_3']};
+}
+function cvTips(p){const cv=String(p.cv||'').trim();if(!cv)return ['tip_noCV','tip_action'];const tips=[];
+  if(!/[0-9٠-٩]/.test(cv.replace(/\b(?:19|20)\d\d\b/g,'')))tips.push('tip_numbers');
+  if(/volunteer|تطوع/i.test(p.skills||'')&&!/volunteer|تطوع/i.test(cv))tips.push('tip_volunteer');
+  const n=words(cv);if(n>700)tips.push('tip_long');else if(n<60)tips.push('tip_short');
+  tips.push('tip_action');return tips}
+function mapVM(r){const tr=r.transfer.map(k=>L(TRANSFER[k]));
+  return {strengths:r.strengths.length?r.strengths:tr,transfer:tr,
+    roles:r.families.map(f=>({family:famName(f.id),why:f.hits.length?t('whyRule',{hits:[...new Map(f.hits.map(h=>{const w=h.s?t('sec_'+h.s):h.w;return [w.toLowerCase(),w]})).values()].slice(0,4).join(listSep())}):t('whyDefault'),tasks:FAM[f.id].tasks[LANG],build:FAM[f.id].build[LANG]})),
+    tips:r.tips.map(k=>t(k)),steps:r.steps.map(k=>t(k))}}
+function runMap(){
+  const p=readProfile();S.profile=p;touch();setErr('mapErr','');
+  if((p.skills+p.field+p.cv).trim().length<3){setErr('mapErr','needSkills');$('pSkills').focus();return}
+  const r=rulesMap(p);S.map=r;S.rolePick=r.families[0].id;
+  save();renderMap();renderRoleSelects();announce(t('an_mapDone',{n:r.families.length}))}
+function renderMap(){const box=$('mapOut');const r=S.map;
+  if(!r){box.innerHTML='';return}
+  const v=mapVM(r);
+  const tr=[t('tr_readProfile'),t('tr_local'),t('tr_rKeywords',{list:v.roles.map(x=>x.family).join(listSep())}),t('tr_rStrengths'),t('tr_rTips',{n:5}),t('tr_youDecide')];
+  const more=`<p class="note">${T('rulesMapNote')}</p>`+blk('transferH',chips(v.transfer))
+    +v.roles.map(m=>`<div class="blk"><h3 dir="auto">${esc(m.family)}</h3><p class="note">${T('firstTasks')}</p>${ul(m.tasks)}<p class="note">${T('toBuild')}</p>${ul(m.build)}</div>`).join('')
+    +blk('cvTipsH',ol(v.tips))+blk('nextH',ol(v.steps))+traceHTML(tr);
+  box.innerHTML=`<div class="result">${resultHead(r,'map')}${blk('strengthsH',chips(v.strengths))}
+   <div class="blk"><h3>${T('rolesH')}</h3><ol class="roles">${v.roles.map(m=>`<li><b dir="auto">${esc(m.family)}</b><span class="note" dir="auto">${esc(m.why)}</span></li>`).join('')}</ol></div>
+   ${moreHTML(more)}</div>`}
+function mapText(){const r=S.map;if(!r)return '';const v=mapVM(r);
+  return [t('strengthsH')+': '+v.strengths.join(', '),t('transferH')+': '+v.transfer.join(', '),'',t('rolesH')+':',...v.roles.map((m,i)=>`${i+1}. ${m.family}\n   ${m.why}\n   ${t('firstTasks')}: ${m.tasks.join('; ')}\n   ${t('toBuild')}: ${m.build.join('; ')}`),'',t('cvTipsH')+':',...v.tips.map(x=>'- '+x),'',t('nextH')+':',...v.steps.map(x=>'- '+x)].join('\n')}
+
+const capLabel=s=>{const a=[...String(s)];return a.length>34?a.slice(0,33).join('').replace(/\s+$/,'')+'…':String(s)};
+const syncSelTitle=sel=>{const o=sel.options[sel.selectedIndex];sel.title=o?o.title:''};
+function renderRoleSelects(){const opts=Object.keys(FAM).map(id=>[id,famName(id)]);document.querySelectorAll('[data-role-select]').forEach(sel=>{sel.innerHTML=opts.map(([v,l])=>`<option value="${esc(v)}" title="${esc(l)}" ${v===S.rolePick?'selected':''}>${esc(capLabel(l))}</option>`).join('');if(!opts.some(([v])=>v===S.rolePick))sel.selectedIndex=0;syncSelTitle(sel)})}
+document.querySelectorAll('[data-role-select]').forEach(sel=>sel.addEventListener('change',()=>{S.rolePick=sel.value;touch();document.querySelectorAll('[data-role-select]').forEach(x=>{x.value=sel.value;syncSelTitle(x)});save()}));
+const HIRE_WORDS=/\b(?:hire|hiring|recruit\w*|employer|emirati[sz]ation|headcount)\b|توظيف|توطين|موظفين|صاحب عمل|أصحاب العمل/i;
+function famFromText(q){const text=String(q||'');let best=null,bestN=0;
+  for(const id of Object.keys(FAM)){let n=0;for(const kw of FAM[id].kw)if(findWord(text,kw))n++;if(n>bestN){best=id;bestN=n}}
+  if(!best){const SECW={logistics:/logistic|warehouse|لوجست|مستودع/i,finance:/bank|financ|account|بنك|مالي|محاسب/i,retail:/retail|shop|store|تجزئة|متجر/i,hospitality:/hotel|hospitality|airline|cabin crew|tourism|فندق|ضيافة|سياحة|طيران/i,tech:/\bit\b|tech|software|تقنية|برمجة/i,health:/health|hospital|clinic|nurse|صحة|مستشفى|عيادة/i,energy:/energy|oil|gas|طاقة|نفط/i,media:/media|marketing|إعلام|تسويق/i,construction:/construction|engineer|بناء|هندسة/i};
+    for(const [s,re] of Object.entries(SECW))if(re.test(text)){best=SECTOR_FAM[s];break}}
+  return best}
+function applyQ(){const q=String(QS.get('q')||'').trim().slice(0,400);if(!q)return;
+  const qa=q.replace(/مقابل(?:ة|ات)\s+(?:ال)?توظيف|مقابلة\s+للتوظيف/g,' ');
+  const qh=qa.replace(/\b(?:recruit\w*|hiring)\s+(?:officer|coordinator|specialist|assistant|manager|role|job|position)s?\b/gi,' ');
+  if(HIRE_WORDS.test(qh)){setTab('hire');return}
+  setTab('seek');const f=famFromText(qa);if(f){S.rolePick=f;renderRoleSelects();save()}}
+
+function selfCheck(a){const n=words(a);return SELF.filter(s=>s.re?s.re.test(a):(n>=30&&n<=250)).map(s=>s.id)}
+const IV_TOTAL=BANK.length;
+const qText=it=>L(BANK[it.bank]);
+function nextBank(iv){const used=new Set(iv.items.map(x=>x.bank));for(let i=0;i<BANK.length;i++)if(!used.has(i))return i;return 0}
+function startInterview(){touch();const role=$('ivRole').value||S.rolePick;S.rolePick=role;S.ivDraft='';
+  S.iv={role,done:false,items:[{bank:0}]};save();renderInterview();
+  announce(t('an_ivFirst',{t:IV_TOTAL,q:qText(S.iv.items[0])}));const a=$('ivAnswer');if(a)a.focus()}
+function sendAnswer(){const iv=S.iv;if(!iv||iv.done)return;const ta=$('ivAnswer');const a=(ta?ta.value:'').trim();
+  if(a.length<3){$('ivErr').textContent=t('ivNeed');if(ta)ta.focus();return}
+  touch();const cur=iv.items[iv.items.length-1];cur.a=a.slice(0,1500);cur.checks=selfCheck(cur.a);
+  S.ivDraft='';delete iv.example;
+  if(iv.items.length<IV_TOTAL)iv.items.push({bank:nextBank(iv)});else iv.done=true;
+  save();renderInterview();
+  if(iv.done){announce(t('an_ivDone'));const s=$('ivSummary');if(s){s.scrollIntoView({behavior:smooth(),block:'nearest'});s.focus({preventScroll:true})}}
+  else{announce(t('an_ivNext',{n:iv.items.length,t:IV_TOTAL,q:qText(iv.items[iv.items.length-1])}));const nx=$('ivAnswer');if(nx)nx.focus()}}
+function endInterview(){const iv=S.iv;if(!iv)return;touch();const cur=iv.items[iv.items.length-1];if(cur&&cur.a==null)iv.items.pop();iv.done=true;S.ivDraft='';
+  save();renderInterview();const s=$('ivSummary');if(s)s.focus()}
+function fbBlock(it){const miss=SELF.filter(s=>!it.checks.includes(s.id)).map(s=>L(s)),met=SELF.filter(s=>it.checks.includes(s.id)).map(s=>L(s));
+  return `<li class="msg fb"><span class="rhead"><span class="chip">${T('ruleTag')}</span><b>${T('ivSelf',{m:it.checks.length,t:SELF.length})}</b></span>${met.length?`<p class="note">${T('ivMet')} ${esc(met.join(listSep()))}</p>`:''}${miss.length?`<p class="note">${T('ivMissing')} ${esc(miss.join(listSep()))}</p>`:''}</li>`}
+function ivTrace(iv){const ans=iv.items.filter(x=>x.a!=null);const tr=[t('tr_iv_role',{role:famName(iv.role)})];
+  if(iv.items.length)tr.push(t('tr_iv_bank'));
+  if(ans.length)tr.push(t('tr_iv_rulesCoach',{n:ans.length}));
+  tr.push(t('tr_local'));return tr}
+function renderInterview(){const box=$('ivBox');const iv=S.iv;
+  if(!iv){box.innerHTML=`<p class="note">${T('ivEmpty')}</p>`;renderTiles();return}
+  let h=`<div class="rhead"><span class="chip">${T('ruleTag')}</span>${iv.example?`<span class="chip">${T('exampleTag')}</span>`:''}<b dir="auto">${esc(famName(iv.role))}</b></div><ol class="chat">`;
+  iv.items.forEach((it,i)=>{h+=`<li class="msg"><span class="meta">${T('ivQ',{n:i+1,t:IV_TOTAL})}</span><span dir="auto">${esc(qText(it))}</span></li>`;
+    if(it.a!=null)h+=`<li class="msg me"><span class="vh">${T('ivYou')}: </span><span dir="auto">${esc(it.a)}</span></li>`+fbBlock(it)});
+  h+='</ol>';
+  if(iv.items.some(x=>x.checks))h+=`<p class="note" id="ivPracticeNote">${T('ivPractice')}</p>`;
+  if(iv.done){const ch=iv.items.filter(x=>x.checks);
+    h+=`<div class="summary" id="ivSummary" tabindex="-1"><span class="rhead"><span class="chip">${T('ruleTag')}</span><b>${T('ivSumH')}</b></span><p>${ch.length?T('ivSumRules',{m:ch.reduce((a,x)=>a+x.checks.length,0),t:ch.length*SELF.length}):T('ivSumEarly')}</p></div>`}
+  else if(iv.items.length){h+=`<div class="ivform"><label class="f" for="ivAnswer"><span>${T('ivAnswerLabel')}</span><textarea id="ivAnswer" class="input" dir="auto" maxlength="1500" placeholder="${T('ivAnswerPh')}" aria-keyshortcuts="Control+Enter Meta+Enter">${esc(S.ivDraft)}</textarea></label>
+    <div class="actions"><button type="button" class="btn" id="ivSend">${T('ivSend')}</button><button type="button" class="tbtn" id="ivEndBtn">${T('ivEnd')}</button></div><p class="err" id="ivErr" role="alert"></p></div>`}
+  h+=moreHTML(`<p class="note">${T('ivRulesNote')}</p>`+traceHTML(ivTrace(iv)));
+  h+=`<div class="actions"><button type="button" class="tbtn" id="ivRestart">${T('ivRestart')}</button></div>`;
+  box.innerHTML=h;renderTiles()}
+$('ivStart').addEventListener('click',()=>{openSheet('sheetIv',$('ivStart'));startInterview()});
+$('ivBox').addEventListener('click',e=>{if(e.target.closest('#ivSend'))sendAnswer();else if(e.target.closest('#ivEndBtn'))endInterview();else if(e.target.closest('#ivRestart'))startInterview()});
+let ivSaveTimer=null;
+$('ivBox').addEventListener('input',e=>{if(e.target.id==='ivAnswer'){S.ivDraft=e.target.value;clearTimeout(ivSaveTimer);ivSaveTimer=setTimeout(save,500);const er=$('ivErr');if(er)er.textContent=''}});
+$('ivBox').addEventListener('keydown',e=>{if(e.target.id==='ivAnswer'&&e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();sendAnswer()}});
+
+function p90VM(r){const role=famName(r.role);const rl=LANG==='en'&&!/^[A-Z]{2}/.test(role)?role.charAt(0).toLowerCase()+role.slice(1):role;
+  return {weeks:P90.weeks.map(w=>({when:L(w.when),focus:L(w.focus),ms:w.ms[LANG].map(x=>x.replace('{role}',rl))})),people:P90.people.map(x=>({who:L(x.who),why:L(x.why)})),fb:P90.fb[LANG]}}
+function runP90(){S.rolePick=$('p90Role').value||S.rolePick;touch();setErr('p90Err','');
+  S.p90={role:S.rolePick};save();renderP90();announce(t('an_p90Done'))}
+function renderP90(){const box=$('p90Out');const r=S.p90;if(!r){box.innerHTML='';return}
+  const v=p90VM(r);const role=famName(r.role);
+  const tr=[t('tr_p_role',{role}),t('tr_p_rulesWeeks'),t('tr_p_people'),t('tr_p_fb',{n:v.fb.length}),t('tr_local'),t('tr_p_decide')];
+  const more=blk('p90Weeks',v.weeks.map(w=>`<p class="note" dir="auto">${esc(w.when)}</p>${ul(w.ms)}`).join(''))
+    +blk('p90People',`<ul class="list">${v.people.map(x=>`<li dir="auto"><b>${esc(x.who)}</b>${x.why?': '+esc(x.why):''}</li>`).join('')}</ul>`)+blk('p90Feedback',ul(v.fb))+traceHTML(tr);
+  box.innerHTML=`<div class="result">${resultHead(r,'p90')}<p class="note" dir="auto">${T('p90For',{role})}</p>
+   <ol class="weeks">${v.weeks.map(w=>`<li><b dir="auto">${esc(w.when)}</b><span dir="auto">${esc(w.focus)}</span></li>`).join('')}</ol>
+   ${moreHTML(more)}</div>`}
+function p90Text(){const r=S.p90;if(!r)return '';const v=p90VM(r);return [t('p90For',{role:famName(r.role)}),'',...v.weeks.map(w=>`${w.when}: ${w.focus}\n${w.ms.map(x=>'- '+x).join('\n')}`),'',t('p90People')+':',...v.people.map(x=>`- ${x.who}: ${x.why}`),'',t('p90Feedback')+':',...v.fb.map(x=>'- '+x)].join('\n')}
+$('mapBtn').addEventListener('click',runMap);
+$('p90Btn').addEventListener('click',runP90);
+
+function readEmp(){const e={};for(const k in EF)e[k]=$(EF[k]).value;return e}
+function writeEmp(e){for(const k in EF)$(EF[k]).value=e[k]||'';if(!$('eSector').value)$('eSector').selectedIndex=0}
+function target(e){const raw=[e.size,e.skilled,e.emirati].map(x=>String(x==null?'':x).trim());
+  if(raw.some(x=>x===''))return {state:'need'};
+  if(raw.some(x=>!/^\d+$/.test(x)))return {state:'invalid'};
+  const [size,sk,cur]=raw.map(x=>parseInt(x,10));
+  if(sk>size||cur>sk)return {state:'invalid'};
+  if(size<50)return {state:'small',size,sk,cur};
+  const req=Math.ceil(sk/10);
+  const gap=Math.max(0,req-cur);const pct=req?Math.min(100,Math.round(cur/req*100)):100;
+  return {state:'ok',size,sk,cur,req,gap,pct}}
+const TGT={year:2026,end:new Date(2026,11,31,23,59,59)};
+const daysLeft=()=>{const d=Math.ceil((TGT.end.getTime()-Date.now())/864e5);return d>0?d:0};
+const OFFICIAL=()=>`<p class="note">${T('srcLabel')} <a href="https://www.mohre.gov.ae" target="_blank" rel="noopener noreferrer">${T('mohre')}</a> · <a href="https://nafis.gov.ae" target="_blank" rel="noopener noreferrer">${T('nafis')}</a></p>`;
+function renderTarget(){const r=target(S.emp);const box=$('tgtOut');let h='';const tr=[];const more=[];
+  if(r.state==='need')h=`<p class="note">${T('tgtNeed')}</p>`;
+  else if(r.state==='invalid')h=statusHTML('✕',t('tgtBad'))+`<p class="note tgtnote">${T('tgtInvalid')}</p>`;
+  else{tr.push(t('tr_t_read',{s:r.size,k:r.sk,c:r.cur}));
+    if(r.state==='small'){h=statusHTML('!',t('tgtSmallStatus'))+`<p class="note tgtnote">${T('tgtSmallLine')}</p>`;more.push(`<p>${T('tgtSmall')}</p>`);tr.push(t('tr_t_small'))}
+    else if(!daysLeft()){h=`<p class="note tgtnote">${T('tgtPassed',{y:TGT.year})}</p>`;tr.push(t('tr_t_big'))}
+    else{
+      h=`<p class="note tgtnote">${T('tgtRough',{y:TGT.year})}</p>`+statusHTML('!',r.gap?t('tgtGapStatus',{g:r.gap}):t('tgtMetStatus'))
+      +`<div class="stats"><div class="stat"><b>${r.req}</b><span>${T('st_need')}</span></div><div class="stat"><b>${r.cur}</b><span>${T('st_now')}</span></div><div class="stat"><b>${r.gap}</b><span>${T('st_gap')}</span></div></div>
+      <span class="vh" id="barLbl">${T('tgtBarLabel')}</span><div class="meter" role="progressbar" aria-labelledby="barLbl" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${r.pct}" aria-valuetext="${T('tgtProgress',{c:r.cur,r:r.req,p:r.pct})}"><i style="width:${r.pct}%"></i></div>
+      <p class="note tgtnote">${T('tgtUntil',{y:TGT.year,days:countOf(DAYS,daysLeft())})}</p>`;
+      more.push(`<p>${T('tgtRule')}</p>`);more.push(`<div class="blk"><p class="note">${T('tgtNeedLine')}</p><p class="calc" dir="ltr">${T('tgtCalc1',{k:r.sk,x:(r.sk/10).toFixed(1),r:r.req})}</p><p class="note">${T('tgtGapLine')}</p><p class="calc" dir="ltr">${T('tgtCalc2',{r:r.req,c:r.cur,g:r.gap})}</p></div>`);
+      tr.push(t('tr_t_big'),t('tr_t_calc',{r:r.req,c:r.cur,g:r.gap}))}}
+  if(S.emp.sector==='health')more.push(`<p>${T('tgtHealth')}</p>`);
+  if(r.state!=='need'&&r.state!=='invalid'){more.push(`<p class="note">${T('tgtSrc')}</p>`+OFFICIAL());if(tr.length)more.push(traceHTML(tr))}
+  box.innerHTML=h+moreHTML(more.join(''))}
+
+function renderFair(){const sc=fairScan(S.emp.plans);const box=$('fairOut');
+  if(!String(S.emp.plans||'').trim())box.innerHTML='';
+  else if(!sc.hits.length)box.innerHTML=statusHTML('✓',t('fairOk'));
+  else box.innerHTML=statusHTML('!',t('fairH',{n:sc.hits.length}))+`<p class="note" dir="auto">${sc.hits.map(h=>`${esc(qm(h.w))} (${T('fc_'+h.cat)})`).join(listSep())}</p><p class="note">${T('fairWhy')}</p>`}
+let empSig='',empAnTimer=null;
+function empKey(){const r=target(S.emp);return JSON.stringify([r.state,r.req,r.cur,r.gap,fairScan(S.emp.plans).hits.length])}
+function empStatus(){const r=target(S.emp);const n=fairScan(S.emp.plans).hits.length;const parts=[];
+  if(r.state==='ok')parts.push(t('tr_t_calc',{r:r.req,c:r.cur,g:r.gap}));else if(r.state==='small')parts.push(t('tr_t_small'));else if(r.state==='invalid')parts.push(t('tgtInvalid'));
+  if(n)parts.push(t('an_fair',{n}));return parts.join(' ')}
+function announceEmp(){clearTimeout(empAnTimer);empAnTimer=setTimeout(()=>{const k=empKey();if(k!==empSig){empSig=k;announce(empStatus())}},800)}
+const TARGET_IDS=['eSize','eSkilled','eEmirati','eSector'];
+const empInput=e=>{S.emp=readEmp();if(e&&e.isTrusted)touch();renderExMarks();const id=e&&e.target&&e.target.id;if(!id||TARGET_IDS.includes(id))renderTarget();renderFair();clearTimeout(saveTimer);saveTimer=setTimeout(save,300);announceEmp()};
+['empForm','empPlan'].forEach(id=>{$(id).addEventListener('input',empInput);$(id).addEventListener('change',empInput)});
+document.querySelectorAll('[data-eex]').forEach(b=>b.addEventListener('click',()=>{const x=EXE[b.dataset.eex];const e={...x,plans:L(x.plans)};writeEmp(e);S.emp=e;touch();save();renderExMarks();renderTarget();renderFair();announceEmp()}));
+
+function hireVM(r){const s=r.snap||{};
+  return {roles:s.state==='ok'?(s.gap?HIRE.rolesGap[LANG].map(x=>x.replace('{g}',s.gap)):HIRE.rolesMet[LANG]):HIRE.rolesSmall[LANG],where:HIRE.where[LANG],buddy:HIRE.buddy[LANG],retain:HIRE.retain[LANG],week:HIRE.week[LANG]}}
+function runHire(){const e=readEmp();S.emp=e;touch();const tg=target(e);setErr('hireErr','');
+  if(tg.state==='need'||tg.state==='invalid'){setErr('hireErr',tg.state==='need'?'tgtNeed':'tgtInvalid');return}
+  const removed=fairScan(e.plans).hits.map(h=>({w:h.w,cat:h.cat}));
+  S.hire={snap:tg,removed};
+  save();renderHire();announce(removed.length?t('an_hireDoneFair',{n:removed.length}):t('an_hireDone'))}
+function renderHire(){const box=$('hireOut');const r=S.hire;if(!r){box.innerHTML='';return}
+  const v=hireVM(r);const s=r.snap||{};
+  const tr=[s.state==='ok'?t('tr_e_target',{r:s.req,c:s.cur,g:s.gap}):t('tr_t_small'),
+    r.removed.length?t('tr_e_fair',{n:r.removed.length,list:r.removed.map(h=>`${qm(h.w)} (${t('fc_'+h.cat)})`).join(listSep())}):t('tr_e_fairNone')];
+  tr.push(t('tr_e_rules'),t('tr_e_decide'));
+  const more=blk('h_where',ul(v.where))+blk('h_buddy',ul(v.buddy))+blk('h_retain',ul(v.retain))+blk('h_week',ul(v.week))+traceHTML(tr);
+  box.innerHTML=`<div class="result">${resultHead(r,'hire')}${blk('h_roles',ul(v.roles))}<p class="note">${T('tgtEstimate')}</p>${moreHTML(more)}</div>`}
+function hireText(){const r=S.hire;if(!r)return '';const v=hireVM(r);return [['h_roles',v.roles],['h_where',v.where],['h_buddy',v.buddy],['h_retain',v.retain],['h_week',v.week]].map(([k,a])=>t(k)+':\n'+a.map(x=>'- '+x).join('\n')).join('\n\n')+'\n\n'+t('tgtEstimate')}
+$('hireBtn').addEventListener('click',runHire);
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;const k=b.dataset.copy;
+  const txt=k==='map'?mapText():k==='p90'?p90Text():k==='hire'?hireText():'';let ok=false;
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(txt);ok=true}}catch(x){ok=false}
+  if(ok){b.textContent=t('copied');announce(t('copied'));setTimeout(()=>{b.textContent=t('copy')},1600);return}
+  const slot=$('copy-'+k);if(!slot)return;slot.innerHTML=`<label class="f" for="copybox-${k}"><span>${T('copyFallback')}</span><textarea id="copybox-${k}" class="input" readonly dir="auto">${esc(txt)}</textarea></label>`;const ta=$('copybox-'+k);ta.focus();ta.select()});
+
+function renderTiles(){const iv=S.iv;$('ivLine').textContent=!iv||iv.example?t('ivLine'):iv.done?t('ivLineDone'):t('ivLineQ',{n:iv.items.length,t:IV_TOTAL})}
+function setTab(tab,focus){const side=tab==='hire'||tab==='seek'?tab:'';
+  $('paneChoose').hidden=!!side;$('paneSeek').hidden=side!=='seek';$('paneHire').hidden=side!=='hire';
+  if(focus){const h=$(side==='hire'?'hireH':side==='seek'?'seekH':'chH');h.tabIndex=-1;h.focus({preventScroll:true})}
+  if(side)window.scrollTo(0,0)}
+$('chSeek').addEventListener('click',()=>setTab('seek',true));
+$('chHire').addEventListener('click',()=>setTab('hire',true));
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>{setTab('');$('chSeek').focus({preventScroll:true})}));
+document.querySelectorAll('[data-try]').forEach(b=>b.addEventListener('click',()=>{const p=S.pristine,k=b.dataset.try;
+  if(k==='logi'){setTab('hire',true);const e=S.emp,X=Object.keys(EXE).map(j=>EXE[j]);
+    if((!e.size&&!e.skilled&&!e.emirati||X.some(x=>x.size===e.size&&x.skilled===e.skilled&&x.emirati===e.emirati))&&(!String(e.plans||'').trim()||X.some(x=>x.plans.en===e.plans||x.plans.ar===e.plans)))document.querySelector('[data-eex=logi]').click()}
+  else{setTab('seek',true);if(k==='it'){S.rolePick='it';renderRoleSelects();save();openSheet('sheet90',$('p90Tile'));runP90()}
+    else{if((!S.iv||S.iv.example||!S.iv.items.some(x=>x.a!=null))&&!S.ivDraft){S.rolePick='sales';renderRoleSelects();S.iv=seedInterview('sales');S.ivDraft='';save();renderInterview()}openSheet('sheetIv',$('ivTile'))}}
+  if(p&&!S.pristine){S.pristine=true;save()}}));
+function applyStatic(){
+  document.querySelectorAll('[data-i]').forEach(el=>{if(el.id==='reset'&&resetArmed)return;el.textContent=t(el.dataset.i)});
+  document.querySelectorAll('[data-ip]').forEach(el=>{el.placeholder=t(el.dataset.ip)});
+  document.querySelectorAll('[data-ia]').forEach(el=>{el.setAttribute('aria-label',t(el.dataset.ia))});
+  const ar=LANG==='ar';$('langAr').hidden=ar;$('langEn').hidden=!ar;
+  const o=$('brandO');o.textContent=ar?'Zaheb':'زاهب';o.lang=ar?'en':'ar';
+  const m=$('langMore');m.textContent=ar?'English':'العربية';m.lang=ar?'en':'ar';
+  ['mapErr','p90Err','hireErr'].forEach(id=>{const el=$(id);el.textContent=el.dataset.k?t(el.dataset.k):''});
+  $('savedNote').textContent=savedShown?t('saved'):''}
+const exKeyOf=p=>Object.keys(EX).find(k=>{const x=EX[k];return (x.en&&x.ar?[x.en,x.ar]:[x]).some(v=>v.skills===p.skills&&v.cv===p.cv)})||'';
+function renderExMarks(){const p=S.profile||{},e=S.emp||{};
+  const pk=exKeyOf(p);document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ex===pk)));$('profEx').textContent=pk?t('exampleTag'):'';
+  const ek=Object.keys(EXE).find(k=>{const x=EXE[k];return x.size===e.size&&x.skilled===e.skilled&&x.emirati===e.emirati})||'';
+  document.querySelectorAll('[data-eex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.eex===ek)));$('empEx').textContent=ek?t('exampleTag'):''}
+function renderAll(){applyStatic();renderExMarks();renderMap();renderRoleSelects();renderInterview();renderP90();renderTarget();renderFair();renderHire()}
+function setLang(l){const next=l==='ar'?'ar':'en';const changed=next!==LANG;LANG=next;const r=document.documentElement;r.lang=LANG;r.dir=LANG==='ar'?'rtl':'ltr';
+  try{localStorage.setItem(LKEY,JSON.stringify(LANG));localStorage.setItem('uaeagents-lang',LANG)}catch(e){}
+  if(changed){if(S.pristine){S=seed();writeProfile(S.profile);writeEmp(S.emp);save();empSig=empKey()}renderAll()}}
+$('langEn').addEventListener('click',()=>setLang('en'));
+$('langAr').addEventListener('click',()=>setLang('ar'));
+$('langMore').addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar'));
+let resetArmed=false,resetTimer=null;
+$('reset').addEventListener('click',()=>{const b=$('reset');
+  if(!resetArmed){resetArmed=true;b.textContent=t('resetConfirm');resetTimer=setTimeout(()=>{resetArmed=false;b.textContent=t('reset')},4000);return}
+  clearTimeout(resetTimer);resetArmed=false;
+  S=seed();['mapErr','p90Err','hireErr'].forEach(id=>setErr(id,''));savedShown=false;undoProfile=null;clearTimeout(undoTimer);$('undoBtn').hidden=true;
+  writeProfile(S.profile);writeEmp(S.emp);save();setTab('');renderAll();empSig=empKey();
+  closeSheet(()=>{$('main').focus({preventScroll:true});window.scrollTo({top:0,behavior:smooth()});announce(t('cleared'))})});
+
+function boot(st){S=st;writeProfile(S.profile);writeEmp(S.emp);renderAll();setTab('');empSig=empKey()}
+try{boot(load())}catch(e){boot(seed())}
+try{applyQ()}catch(e){}
+try{window.PAGE_READY=true}catch(e){}
+</script>
+</body>
+</html>
