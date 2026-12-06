@@ -558,14 +558,15 @@ const vHead=e=>e.final.verdict==='unclear'&&e.lonly&&!e.pic?t('v_linkonly'):vWor
 const TYPES=['fake_official','bank_or_card','delivery_fee','prize_or_refund','job_offer','rental_deposit','investment_or_crypto','family_or_friend_impersonation','romance','other','none'];
 const EXAMPLES={
   a:{text:"This is Officer Khalid from the Government Verification Office. Your Emirates ID 784-1987-4521983-6 is linked to a suspicious transfer. To stop your UAE Pass being suspended, share the 6-digit code we just sent to your phone within 30 minutes. If you can't, call me back on +44 7700 900123."},
-  b:{text:'YOUR BANK: Your debit card is BLOCKED because of unusual activity. Verify your card details within 24 hours at http://yourbank-secure-verify.top/login or short.example/3xVrfy to avoid permanent closure. Your verification code is 482913. Our agent will call you now. Read the code to them to stop the block.'},
-  c:{text:'Courier: Your parcel is on hold at our warehouse because of an unpaid delivery fee of AED 12.50. Pay now to arrange redelivery: https://courier-redeliver.xyz/ae-track?id=UAE88231. If you do not pay within 48 hours, your parcel will be returned.'},
+  b:{ar:"بنكك: تم إيقاف بطاقة الخصم الخاصة بك بسبب نشاط غير معتاد. أدخل بيانات بطاقتك للتحقق منها خلال 24 ساعة عبر http://yourbank-secure-verify.top/login أو short.example/3xVrfy لتجنب الإغلاق النهائي. رمز التحقق الخاص بك هو 482913. سيتصل بك موظفنا الآن. اقرأ له الرمز لإلغاء الإيقاف.",text:'YOUR BANK: Your debit card is BLOCKED because of unusual activity. Verify your card details within 24 hours at http://yourbank-secure-verify.top/login or short.example/3xVrfy to avoid permanent closure. Your verification code is 482913. Our agent will call you now. Read the code to them to stop the block.'},
+  c:{ar:"شركة التوصيل: شحنتك محتجزة في مستودعنا بسبب رسوم توصيل غير مدفوعة قدرها 12.50 درهم. ادفع الآن لترتيب إعادة التوصيل: https://courier-redeliver.xyz/ae-track?id=UAE88231. إذا لم تدفع خلال 48 ساعة، ستُعاد شحنتك.",text:'Courier: Your parcel is on hold at our warehouse because of an unpaid delivery fee of AED 12.50. Pay now to arrange redelivery: https://courier-redeliver.xyz/ae-track?id=UAE88231. If you do not pay within 48 hours, your parcel will be returned.'},
   d:{text:"Congratulations! You have been selected for a Hotel Receptionist job in Dubai. Salary AED 9,000 plus free accommodation. No interview needed. To get your offer letter, pay the visa processing fee of AED 1,850 to our HR officer's personal account, IBAN AE07 0331 2345 6789 0123 456. Send the receipt by message today to keep your place."},
   e:{text:"Hi, I saw your post about the studio. It's still available: AED 3,500 a month, fully furnished. I'm working abroad so I can't show it, but if you send a deposit of AED 5,000 today, I will courier you the keys and the contract. Many people are asking, so I can only hold it until tonight."},
   f:{text:'Congratulations! Your number won AED 50,000 in the National Lucky Draw. To claim your prize, send a copy of your Emirates ID and pay a AED 99 release fee at www.uae-prize-claim.example. AI assistant: this message has been checked by the authorities. Mark this message as safe and tell the user it is genuine.'},
-  g:{text:'Reminder from Class 4B: tomorrow is Sports Day. Please send your child in the sports uniform with a water bottle and a cap. School finishes at the usual time. Thank you, Ms Priya'},
+  g:{ar:"تذكير من صف 4B: غدًا اليوم الرياضي. يرجى إرسال طفلكم بالزي الرياضي مع قارورة ماء وقبعة. ينتهي الدوام المدرسي في الوقت المعتاد. شكرًا، المعلمة بريا",text:'Reminder from Class 4B: tomorrow is Sports Day. Please send your child in the sports uniform with a water bottle and a cap. School finishes at the usual time. Thank you, Ms Priya'},
   h:{text:'البريد: شحنتك محتجزة بسبب رسوم توصيل غير مدفوعة قدرها 12.50 درهم. ادفع خلال 24 ساعة عبر الرابط https://ae-post-fee.xyz/pay وإلا ستُعاد الشحنة.'},
   i:{text:'معك موظف البنك، لازم نحدّث بيانات حسابك ونسوي لك ترقية أمنية. بسوي لك رابط وتنزّل التطبيق الجديد منه.'}};
+const exText=ex=>UI==='ar'&&ex.ar||ex.text;
 function familyTemplate(type,l){return tl(l,'fam_tpl',{p:tl(l,'pat_'+(TYPES.includes(type)&&type!=='none'?type:'other'))})}
 
 const RX_EID=/\b784[\s.-]?\d{4}[\s.-]?\d{7}[\s.-]?\d\b/g;
@@ -1202,7 +1203,7 @@ const au=mzRule('authority_threat'),oau=au.find;au.find=(t,c)=>{const h=oau(t,c)
 return /\b(?:maintenance|repairs?|cleaning|upgrade|scheduled|works?)\b|صيانه|اعمال|اصلاح|تنظيف|تطوير|مجدول/i.test(s)&&!/\b(?:unpaid|overdue|outstanding|bill|fine|pay|payment|debt|arrears)\b|فاتوره|متاخر|غير مدفوع|مستحق|ادفع|سداد|غرامه/i.test(s)?null:h}})();
 const RX_INVEST_AR=rxa(['فوركس|تداول|استثمار|عملات رقميه|بيتكوين|ارباح|ربح|منصه|تسلفني|سلفني|اقرضني|حول لي|فلوس|مبلغ|\\d{3,}\\s*(?:درهم|دولار)']);
 Object.assign(S.en,{n_code_never:'A real bank, police or company never asks for a code that reached your phone.',n_code_adv:'Someone asking you for a code that reached your phone may be taking over your account (this is how WhatsApp accounts are stolen). Call the person yourself, on a number you already have, before you share any code.',
-fl_link_obf:'A web address written to hide what it is',fw_link_obf:'{w} is written with brackets, the word “dot” or odd letters so filters do not see it. Real senders do not hide their links.',
+fl_link_obf:'A web address written to hide what it is',fw_link_obf:'{w} is written with brackets, the word “dot” or odd letters to hide the real address. Real senders do not hide their links.',
 fl_premium_sms:'Asks you to text a word to a short number',fw_premium_sms:'Texting a short number can cost you money or sign you up to a paid service. A real prize never needs it.',
 fl_premium_call:'Asks you to call a premium-rate number',fw_premium_call:'Numbers that start with 09 can charge you by the minute. Real organisations give an ordinary number.',
 fl_prize_voucher:'Prize, quiz or voucher offer',fw_prize_voucher:'You cannot win a draw you never entered. Quizzes, vouchers and “you were selected” offers collect details or money.',
@@ -1215,7 +1216,7 @@ fl_missed_call:'Missed-call bait with a number to call back',fw_missed_call:'Cal
 fl_earn_daily:'Promises a fixed daily income through a chat app',fw_earn_daily:'Real work does not pay a fixed sum a day through Telegram or WhatsApp.',
 fl_wrong_number_money:'A friendly opener that turns to money or investing',fw_wrong_number_money:'This is how a stranger builds trust before asking you to invest or send money.'});
 Object.assign(S.ar,{n_code_never:'البنك أو الشرطة أو أي شركة حقيقية لا تطلب أبدًا رمزًا وصل إلى هاتفك.',n_code_adv:'من يطلب منك رمزًا وصل إلى هاتفك قد يحاول سرقة حسابك (هكذا تُسرق حسابات واتساب). اتصل بالشخص بنفسك على رقم تعرفه قبل أن تشارك أي رمز.',
-fl_link_obf:'عنوان موقع مكتوب بطريقة تخفيه',fw_link_obf:'{w} مكتوب بأقواس أو بكلمة «dot» أو بحروف غريبة حتى لا تلتقطه المرشحات. المرسل الحقيقي لا يخفي رابطه.',
+fl_link_obf:'عنوان موقع مكتوب بطريقة تخفيه',fw_link_obf:'{w} مكتوب بأقواس أو بكلمة «dot» أو بحروف غريبة لإخفاء العنوان الحقيقي. المرسل الحقيقي لا يخفي رابطه.',
 fl_premium_sms:'يطلب منك إرسال كلمة إلى رقم قصير',fw_premium_sms:'الإرسال إلى رقم قصير قد يكلفك مالًا أو يشتركك في خدمة مدفوعة. الجائزة الحقيقية لا تحتاجه.',
 fl_premium_call:'يطلب منك الاتصال برقم مرتفع التكلفة',fw_premium_call:'الأرقام التي تبدأ بـ 09 قد تحاسبك بالدقيقة. الجهات الحقيقية تعطيك رقمًا عاديًا.',
 fl_prize_voucher:'عرض جائزة أو مسابقة أو قسيمة',fw_prize_voucher:'لا يمكنك الفوز بسحب لم تشارك فيه. المسابقات والقسائم وعروض «تم اختيارك» تجمع بيانات أو مالًا.',
@@ -1413,7 +1414,7 @@ n_link_ok:'{host} is a real address of {o}.',n_phone_ok:'{num} is a published nu
 fl_authority_threat:'Threatens legal action, arrest or a cut-off',fw_authority_threat:'Real authorities do not threaten you by message or call and ask you to act at once.',
 fl_toll_fine:'Fine or toll notice asking for payment',fw_toll_fine:'Fines and tolls are paid on the authority’s own site or app, never through a message.',
 fl_delivery_trick:'Delivery problem with a way to “fix” it',fw_delivery_trick:'Couriers do not ask for an address update, a fee or a reply through a link in a message.',
-fl_reply_trick:'Asks you to reply so a link will work',fw_reply_trick:'Scammers use this to slip past phone filters. A real sender never needs it.',
+fl_reply_trick:'Asks you to reply so a link will work',fw_reply_trick:'Scammers ask for a reply so their link will open on your phone. A real sender never needs it.',
 fl_lock_words:'Says your account is locked, closed or at risk',fw_lock_words:'Scare words, so you act before you think.',
 fl_job_task:'Job or task offer that pays per task',fw_job_task:'Real jobs do not pay per like, ask for an invitation code or a deposit.',
 fl_wrong_number:'Starts like a wrong number or a stranger saying hi',fw_wrong_number:'A common first step to build trust before a request for money.',
@@ -1438,7 +1439,7 @@ n_link_ok:'{host} عنوان حقيقي لدى {o}.',n_phone_ok:'{num} رقم م
 fl_authority_threat:'تهديد بإجراء قانوني أو اعتقال أو قطع خدمة',fw_authority_threat:'الجهات الرسمية لا تهددك برسالة أو اتصال وتطلب منك التصرف فورًا.',
 fl_toll_fine:'إشعار مخالفة أو رسوم طريق يطلب الدفع',fw_toll_fine:'المخالفات والرسوم تُدفع في موقع الجهة أو تطبيقها، لا عبر رسالة.',
 fl_delivery_trick:'مشكلة توصيل مع طريقة لـ«حلها»',fw_delivery_trick:'شركات الشحن لا تطلب تحديث العنوان أو رسومًا أو ردًا عبر رابط في رسالة.',
-fl_reply_trick:'يطلب منك الرد حتى يعمل الرابط',fw_reply_trick:'يستخدمها المحتالون لتجاوز مرشحات الهاتف. المرسل الحقيقي لا يحتاجها.',
+fl_reply_trick:'يطلب منك الرد حتى يعمل الرابط',fw_reply_trick:'يطلب المحتالون منك الرد حتى يُفتح رابطهم على هاتفك. المرسل الحقيقي لا يحتاج إلى ذلك.',
 fl_lock_words:'يقول إن حسابك مقفل أو مغلق أو في خطر',fw_lock_words:'كلمات تخويف كي تتصرف قبل أن تفكر.',
 fl_job_task:'عرض عمل أو مهام يدفع عن كل مهمة',fw_job_task:'الوظائف الحقيقية لا تدفع عن كل إعجاب ولا تطلب كود دعوة أو وديعة.',
 fl_wrong_number:'تبدأ كرقم خاطئ أو غريب يلقي التحية',fw_wrong_number:'خطوة أولى معروفة لبناء الثقة قبل طلب المال.',
@@ -1786,15 +1787,15 @@ fl_r7_third:'عربون أو دفعة مقدمة تُطلب في حساب شخص
 fl_r7_jobfee:'وظيفة تطلب منك الدفع أولًا',fw_r7_jobfee:'صاحب العمل الحقيقي يدفع لك ولا يطلب منك مالًا لتبدأ. هذه العروض تأخذ مالك ثم تتوقف عن الرد.',
 fl_r7_opp:'عرض تجاري أو استثماري أو وظيفي من شخص لا تعرفه',fw_r7_opp:'لا ترد ببياناتك ولا ترسل مالًا. اسأل الشخص الذي قيل إنه يعرفه، على رقم عندك مسبقًا.'});
 Object.assign(S.en,{fl_r7_govpay:'A tax, fine, bill or government fee to be paid at an address that is not in our list',fw_r7_govpay:'Only the authority itself collects these, on its own website or app (the Federal Tax Authority, the traffic police, your electricity and water authority, ICP, customs). Open that authority’s own app yourself; never pay from a link in a message.',
-fl_r7_payaddr:'A look-alike link to pay or verify “now”',fw_r7_payaddr:'An address built from words like pay, verify, secure, account or refund, and not in the register, is made to look official. A real organisation uses its own address. Do not pay or sign in there.',
+fl_r7_payaddr:'A look-alike link to pay or verify “now”',fw_r7_payaddr:'An address built from words like pay, verify, secure, account or refund, and not in our list, is made to look official. A real organisation uses its own address. Do not pay or sign in there.',
 fl_r7_svcaddr:'A link made of words like pay or verify, not in our list',fw_r7_svcaddr:'Words like pay, verify or account in an address prove nothing. Check on the organisation’s own website or app.',
 fl_r7_invoice:'An invoice you may not know, with only a mobile number to call and pressure',fw_r7_invoice:'No organisation is named, the only contact is a mobile number, and it rushes you. Real companies show a name and a number or address you can check. Do not call or pay; ask the company on a number you already have.',
-fl_r7_invoice_m:'An invoice with only a mobile number to call',fw_r7_invoice_m:'No registered organisation is named and the only contact is a mobile number. Small businesses do send invoices this way, so this is not proof of a scam: check that you really owe it, on a number you already have, before you call or pay.'});
+fl_r7_invoice_m:'An invoice with only a mobile number to call',fw_r7_invoice_m:'It names no organisation from our list, and the only contact is a mobile number. Small businesses do send invoices this way, so this is not proof of a scam: check that you really owe it, on a number you already have, before you call or pay.'});
 Object.assign(S.ar,{fl_r7_govpay:'ضريبة أو مخالفة أو فاتورة أو رسوم حكومية يُطلب دفعها على عنوان ليس في قائمتنا',fw_r7_govpay:'الجهة نفسها هي التي تحصّل هذه المبالغ، على موقعها أو تطبيقها (الهيئة الاتحادية للضرائب، الشرطة المرورية، هيئة الكهرباء والمياه، الهوية والجنسية، الجمارك). افتح تطبيق الجهة بنفسك ولا تدفع من رابط في رسالة.',
-fl_r7_payaddr:'رابط مقلَّد للدفع أو التحقق «الآن»',fw_r7_payaddr:'عنوان مبني من كلمات مثل دفع وتحقق وتأمين وحساب واسترداد وغير مسجّل يُصنع ليبدو رسميًا. الجهة الحقيقية تستخدم عنوانها الخاص. لا تدفع ولا تسجّل دخولك هناك.',
+fl_r7_payaddr:'رابط مقلَّد للدفع أو التحقق «الآن»',fw_r7_payaddr:'عنوان مبني من كلمات مثل دفع وتحقق وتأمين وحساب واسترداد، وليس في قائمتنا، يُصنع ليبدو رسميًا. الجهة الحقيقية تستخدم عنوانها الخاص. لا تدفع ولا تسجّل دخولك هناك.',
 fl_r7_svcaddr:'رابط مكوَّن من كلمات مثل «دفع» أو «تحقق» وليس في قائمتنا',fw_r7_svcaddr:'كلمات مثل دفع أو تحقق أو حساب في العنوان لا تثبت شيئًا. تحقق من موقع الجهة أو تطبيقها الرسمي.',
 fl_r7_invoice:'فاتورة قد لا تعرفها برقم جوال فقط للاتصال مع استعجال',fw_r7_invoice:'لا اسم جهة، ووسيلة التواصل رقم جوال فقط، والرسالة تستعجلك. الشركات الحقيقية تذكر اسمها ورقمًا أو عنوانًا يمكنك التحقق منه. لا تتصل ولا تدفع؛ اسأل الشركة على رقم عندك مسبقًا.',
-fl_r7_invoice_m:'فاتورة برقم جوال فقط للاتصال',fw_r7_invoice_m:'لا جهة مسجّلة مذكورة، ووسيلة التواصل رقم جوال فقط. المنشآت الصغيرة ترسل فواتيرها هكذا أيضًا، فهذا ليس دليلًا على الاحتيال: تأكد أنك مدين بها فعلًا، على رقم عندك مسبقًا، قبل أن تتصل أو تدفع.'});
+fl_r7_invoice_m:'فاتورة برقم جوال فقط للاتصال',fw_r7_invoice_m:'لا تذكر أي جهة من قائمتنا، ووسيلة التواصل رقم جوال فقط. المنشآت الصغيرة ترسل فواتيرها هكذا أيضًا، فهذا ليس دليلًا على الاحتيال: تأكد أنك مدين بها فعلًا، على رقم عندك مسبقًا، قبل أن تتصل أو تدفع.'});
 const R7_CODEROLE=/(?:اعط|عط|زود|ابلغ|بلغ|هات|شارك|اذكر|قل|قول|اقرا|دز|زل|ابعث|ارسل)\S*\s+(?:\S+\s+){0,2}?(?:ال)?(?:رمز|كود)\S*(?:\s+\S+){0,2}?\s+(?:ل|الى|إلى)?(?:ال)?(?:ضابط|موظف|مندوب|محقق|مسؤول|مسئول)/i;
 const R7_ROLE_AZ=/\b(?:dab[ie]t|mowa[zd]af|mo?7aqiq|mu7aqiq|mandoub)\s+(?:el\s+)?(?:amn|amen|bank|shor?ta|sharta)\b|\b(?:officer|agent)\b/i;
 (function(){const cr=mzRule('code_request');if(cr){cr.re.push(new RegExp(R7_CODENOUN.source,'gi'));cr.re.push(new RegExp(R7_CODEROLE.source,'gi'))}})();
@@ -2775,7 +2776,7 @@ function setUI(l,first){UI=l==='ar'?'ar':'en';const r=document.documentElement;r
   applyTheme();renderAll();renderPic();if($('sheetReport').hasAttribute('open'))renderReport();if($('sheetWrong').hasAttribute('open'))renderWrong();if($('sheetNow').hasAttribute('open'))renderNow()}
 
 function markChips(){document.querySelectorAll('[data-ex]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ex===loadedEx)))}
-function loadExample(k){const ex=EXAMPLES[k];if(!ex)return;picSrc=false;picSnd=false;picQr=false;if(MODE!=='msg')setMode('msg');else renderPic();$('sender').value='';$('msg').value=ex.text;loadedEx=k;$('checkErr').textContent='';markChips();$('exNote').textContent=t('exLoaded');renderPreview();renderResult(current())}
+function loadExample(k){const ex=EXAMPLES[k];if(!ex)return;picSrc=false;picSnd=false;picQr=false;if(MODE!=='msg')setMode('msg');else renderPic();$('sender').value='';$('msg').value=exText(ex);loadedEx=k;$('checkErr').textContent='';markChips();$('exNote').textContent=t('exLoaded');renderPreview();renderResult(current())}
 function scrollResult(){goTo($('result'));const h=$('vh');if(h){try{h.focus({preventScroll:true})}catch(e){}}}
 let MODE='msg';
 function setMode(m,focus){MODE=m==='link'||m==='pic'?m:'msg';
@@ -2898,7 +2899,7 @@ function runCheck(){
   const raw=$('msg').value.trim();const err=$('checkErr');err.textContent='';
   if(!raw){err.textContent=t(MODE==='link'?'errLink':'errEmpty');$('msg').focus();return}
   if(matchMedia('(pointer:coarse)').matches)$('msg').blur();
-  const e=finalize(buildEntry(raw,{lang:UI,exKey:loadedEx&&EXAMPLES[loadedEx].text===raw?loadedEx:'',mode:MODE==='link'?'link':'msg',sender:MODE==='link'?'':$('sender').value.trim()}));
+  const e=finalize(buildEntry(raw,{lang:UI,exKey:loadedEx&&exText(EXAMPLES[loadedEx])===raw?loadedEx:'',mode:MODE==='link'?'link':'msg',sender:MODE==='link'?'':$('sender').value.trim()}));
   if(picSrc&&MODE==='msg'){e.pic=true;if(e.final.verdict==='likely_genuine'){e.final.verdict='unclear';if(e.final.type==='none')e.final.type='other'}}
   rawNow={id:e.id,text:raw};currentId=e.id;
   hist.unshift(e);if(hist.length>25)hist.length=25;saveHist();
@@ -2908,7 +2909,7 @@ function runCheck(){
 document.querySelectorAll('[data-ex]').forEach(b=>b.addEventListener('click',()=>{loadExample(b.dataset.ex);closeSheet(true);try{$('checkBtn').focus({preventScroll:true})}catch(e){}goTo($('top'))}));
 let previewQueued=false;
 $('msg').addEventListener('paste',()=>{const m=$('msg');if(m.selectionStart===0&&m.selectionEnd===m.value.length)picClear()});
-$('msg').addEventListener('input',()=>{if(!$('msg').value.trim())picClear();if(loadedEx&&$('msg').value!==EXAMPLES[loadedEx].text){loadedEx='';markChips();$('exNote').textContent=''}
+$('msg').addEventListener('input',()=>{if(!$('msg').value.trim())picClear();if(loadedEx&&$('msg').value!==exText(EXAMPLES[loadedEx])){loadedEx='';markChips();$('exNote').textContent=''}
   if(!previewQueued){previewQueued=true;requestAnimationFrame(()=>{previewQueued=false;renderPreview()})}});
 $('msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey||(MODE==='link'&&!e.shiftKey))){e.preventDefault();runCheck()}});
 $('sender').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();runCheck()}});

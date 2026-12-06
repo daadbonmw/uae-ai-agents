@@ -644,6 +644,28 @@ function qFocus(text){const set=new Set(),str=String(text||'');if(str.length<160
 for(const sn of lbSplit(str,SPLIT_SENT)){  
 if(/[?؟]\s*$/.test(sn)||/^\s*(?:how|what|can|could|do|does|is|are|will|should|where|when|which|am i|كيف|ماذا|هل|متى|اين|ما|كم|لماذا|ايش|شو|وش)(?![a-z])/i.test(sn))for(const x of termsE(sn))set.add(x)}
 return set}
+function ruleHints(text){const n=' '+norm(text)+' ';const h={emirate:emirateHint(n),status:'',sector:''};
+if(/\b(?:i am|i'm|im|as|we are|we're)\s+(?:an?\s+)?(?:emirati|uae national|uae citizen|citizen|national|local)\b|\bmy (?:nationality|citizenship) is (?:emirati|uae)|(?:انا|اني|انني|نحن|بصفتي|كوني|كمواطن|كمواطنه|كاماراتي|كاماراتيه)\s*(?:ال)?(?:مواطن|مواطنه|اماراتي|اماراتيه|من مواطني)/.test(n))h.status='emirati';
+else if(/\b(?:i am|i'm|im) (?:a |on a )?(?:visitor|tourist)|\bmy (?:visit|tourist) visa|\bon a (?:visit|tourist) visa|\bon (?:a )?visit\b|\bvisiting (?:dubai|the uae|abu dhabi)|انا (?:زاير|سايح)|زيارتي|(?:انا|جيت|دخلت) (?:علي |ب)(?:تاشيره|فيزا) (?:ال)?زياره|فيزتي السياحيه|تاشيرتي السياحيه|فيزا الزياره حقتي/.test(n))h.status='visitor';
+else if(/\bmy (?:own )?(?:trade|business|commercial) licen[cs]e|\bi (?:have|hold|own|run) an? (?:trade |business |commercial )?(?:licen[cs]e|business|shop|company|startup|establishment)\b|business owner|\bmy (?:own )?(?:business|shop|startup|establishment)\b|my company(?:'?s)? (?:licen|registration|vat|tax)|(?:عندي|لدي|املك|امتلك) (?:ال)?(?:رخصه تجاريه|شركه|محل|مشروع|موسسه)|رخصتي التجاريه|صاحب (?:شركه|موسسه|مشروع)|موسستي/.test(n))h.status='business';
+else if(/\b(?:i am|i'm|im|as|we are|we're)\s+(?:an?\s+)?(?:\w+\s+)?(?:resident|expat|expatriate)s?\b|\b(?:resident|expat|expatriate)s? here\b|\b[a-z]{2,4} resident\b|(?:انا|اني|انني|نحن|بصفتي|كوني)\s*(?:ال)?(?:مقيم|مقيمه|وافد|وافده)|(?:مقيم|مقيمه|وافد) (?:في|هنا|ب)/.test(n))h.status='resident';
+if(/\bmaids?\b|housemaid|nanny|domestic (?:worker|helper)|خادمه|خدامه|شغاله|عامله منزليه|عامل منزلي|العماله المنزليه|مربيه|دريول/.test(n))h.sector='domestic';
+else if(/free ?zone|\bdmcc\b|\bjafza\b|\bdifc\b|\badgm\b|\brakez\b|منطقه حره|المنطقه الحره|فري زون/.test(n))h.sector='free-zone';
+else if(/\b(?:government|public sector|federal) (?:job|employee|sector|entity|work)|\bwork (?:for|in) (?:the |a )?government|حكومي|القطاع الحكومي|جهه حكوميه/.test(n))h.sector='government';
+else if(/private (?:company|sector|job)|القطاع الخاص|شركه خاصه/.test(n))h.sector='private';
+else if(/not working|unemployed|\bno job\b|عاطل|بدون عمل|ما اشتغل|بلا عمل/.test(n))h.sector='none';
+return h}
+function speedOver(text){const s=kmhText(text);const ctx=/\b(?:speed|speeding|limit|radar|camera|kmh|exceed|over the)\b|سرع|رادار|تجاوز/.test(s+' '+norm(text));let m;
+const unit=(t,i,d)=>/^\s*(?:%|٪|percent\b|per ?cent\b|aed\b|dhs?\b|dirhams?\b|usd\b|dollars?\b|\$|thousand\b|million\b|days\b|weeks\b|months\b|years\b|(?:(?:ب|في )ال(?:ميه|مايه)|درهم|دراهم|الف|الاف|مليون)ا?(?![ء-ي])|(?:ايام|اسابيع|اشهر|شهور|سنوات|سنين|يوما|اسبوعا|شهرا)(?![ء-ي]|\sال))/.test(normAr(t.slice(i+d.length))),km=(t,x,k,v)=>unit(t,x.index+x[0].lastIndexOf(x[k]),x[k])?null:v;  
+if(ctx&&(m=/\bby\s+(\d{1,3})\b/.exec(s)))return km(s,m,1,+m[1]);
+if((m=/\b(\d{1,3})\s*(?:kmh\s*)?(?:over|above|beyond|faster than)\b/.exec(s)))return km(s,m,1,+m[1]);
+const n=normAr(s);if((m=/(?:بمقدار|بزياده|تجاوز(?:ت)?(?: السرعه)?(?: المسموحه)?(?: ب)?)\s*(\d{1,3})/.exec(n)))return km(n,m,1,+m[1]);
+if((m=/تجاوز(?:ت)?(?: السرعه)? (?:المسموحه|المحدده|القانونيه|القصوي) (ب|باكثر من|بمقدار|بزياده) ?(\d{1,3})(?!\d)/.exec(n)))return km(n,m,2,+m[2]+(m[1]==='باكثر من'?1:0));  
+if((m=/(\d{1,3})\s*(?:kmh\s*)?(?:فوق|زياده عن|اكثر من)\s*(?:ال)?(?:حد|سرعه)/.exec(n)))return km(n,m,1,+m[1]);
+const nums=(s.match(/\b\d{2,3}\b/g)||[]).map(Number).filter(x=>x>=20&&x<=300);
+if(nums.length===2&&/limit|zone|road|حد|منطقه/.test(s+' '+n)&&nums[0]!==nums[1])return [...s.matchAll(/\b\d{2,3}\b/g)].some(x=>+x[0]>=20&&+x[0]<=300&&unit(s,x.index,x[0]))?null:Math.max(...nums)-Math.min(...nums);return null}
+function moneyIn(text){const s=toWest(text),toks=[...s.matchAll(/(\d[\d,٬]*(?:\.\d+)?)\s*(k\b|thousand|الف|ألف)?(\s*(?:aed|dhs?|dirhams?|درهم))?/gi)].map(m=>({v:parseNum(m[1])*(m[2]?1000:1),cur:!!m[3]||!!m[2]})).filter(x=>Number.isFinite(x.v));
+const c=toks.find(x=>x.cur);return c?c.v:toks.length===1?toks[0].v:null}
 function searchIdx(I,text,opt){opt=opt||{};if(!I||!I.N)return [];
 const qs=[...new Set(terms(text))];if(!qs.length)return [];const oov=opt.oov==null?OOV_W:opt.oov;
 const idf=t=>{const n=I.df.get(t)||0;return Math.log(1+(I.N-n+.5)/(n+.5))};const maxIdf=Math.log(1+(I.N+.5)/.5);
@@ -655,6 +677,8 @@ const k1=1.6,b=.75;
 const res=I.docs.map(d=>{let s=0,cov=0;for(const [t,w,em,fw] of q){const f=d.tf.get(t);if(!f)continue;const sc=idf(t)*(f*(k1+1))/(f+k1*(1-b+b*d.len/I.avg));s+=(w<1?.8:1)*(em?.5:1)*fw*sc;if(nc(t))cov+=idf(t)*w}
 if(opt.topic&&(d.topic===opt.topic||(Array.isArray(d.topic)&&d.topic.includes(opt.topic))))s*=1.2;if(qe.length&&!d.em.includes('all')&&!qe.some(x=>d.em.includes(x)))s*=.6;const cr=covTot?cov/covTot:0;if(COV_W)s*=(1-COV_W)+COV_W*2*cr;return {id:d.id,score:Math.round(s*100)/100,cov:covTot?Math.round(cov/covTot*100)/100:0}});
 return res.filter(r=>r.score>0).sort((a,b)=>b.score-a.score||b.cov-a.cov)}
+function prepPhrases(kind){const I=BR_IDX[kind],idf=t=>{const n=I.df.get(t)||0;return Math.log(1+(I.N-n+.5)/(n+.5))};
+for(const x of BR[kind]){x.phr=[];for(const ph of [x.name.en,x.name.ar,...x.keywords]){const ts=[...new Set(terms(ph))].filter(t=>!EMI_KEYS.has(t)&&!/^\d/.test(t));if(ts.length<2)continue;const w=ts.map(idf);x.phr.push({ts,w,tot:w.reduce((a,b)=>a+b,0)})}}}
 const RK={lb:0,wq:2,wa:2.5,wp:1,k1:3,b:.75,topicB:.15,ngW:.3,sentG:.3,sentMin:200,topK:40,emPen:.6};
 let PHRASE={},SS=null;const RKA={};
 function qWords(text){return (norm(text).match(/[a-z0-9ء-ي]+/g)||[]).map(stem).filter(w=>w.length>=3&&!STOP.has(w)&&!/^\d+$/.test(w))}
@@ -818,1096 +842,563 @@ const tx=p.text.trim().replace(/^\s*(?:\d{1,2}[.)]|[-*•])\s+/,'');if(!tx)conti
 if(numsIn(tx).some(n=>!ownNums.has(n))||unbackedLink(tx,backing)||numWordsIn(tx).some(w=>!ownW.has(w))||!lexOK(tx,lex)){r.removed++;continue}r.points.push({text:clip(tx,300),entry:p.entry})}
 if(isStr(o.missing)){const m=numberCheck(o.missing.trim(),allowed);r.missing=clip(splitSentences(m.text).filter(x=>!(unbackedLink(x,backing)||numWordsIn(x).some(w=>!nw.has(w))||!lexOK(x,lex))).join('').trim(),300)}
 return r}
+function vDraft(o,e,authId){if(!o||typeof o!=='object')throw {code:'invalid_json'};const A=AUTH[authId]||{};
+const allowed=numSetOf([e]);for(const n of numsIn([A.phone,A.whatsapp].join(' ')))allowed.add(n);const backing=backingOf([e]);for(const k of linksIn(String(A.web||'')))backing.add(k);if(isStr(A.web)&&A.web){const k=urlKey(A.web);if(k)backing.add(k)}let removed=0;
+const clean=s=>{const nc=numberCheck(String(s||'').slice(0,2000),allowed);removed+=nc.removed;return splitSentences(nc.text).filter(x=>{if(unbackedLink(x,backing)){removed++;return false}return true}).join('').trim()};
+const r={subject:clean(o.subject).slice(0,160),body:clean(o.body),removed};if(!r.body)throw {code:'invalid_json'};return r}
 const afterWordSpace=(s,i)=>{let j=i-1;if(j<0||!/\s/.test(s.charAt(j)))return false;while(j>=0&&/\s/.test(s.charAt(j)))j--;return j>=0};
 const SEARCH_NAME_RX=[[afterWordSpace,/[A-Z][a-z]+(?:\s+[A-Z][a-z]+)+/g]];
 const searchName=q=>lbReplace(String(q||''),SEARCH_NAME_RX,m=>{const ws=m.split(/\s+/);return IDX&&ws.every(w=>IDX.df.has(terms(w)[0]||'~'))?m:' '});
 const searchWords=q=>rawWords(searchName(q)).filter(w=>!STOP.has(w)&&w.length>2&&!/^\d{6,}$/.test(w)).slice(0,6);
 const officialSearchUrl=(ws,lang)=>`https://u.ae/${lang==='ar'?'ar':'en'}/search-result?q=${encodeURIComponent(arr(ws).join(' '))}`;
-const I18N={
-en:{skip:"Skip",
-banner:"",
-themeOn:"Theme: Dark",
-themeOff:"Theme: Light",
-tabsLabel:"Sections",
-tAsk:"Ask",
-tLib:"Library",
-tLife:"Life events",
-tChg:"What’s new",
-tSaved:"Saved",
-tGaps:"Unanswered",
-tHow:"How it works",
-h1:"Ask about UAE rules",
-noKB:"No library loaded.",
-askLabel:"Your question",
-askPh:"My salary is late",
-exH:"Try an example",
-abMore:"Five more helpers",
-abOpen:"Open {name}",
-abAsk:"Do you mean the helper {name}?",
-askBtn:"Ask",
-askEmpty:"Type a question.",
-gapTag:"Gap",
-topicsH:"Topics",
-lifeHomeH:"Checklists for life events",
-runH:"Answer",
-traceH:"How we searched",
-traceNote:"“Rule” means a fixed step, with no AI.",
-moreH:"More",
-youAsked:"{q}",
-working:"Working…",
-kAI:"AI",
-kRule:"Rule",
-s_shield:"Privacy",
-s_understand:"Understand",
-s_find:"Find",
-s_pick:"Pick",
-s_route:"Route",
-s_clarify:"Clarify",
-s_fit:"Check fit",
-s_write:"Write",
-s_plan:"Plan",
-s_gap:"No answer",
-tr_masked:"Hidden: {list}.",
-m_email1:"1 email",
-m_emailn:"{n} emails",
-m_eid1:"1 Emirates ID",
-m_eidn:"{n} Emirates IDs",
-m_iban1:"1 IBAN",
-m_ibann:"{n} IBANs",
-m_card1:"1 card",
-m_cardn:"{n} cards",
-m_passport1:"1 passport",
-m_plate1:"1 plate number",
-m_platen:"{n} plate numbers",
-m_caseno1:"1 case or file number",
-m_casenon:"{n} case or file numbers",
-m_name1:"1 name",
-m_namen:"{n} names",
-m_passportn:"{n} passports",
-m_phone1:"1 phone",
-m_phonen:"{n} phones",
-tr_nomask:"No personal numbers found.",
-tr_inj:"Text aimed at an AI was ignored: “{p}”.",
-tr_und_rule:"Spotted: {hints}.",
-tr_und_none:"No emirate or status found.",
-tr_find:"Searched all {n} answers. Closest: “{q}”.",
-tr_find_none:"Searched all {n} answers. Nothing close.",
-tr_pick:"Kept {n} of {m}.",
-tr_pick_none:"None answers it.",
-tr_pick_drop:"Ignored {n} unknown id(s).",
-tr_clarify_none:"No questions asked.",
-tr_answered:"You said: {list}.",
-tr_fit_ok:"Fits your case.",
-tr_fit_flag:"{n} may not fit.",
-tr_write_ai:"AI wrote from {n} library answer(s).",
-tr_removed1:"Removed 1 unbacked claim.",
-tr_removedn:"Removed {n} unbacked claims.",
-tr_dropped:"Dropped {n} point(s).",
-tr_trim:"Shortened to 120 words.",
-tr_write_rule:"Library answer, as written.",
-tr_plan:"{s} steps, {d} documents, {f} numbers.",
-tr_gap:"Your question was saved on this device.",
-tr_route_ai:"Office: {auth}.",
-tr_route_rule:"Office: {auth}.",
-tr_lang:"Screen set to {lang}.",
-tr_nothing:"Nothing left this device.",
-tr_aisent:"Only the text you sent to the AI (test) left this device.",
-tr_testb:"This is a test.",
-tr_test:"On this test link, the owner sees the questions you type and the result you get.",
-tr_test_ai:"“Send to AI” also sends the text shown to you to an AI service.",
-tr_test_sent:"The text shown to you went to an AI service.",
-em_dubai:"Dubai",
-em_abu_dhabi:"Abu Dhabi",
-em_sharjah:"Sharjah",
-em_ajman:"Ajman",
-em_umm_al_quwain:"Umm Al Quwain",
-em_ras_al_khaimah:"Ras Al Khaimah",
-em_fujairah:"Fujairah",
-em_unsure:"Not sure",
-st_emirati:"Emirati",
-st_resident:"Resident",
-st_visitor:"Visitor",
-st_business:"Business owner",
-sc_private:"Private company",
-sc_government:"Government",
-sc_free_zone:"Free zone",
-sc_domestic:"Domestic worker",
-sc_none:"Not working",
-sc_any:"any job",
-notSet:"Not set",
-profH:"Your case:",
-profNone:"Optional. Helps fit answers to you.",
-pf_emirate:"Emirate",
-pf_status:"You are",
-pf_sector:"Work",
-profChange:"Change: {what}",
-profClear:"Clear",
-profNote:"Kept on this device.",
-q_emirate:"Which emirate?",
-q_status:"You are…",
-q_sector:"Where do you work?",
-ansAI:"Written by AI · {name}",
-aiBy:"this service’s own model",
-ansRule:"From the library",
-ansLang:"Written in {lang}.",
-missingH:"Not covered:",
-fromL:"From:",
-verified:"Verified",
-partial:"Partly verified. Ask {auth}.",
-changedB:"Changed {m}",
-staleW:"Last checked {date}.",
-whoseH:"Where this applies",
-federal:"Federal: all emirates.",
-localRule:"Emirate rule: {list}.",
-handledBy:"{auth}.",
-handledOver:"In {em}: {auth}, not {base}.",
-handledExcept:"{auth}, except {em}: {other}.",
-fit_emirate:"This answer is for {list}. You said {em}. Ask {auth}.",
-fit_status:"This answer is for {list}. You said {st}. Ask {auth}.",
-fit_sector:"This answer is for {list}. You said {sc}. Ask {auth}.",
-alsoH:"Also",
-langName_en:"English",
-langName_ar:"Arabic",
-planH:"Your plan",
-stepsH:"Steps",
-whereL:"Where:",
-docsH:"Documents",
-factsH:"Key numbers",
-dependsH:"It depends on",
-lawH:"Law",
-articleL:"Article {a}",
-lawOpen:"Official text",
-authH:"Contact",
-srcChip:"Source",
-newTab:"opens in a new tab",
-srcOfficial:"Official source",
-srcNews:"News source",
-srcChecked:"Checked {date}",
-openSrc:"Official page",
-openPage:"Open",
-callN:"Call {n}",
-waN:"WhatsApp {n}",
-website:"Website",
-appN:"App: {n}",
-channelsSrc:"Checked {date}",
-noChannels:"No verified contact yet.",
-handoff:"Another helper: {name}",
-calcH:"Count the days",
-calcDays:"Days",
-calcLeft:"{n} days from today.",
-calcToday:"Today.",
-calcPassed:"Passed.",
-calcRem:"Remind me",
-calcNote:"Rough count. Confirm with {auth}.",
-calcPick:"Your case",
-daysN:"{n} days",
-aCopy:"Copy",
-aShare:"Share",
-aSave:"Save",
-aRem:"Reminder",
-aCall:"Notes for a call",
-aDraft:"Write a message",
-aNo:"Not helpful",
-aYes:"Helpful",
-thanks:"Thanks.",
-copied:"Copied.",
-copyFail:"Copy failed.",
-shareWa:"Opening WhatsApp.",
-savedOk:"Saved.",
-remH:"Reminder",
-remDate:"Date",
-remBtn:"Download for calendar",
-remOk:"Ready. Open it to add.",
-dlFail:"Download failed.",
-callH:"Read this out",
-callCopy:"Copy",
-draftH:"Message to {auth}",
-draftKind:"Type",
-dk_enquiry:"Enquiry",
-dk_complaint:"Complaint",
-draftWrite:"Write",
-draftBusy:"Writing…",
-draftNote:"Check it first. Inzain never sends it.",
-draftAI:"AI · {name}",
-draftRule:"Ready-made text",
-draftCopy:"Copy",
-sumTitle:"Inzain summary",
-sumQ:"Question:",
-sumSit:"My case:",
-sumTopic:"Topic:",
-sumWho:"Office:",
-sumFound:"Found ({date}):",
-sumSrc:"Source:",
-sumAsk:"Does this apply to me? What next?",
-planTitle:"My plan (Inzain)",
-dr_subj:"Question: {topic}",
-dr_hello:"Dear {auth},",
-dr_intro_enquiry:"I would like to ask: {q}",
-dr_intro_complaint:"I would like to complain: {q}",
-dr_sit:"My case: {sit}.",
-dr_found:"From your official information:",
-dr_ask_enquiry:"Does this apply to me? What next?",
-dr_ask_complaint:"Please look into this. What is the next step?",
-dr_thanks:"Thank you.",
-dr_name:"[Your name]",
-dr_contact:"[Your phone]",
-gapH:"No verified answer yet",
-gapP:"Best office to ask:",
-gapPortal:"Ask at the official portal:",
-gapMore:"Talk to a person, offices and related answers",
-gapAuthH:"Office",
-gapClosest:"Maybe you meant",
-gapSaved:"Saved on this device, under “Unanswered”.",
-gapNoAuth:"Ask the UAE Government portal.",
-libH:"Library",
-libP:"Every answer has a source and date.",
-lifeH:"Life events",
-lifeP:"Pick one for a checklist.",
-chgH:"What’s new",
-chgP:"Recent changes.",
-savedH:"Saved",
-savedP:"Kept on this device.",
-gapsH:"Unanswered",
-gapsP:"Questions without a verified answer.",
-libSearch:"Search",
-libAll:"All topics",
-libNone:"Nothing found.",
-back:"Back",
-scopeAll:"All emirates",
-libCount:"{n} of {m}",
-lifeHidden:"{n} hidden: not for you.",
-lifeShow:"Show",
-lifeHide:"Hide",
-lifeDone:"{d} of {n}",
-noJourneys:"None yet.",
-lifeAsk:"First, a few questions",
-lifeChecklist:"Checklist",
-lifeOpen:"Details",
-lifeMissing:"Not here yet.",
-chgNone:"No changes yet.",
-chgOpen:"Open",
-savedNone:"Nothing saved.",
-savedOpen:"Open",
-del:"Delete",
-savedChanged:"Changed since you saved it",
-savedGone:"No longer in the library.",
-savedOn:"Saved {date}",
-gapsP2:"",
-byTopic:"By topic",
-byEmirate:"By emirate",
-gapsNone:"No unanswered questions yet.",
-expCSV:"CSV",
-expJSON:"JSON",
-clear:"Clear",
-clearConfirm:"Tap again",
-noTopic:"No topic",
-noEmirate:"Not given",
-rs_low:"No close match",
-rs_pick:"No match",
-rs_fb:"Not helpful",
-rs_gate:"Closest answer did not fit",
-gapsList:"Questions",
-howH:"How it works",
-tr1b:"Official sources.",
-tr1:"Each fact links to an official page and a date.",
-tr2b:"AI adds nothing.",
-tr2:"It writes only from library answers. Unbacked numbers are removed.",
-tr3b:"Your data stays here.",
-tr3:"Nothing you type leaves your device.",
-tr3s:"Your question goes only to this service’s own server, with ID, phone, email and card numbers hidden.",
-tr4b:"Not legal advice.",
-tr4:"For your own case, use “Talk to a person”.",
-tr5b:"Works without AI.",
-tr5:"If the AI is off or slow, the library answer is shown.",
-tr6b:"No guessing.",
-tr6:"No verified answer? We say so and point to the office.",
-statsH:"Library",
-stEntries:"Answers",
-stVerified:"Verified",
-stPartial:"Partly",
-stAuth:"Offices",
-stChecked:"Checked",
-stTopics:"Topics",
-selfH:"Self-test",
-selfP:"{n} questions, run here.",
-selfBtn:"Run",
-selfRes:"hit@1 {a}% · hit@3 {b}% · {n}",
-selfMiss:"Missed:",
-selfNone:"No test questions.",
-selfGot:"want {e} · got {g}",
-selfIn3:"top 3",
-selfAll:"All correct first.",
-tourH:"How to use it",
-tourDone:"Got it",
-how1:"Type your question, or tap an example.",
-how2:"Read the short answer and its official source.",
-how3:"Tap “More” for details and the office to contact.",
-foot:"Not legal advice. Not a government service.",
-footGov:"General information, not legal advice.",
-reset:"Clear my data",
-resetConfirm:"Tap again to clear",
-resetDone:"Cleared.",
-fail_off:"The server’s AI did not answer. Rules used.",
-fail_slow:"The server’s AI was too slow. Rules used.",
-fail_json:"AI reply unreadable. Rules used.",
-fail_empty:"AI answer failed the checks. Library answer shown.",
-legalNote:"General information, not legal advice. Not a government service.",
-legalNoteGov:"General information from the library, not legal advice.",
-legalNoteAI:"AI-assisted information, not legal advice.",
-aiDisc:"AI disclosure: written from the library. Check the source.",
-updatedB:"Updated {date}",
-disagreeB:"Sources disagree",
-checkedB:"Checked {date}",
-retiredB:"Retired {date}",
-sampleB:"Sample",
-personH:"Talk to a person",
-personP:"Official channels for your own case. Legal help is free if you qualify.",
-personLegal:"Free legal help",
-personAuth:"This topic’s office",
-personGov:"Government help lines",
-svcH:"Official services",
-svcNone:"No service found.",
-svcCh:"Channels:",
-svcFee:"Fee:",
-svcOpen:"Open",
-lawsH:"Related laws",
-lawsNone:"No law found.",
-lawRb:"Replaced by {x}",
-lvFederal:"Federal",
-lvFz:"Free zone",
-lst_in_force:"In force",
-lst_amended:"Amended",
-lst_replaced:"Replaced",
-lst_repealed:"Repealed",
-fzFocus:"Focus:",
-fzLic:"Licences:",
-fzFinder:"Free zones",
-fzFinderP:"",
-fzEmAll:"All emirates",
-fzFocusAll:"Any focus",
-libSecs:"Sections",
-secAnswers:"Answers",
-secServices:"Services",
-secLaws:"Laws",
-secFz:"Free zones",
-brSearch_services:"Search services",
-brSearch_laws:"Search laws",
-brSearch_freezones:"Search free zones",
-brCount:"{n} of {m}",
-tr_breadth:"Found {s} service(s), {l} law(s).",
-tr_gapBr:"{s} service(s) may help.",
-aReport:"Report outdated or wrong",
-repH:"What is wrong?",
-repHint:"No names, phones or IDs.",
-repSend:"Send",
-repEmpty:"Write what is wrong.",
-repOkDb:"Thanks. Sent.",
-repOkLocal:"Saved on this device only. It was not sent to anyone.",
-repMine:"Your reports",
-liveGone:"Changed or retired. Ask again.",
-stLive:"Corrections applied",
-stSvc:"Services",
-stLaws:"Laws",
-stFz:"Free zones",
-ed_emirates:"Emirates",
-ed_who:"Who it is for",
-ed_sector:"Work type",
-v_obj:"The answer is empty.",
-v_id:"The id must be short kebab-case, for example housing-dubai-ejari.",
-v_idTaken:"Another answer already uses this id.",
-v_topic:"Pick a topic.",
-v_idTopic:"The id should start with “{t}-”.",
-v_q:"The question needs English and Arabic.",
-v_a:"The answer needs English and Arabic.",
-v_aLong:"The English answer is over 450 characters. Keep it short.",
-v_sources:"Add at least one source.",
-v_src:"Source {n} needs a title, a publisher and an https link.",
-v_step:"Step {n} needs English and Arabic.",
-v_doc:"Document {n} needs English and Arabic.",
-v_facts:"Add at least one fact.",
-v_fact:"Fact {n} needs English and Arabic.",
-v_factSrc:"Fact {n} needs a source.",
-v_list:"{f}: pick at least one valid option.",
-v_auth:"Pick the office that handles it.",
-v_conf:"Confidence must be verified or partial.",
-v_checked:"The checked date must be a real date.",
-v_changed:"“What changed” needs a month (YYYY-MM), English, Arabic and a source.",
-v_disagree:"“Sources disagree” needs English and Arabic.",
-v_dep:"Point {n} under “Things that change the answer” needs English and Arabic.",
-v_cav:"The caveat needs English and Arabic.",
-v_law:"The law needs a name.",
-v_ask:"Search words must be text.",
-v_nums:"These numbers are not in the facts: {list}.",
-mon:["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
-lazyLoading:"Loading…",
-lazyErr:"Could not load. Check your connection.",retry:"Try again",
-loading:"Loading…",
-loadFail:"Could not load. Try again.",
-tr_offline:"Some answers need internet.",
-ncB:"Not double-checked",
-secTables:"Tables",
-secPlaces:"Place guides",
-secDirectory:"Directory",
-brSearch_tables:"Search tables",
-brSearch_places:"Search places",
-brSearch_directory:"Search a kind of place",
-relH:"Related",
-kind_table:"Table",
-kind_place:"Place guide",
-kind_directory:"Directory",
-kind_service:"Service",
-kind_law:"Law",
-kind_freezone:"Free zone",
-dirKinds:"Pick one",
-dirCount:"{n}",
-dirShown:"{n} of {m}",
-dirMore:"More",
-dirNear:"Near me",
-dirNearNote:"Your location stays on this page.",
-dirLocErr:"No location. Allow it, or pick an emirate.",
-dirAll:"All emirates",
-dirSearch:"Name or area",
-dirKm:"{n} km",
-dirCall:"Call",
-dirMap:"Map",
-dirKindsBack:"All",
-dirNcNote:"Not double-checked. Confirm hours and phone.",
-dirNoLoc:"Places without a map pin are left out.",
-dirNone:"No match.",
-plcWhere:"Where is…?",
-plcFind:"Find a department",
-plcHours:"Hours",
-plcContact:"Contacts",
-plcEntr:"Entrances",
-plcProc:"How to…",
-plcPark:"Parking",
-plcVisit:"Visiting",
-plcApps:"Apps",
-plcTips:"Good to know",
-plcGaps:"Not known yet",
-plcAddr:"Address",
-plcMap:"Open in Maps",
-plcAsk:"Not listed? Ask at the information desk.",
-tblNotes:"Notes",
-tblFrom:"Valid from {d}",
-tblFromYear:"From {d}",
-tblSrc:"Sources",
-libMore:"More",
-menuH:"Menu",
-menuA:"Menu",
-closeA:"Close",
-backA:"Back",
-s_gate:"Match check",
-tr_und_inz:"Inzain model read the question: {topic}, {n} number(s).",
-tr_tbl:"Found a table row: “{t}”.",
-tr_gate_nonum:"The closest answer has no {what}. Not shown.",
-tr_gate_concept:"The closest answer only partly fits. Not shown.",
-tr_gate_drop:"Left out answers that did not fit: {n}.",
-fig_money:"amount (fine, fee or price)",
-fig_time:"number of days or time",
-fig_points:"number of points",
-gate_nonum:"Our closest answer does not give the {what} you asked for, so it is not shown.",
-gate_concept:"Our closest answer only partly fits your question, so it is not shown.",
-liveH:"Look it up live",
-liveP:"Opens the official u.ae search with your key words. Check the date on the page.",
-liveGo:"Search the official site",
-s_live:"Live lookup",
-tblAnsH:"From an official table",
-tblFine:"Fine {v}",
-tblPoints:"{v} black points",
-tblImpound:"{v} days impound",
-tblFor:"For {v} {what}",
-tblBelow:"For {v} {what}: this table starts at {from} and lists nothing below that.",
-tblRowsNote:"Closest rows in the table. Open it to see every row.",
-tblAllNote:"The first rows of the table. Open it to see every row and the notes.",
-ansClosest:"Closest answer we have",
-notMeanH:"Not what you meant?",
-partsH:"Your question has several parts",partsNone:"No verified answer yet",partsFull:"Full answer",partsMore:"Parts left: {n}. Ask them one at a time.",partsLawyer:"A case with several disputes needs a lawyer.",tr_parts:"Several issues in one question. Answered in parts.",
-tr_swap:"You chose another answer: {q}",
-tblCheck:"Partly checked. Confirm with {auth} before relying on it.",
-tblNext:"What happens next",
-tblOpen:"Open the full table",
-plcSum:"About",
-plcFacts:"Quick facts",
-plcAskH:"Ask about this place",
-plcAskP:"Answers come only from this place’s own guide.",
-plcAskPh:"e.g. where do I pay? where is the pharmacy?",
-plcAskGo:"Ask",
-plcAskNone:"This guide does not say. Ask at the information desk.",
-plcAskFrom:"From this place’s guide. Not listed? Ask at the information desk.",
-dirArea:"Area",
-dirAreaAll:"All areas",
-canH:"What Inzain can and can’t do",
-canYesH:"Inzain can",
-canNoH:"Inzain can’t",
-can1:"Answer questions about UAE rules, in Arabic or English, with the official source and date.",
-can2:"Find the fine, fee or number of days in official tables, from your own numbers.",
-can3:"Show the steps, documents and the office that handles it, by emirate.",
-can4:"Guide you inside places: where a department is, hours, parking, procedures.",
-can5:"Show UAE do’s and don’ts, and keep law and custom apart.",
-can6:"Say plainly when it does not know, and point you to the right office.",
-cant1:"Give legal advice or decide your case. For that, talk to a person.",
-cant2:"Replace the office. Only the authority can confirm your file, fine or status.",
-cant3:"See or change your own visa, fines or Emirates ID. It never logs in for you.",
-cant4:"Pay, book or submit a form for you.",
-cant5:"Know a change before the library is updated. Check the date on every answer.",
-cant6:"Promise an answer to every question. When it has none, it says so.",
-secDos:"Do’s and don’ts",
-dosH:"UAE do’s and don’ts",
-dosP:"Each item shows its source, and the law if there is one.",
-dosDo:"Do",
-dosDont:"Don’t",
-dosRule:"Know the rule",
-dosLaw:"Law",
-dosC_public:"Public behaviour",
-dosC_dress:"Dress and photography",
-dosC_drone:"Drones",
-dosC_alcohol:"Alcohol, smoking and vaping",
-dosC_ramadan:"Ramadan",
-dosC_driving:"Driving",
-tagline:"Get a short answer and its official source, in Arabic or English."},
-ar:{skip:"تخطّي",
-banner:"",
-themeOn:"المظهر: داكن",
-themeOff:"المظهر: فاتح",
-tabsLabel:"الأقسام",
-tAsk:"اسأل",
-tLib:"المكتبة",
-tLife:"مواقف الحياة",
-tChg:"الجديد",
-tSaved:"المحفوظ",
-tGaps:"أسئلة بلا جواب",
-tHow:"كيف يعمل",
-h1:"اسأل عن قوانين الإمارات",
-noKB:"لا توجد مكتبة.",
-askLabel:"سؤالك",
-askPh:"راتبي متأخر",
-exH:"جرّب مثالًا",
-abMore:"خمسة مساعدين آخرين",
-abOpen:"افتح {name}",
-abAsk:"هل تقصد المساعد «{name}»؟",
-askBtn:"اسأل",
-askEmpty:"اكتب سؤالاً.",
-gapTag:"فجوة",
-topicsH:"المواضيع",
-lifeHomeH:"قوائم خطوات لمواقف الحياة",
-runH:"الجواب",
-traceH:"كيف بحثنا",
-traceNote:"«قاعدة» تعني خطوة ثابتة، دون ذكاء اصطناعي.",
-moreH:"المزيد",
-youAsked:"{q}",
-working:"لحظة…",
-kAI:"ذكاء اصطناعي",
-kRule:"قاعدة",
-s_shield:"الخصوصية",
-s_understand:"الفهم",
-s_find:"البحث",
-s_pick:"الاختيار",
-s_route:"التوجيه",
-s_clarify:"الاستيضاح",
-s_fit:"المطابقة",
-s_write:"الكتابة",
-s_plan:"الخطة",
-s_gap:"لا جواب",
-tr_masked:"أُخفي: {list}.",
-m_email1:"بريد واحد",
-m_emailn:"{n} بريد",
-m_eid1:"هوية واحدة",
-m_eidn:"{n} هويات",
-m_iban1:"IBAN واحد",
-m_ibann:"{n} IBAN",
-m_card1:"بطاقة واحدة",
-m_cardn:"{n} بطاقات",
-m_passport1:"جواز واحد",
-m_plate1:"لوحة سيارة واحدة",
-m_platen:"{n} لوحات سيارات",
-m_caseno1:"رقم قضية أو ملف واحد",
-m_casenon:"{n} أرقام قضايا أو ملفات",
-m_name1:"اسم واحد",
-m_namen:"{n} أسماء",
-m_passportn:"{n} جوازات",
-m_phone1:"هاتف واحد",
-m_phonen:"{n} هواتف",
-tr_nomask:"لا أرقام شخصية.",
-tr_inj:"تم تجاهل نص موجّه للذكاء الاصطناعي: «{p}».",
-tr_und_rule:"لاحظت: {hints}.",
-tr_und_none:"لا إمارة أو صفة.",
-tr_find:"بحثتُ في كل الأجوبة ({n}). الأقرب: «{q}».",
-tr_find_none:"بحثتُ في كل الأجوبة ({n}). لا شيء قريب.",
-tr_pick:"أبقيت {n} من {m}.",
-tr_pick_none:"لا شيء يجيب.",
-tr_pick_drop:"تجاهلت {n} معرّف غير معروف.",
-tr_clarify_none:"لم أطرح أسئلة.",
-tr_answered:"قلت: {list}.",
-tr_fit_ok:"يناسب حالتك.",
-tr_fit_flag:"{n} قد لا يناسب.",
-tr_write_ai:"كتب الذكاء من {n} جواب في المكتبة.",
-tr_removed1:"حُذف ادعاء بلا سند.",
-tr_removedn:"حُذفت {n} ادعاءات بلا سند.",
-tr_dropped:"حُذفت {n} نقطة.",
-tr_trim:"اختُصر إلى 120 كلمة.",
-tr_write_rule:"جواب المكتبة كما هو.",
-tr_plan:"{s} خطوات، {d} مستندات، {f} أرقام.",
-tr_gap:"حُفظ سؤالك على جهازك.",
-tr_route_ai:"الجهة: {auth}.",
-tr_route_rule:"الجهة: {auth}.",
-tr_lang:"اللغة: {lang}.",
-tr_nothing:"لم يغادر شيء جهازك.",
-tr_aisent:"لم يغادر جهازك إلا النص الذي أرسلته إلى الذكاء الاصطناعي (تجربة).",
-tr_testb:"هذه تجربة.",
-tr_test:"على رابط التجربة هذا يرى صاحب المشروع الأسئلة التي تكتبها والنتيجة التي تحصل عليها.",
-tr_test_ai:"زر «أرسل إلى الذكاء الاصطناعي» يرسل أيضًا النص المعروض عليك إلى خدمة ذكاء اصطناعي.",
-tr_test_sent:"أُرسل النص المعروض عليك إلى خدمة ذكاء اصطناعي.",
-em_dubai:"دبي",
-em_abu_dhabi:"أبوظبي",
-em_sharjah:"الشارقة",
-em_ajman:"عجمان",
-em_umm_al_quwain:"أم القيوين",
-em_ras_al_khaimah:"رأس الخيمة",
-em_fujairah:"الفجيرة",
-em_unsure:"لست متأكداً",
-st_emirati:"مواطن إماراتي",
-st_resident:"مقيم",
-st_visitor:"زائر",
-st_business:"صاحب عمل",
-sc_private:"شركة خاصة",
-sc_government:"جهة حكومية",
-sc_free_zone:"منطقة حرة",
-sc_domestic:"عامل منزلي",
-sc_none:"لا أعمل",
-sc_any:"أي وظيفة",
-notSet:"غير محدد",
-profH:"حالتك:",
-profNone:"اختياري. يساعد على أن تناسبك الأجوبة.",
-pf_emirate:"الإمارة",
-pf_status:"أنت",
-pf_sector:"العمل",
-profChange:"غيّر: {what}",
-profClear:"مسح",
-profNote:"محفوظ على جهازك.",
-q_emirate:"أي إمارة؟",
-q_status:"أنت…",
-q_sector:"أين تعمل؟",
-ansAI:"كتبه الذكاء الاصطناعي · {name}",
-aiBy:"نموذج هذه الخدمة نفسها",
-ansRule:"من المكتبة",
-ansLang:"مكتوب بـ{lang}.",
-missingH:"غير مشمول:",
-fromL:"من:",
-verified:"موثّق",
-partial:"موثّق جزئياً. اسأل {auth}.",
-changedB:"تغيّر {m}",
-staleW:"آخر مراجعة {date}.",
-whoseH:"أين ينطبق هذا",
-federal:"اتحادي: كل الإمارات.",
-localRule:"نظام إمارة: {list}.",
-handledBy:"{auth}.",
-handledOver:"في {em}: {auth}، لا {base}.",
-handledExcept:"{auth}، إلا في {em}: {other}.",
-fit_emirate:"هذا الجواب لـ{list}. ذكرت {em}. اسأل {auth}.",
-fit_status:"هذا الجواب لـ{list}. ذكرت {st}. اسأل {auth}.",
-fit_sector:"هذا الجواب لـ{list}. ذكرت {sc}. اسأل {auth}.",
-alsoH:"أيضاً",
-langName_en:"الإنجليزية",
-langName_ar:"العربية",
-planH:"خطتك",
-stepsH:"الخطوات",
-whereL:"أين:",
-docsH:"المستندات",
-factsH:"أرقام مهمة",
-dependsH:"يعتمد على",
-lawH:"القانون",
-articleL:"المادة {a}",
-lawOpen:"النص الرسمي",
-authH:"تواصل",
-srcChip:"المصدر",
-newTab:"تفتح في تبويب جديد",
-srcOfficial:"مصدر رسمي",
-srcNews:"مصدر إخباري",
-srcChecked:"روجع {date}",
-openSrc:"الصفحة الرسمية",
-openPage:"افتح",
-callN:"اتصل {n}",
-waN:"واتساب {n}",
-website:"الموقع",
-appN:"تطبيق: {n}",
-channelsSrc:"روجع {date}",
-noChannels:"لا وسيلة تواصل موثّقة بعد.",
-handoff:"مساعد آخر: {name}",
-calcH:"احسب الأيام",
-calcDays:"الأيام",
-calcLeft:"بعد {n} يوم من اليوم.",
-calcToday:"اليوم.",
-calcPassed:"انقضى.",
-calcRem:"ذكّرني",
-calcNote:"حساب تقريبي. أكّد مع {auth}.",
-calcPick:"حالتك",
-daysN:"{n} يوم",
-aCopy:"نسخ",
-aShare:"مشاركة",
-aSave:"حفظ",
-aRem:"تذكير",
-aCall:"ملاحظات للمكالمة",
-aDraft:"اكتب رسالة",
-aNo:"غير مفيد",
-aYes:"مفيد",
-thanks:"شكراً.",
-copied:"تم النسخ.",
-copyFail:"تعذّر النسخ.",
-shareWa:"فتح واتساب.",
-savedOk:"تم الحفظ.",
-remH:"تذكير",
-remDate:"التاريخ",
-remBtn:"تنزيل للتقويم",
-remOk:"جاهز. افتحه للإضافة.",
-dlFail:"تعذّر التنزيل.",
-callH:"اقرأه بصوت عالٍ",
-callCopy:"نسخ",
-draftH:"رسالة إلى {auth}",
-draftKind:"النوع",
-dk_enquiry:"استفسار",
-dk_complaint:"شكوى",
-draftWrite:"اكتب",
-draftBusy:"أكتب…",
-draftNote:"راجعها أولاً. انزين لا يرسلها.",
-draftAI:"ذكاء · {name}",
-draftRule:"نص جاهز",
-draftCopy:"نسخ",
-sumTitle:"ملخص انزين",
-sumQ:"السؤال:",
-sumSit:"حالتي:",
-sumTopic:"الموضوع:",
-sumWho:"الجهة:",
-sumFound:"ما وجدت ({date}):",
-sumSrc:"المصدر:",
-sumAsk:"هل ينطبق عليّ؟ وما الخطوة التالية؟",
-planTitle:"خطتي (انزين)",
-dr_subj:"سؤال: {topic}",
-dr_hello:"السادة {auth}،",
-dr_intro_enquiry:"أود الاستفسار: {q}",
-dr_intro_complaint:"أود تقديم شكوى: {q}",
-dr_sit:"حالتي: {sit}.",
-dr_found:"من معلوماتكم الرسمية:",
-dr_ask_enquiry:"هل ينطبق عليّ؟ وما الخطوة التالية؟",
-dr_ask_complaint:"يرجى النظر في الأمر وبيان الخطوة التالية.",
-dr_thanks:"شكراً.",
-dr_name:"[اسمك]",
-dr_contact:"[هاتفك]",
-gapH:"لا جواب موثّق بعد",
-gapP:"أفضل جهة للسؤال:",
-gapPortal:"اسأل في البوابة الرسمية:",
-gapMore:"تحدث مع شخص، الجهات والأجوبة القريبة",
-gapAuthH:"الجهة",
-gapClosest:"ربما تقصد",
-gapSaved:"حُفظ على جهازك، ضمن «أسئلة بلا جواب».",
-gapNoAuth:"اسأل بوابة حكومة الإمارات.",
-libH:"المكتبة",
-libP:"لكل جواب مصدر وتاريخ.",
-lifeH:"مواقف الحياة",
-lifeP:"اختر موقفاً لقائمة خطوات.",
-chgH:"الجديد",
-chgP:"تغييرات حديثة.",
-savedH:"المحفوظ",
-savedP:"محفوظ على جهازك.",
-gapsH:"أسئلة بلا جواب",
-gapsP:"أسئلة بلا جواب موثّق.",
-libSearch:"ابحث",
-libAll:"كل المواضيع",
-libNone:"لا نتائج.",
-back:"رجوع",
-scopeAll:"كل الإمارات",
-libCount:"{n} من {m}",
-lifeHidden:"{n} مخفي: لا يخصك.",
-lifeShow:"أظهر",
-lifeHide:"أخفِ",
-lifeDone:"{d} من {n}",
-noJourneys:"لا شيء بعد.",
-lifeAsk:"أولاً، بعض الأسئلة",
-lifeChecklist:"القائمة",
-lifeOpen:"التفاصيل",
-lifeMissing:"غير متوفر بعد.",
-chgNone:"لا تغييرات بعد.",
-chgOpen:"افتح",
-savedNone:"لا شيء محفوظ.",
-savedOpen:"افتح",
-del:"حذف",
-savedChanged:"تغيّر منذ حفظه",
-savedGone:"لم يعد في المكتبة.",
-savedOn:"حُفظ {date}",
-gapsP2:"",
-byTopic:"حسب الموضوع",
-byEmirate:"حسب الإمارة",
-gapsNone:"لا أسئلة بلا جواب بعد.",
-expCSV:"CSV",
-expJSON:"JSON",
-clear:"مسح",
-clearConfirm:"اضغط مجدداً",
-noTopic:"بلا موضوع",
-noEmirate:"غير محدد",
-rs_low:"لا تطابق قريب",
-rs_pick:"لا تطابق",
-rs_fb:"غير مفيد",
-rs_gate:"أقرب جواب لا يناسب",
-gapsList:"الأسئلة",
-howH:"كيف يعمل",
-tr1b:"مصادر رسمية.",
-tr1:"كل معلومة بها رابط رسمي وتاريخ.",
-tr2b:"الذكاء لا يضيف شيئاً.",
-tr2:"يكتب من جواب المكتبة فقط. تُحذف الأرقام غير المسنودة.",
-tr3b:"بياناتك تبقى عندك.",
-tr3:"لا شيء مما تكتبه يغادر جهازك.",
-tr3s:"سؤالك يذهب فقط إلى خادم هذه الخدمة نفسها، مع إخفاء أرقام الهوية والهاتف والبريد والبطاقات.",
-tr4b:"ليست استشارة قانونية.",
-tr4:"لحالتك الخاصة، استخدم «تحدّث مع شخص».",
-tr5b:"يعمل دون ذكاء اصطناعي.",
-tr5:"إذا توقف الذكاء أو تأخر، يُعرض جواب المكتبة.",
-tr6b:"بلا تخمين.",
-tr6:"لا جواب موثّق؟ نقول ذلك ونحيلك إلى الجهة.",
-statsH:"المكتبة",
-stEntries:"الأجوبة",
-stVerified:"موثّقة",
-stPartial:"جزئياً",
-stAuth:"الجهات",
-stChecked:"آخر مراجعة",
-stTopics:"المواضيع",
-selfH:"اختبار ذاتي",
-selfP:"{n} سؤالاً، يعمل هنا.",
-selfBtn:"شغّل",
-selfRes:"hit@1 {a}% · hit@3 {b}% · {n}",
-selfMiss:"أخطأ:",
-selfNone:"لا أسئلة اختبار.",
-selfGot:"المطلوب {e} · الناتج {g}",
-selfIn3:"ضمن الثلاثة",
-selfAll:"كلها صحيحة أولاً.",
-tourH:"طريقة الاستخدام",
-tourDone:"فهمت",
-how1:"اكتب سؤالك، أو اضغط على مثال.",
-how2:"اقرأ الجواب المختصر ومصدره الرسمي.",
-how3:"اضغط على «المزيد» للتفاصيل والجهة التي تتواصل معها.",
-foot:"ليست استشارة قانونية ولا خدمة حكومية.",
-footGov:"معلومات عامة، وليست استشارة قانونية.",
-reset:"امسح بياناتي",
-resetConfirm:"اضغط مجددًا للمسح",
-resetDone:"تم المسح.",
-fail_off:"لم يجب ذكاء الخادم. استُخدمت القواعد.",
-fail_slow:"تأخر ذكاء الخادم. استُخدمت القواعد.",
-fail_json:"رد الذكاء غير مقروء. استُخدمت القواعد.",
-fail_empty:"فشل جواب الذكاء في الفحص. عُرض جواب المكتبة.",
-legalNote:"معلومات عامة، وليست استشارة قانونية ولا خدمة حكومية.",
-legalNoteGov:"معلومات عامة من المكتبة، وليست استشارة قانونية.",
-legalNoteAI:"معلومات بمساعدة الذكاء الاصطناعي، وليست استشارة قانونية.",
-aiDisc:"إفصاح: كتبه الذكاء الاصطناعي من المكتبة. راجع المصدر.",
-updatedB:"حُدّث {date}",
-disagreeB:"المصادر تختلف",
-checkedB:"روجع {date}",
-retiredB:"سُحب {date}",
-sampleB:"عيّنة",
-personH:"تحدّث مع شخص",
-personP:"قنوات رسمية لحالتك. المساعدة القانونية مجانية لمن يستحقها.",
-personLegal:"مساعدة قانونية مجانية",
-personAuth:"جهة هذا الموضوع",
-personGov:"خطوط المساعدة الحكومية",
-svcH:"الخدمات الرسمية",
-svcNone:"لا خدمة مطابقة.",
-svcCh:"القنوات:",
-svcFee:"الرسوم:",
-svcOpen:"افتح",
-lawsH:"قوانين ذات صلة",
-lawsNone:"لا قانون مطابق.",
-lawRb:"حلّ محله {x}",
-lvFederal:"اتحادي",
-lvFz:"منطقة حرة",
-lst_in_force:"ساري",
-lst_amended:"معدّل",
-lst_replaced:"مستبدل",
-lst_repealed:"ملغى",
-fzFocus:"التركيز:",
-fzLic:"التراخيص:",
-fzFinder:"المناطق الحرة",
-fzFinderP:"",
-fzEmAll:"كل الإمارات",
-fzFocusAll:"أي تركيز",
-libSecs:"الأقسام",
-secAnswers:"أجوبة",
-secServices:"خدمات",
-secLaws:"قوانين",
-secFz:"مناطق حرة",
-brSearch_services:"ابحث في الخدمات",
-brSearch_laws:"ابحث في القوانين",
-brSearch_freezones:"ابحث في المناطق الحرة",
-brCount:"{n} من {m}",
-tr_breadth:"وُجدت {s} خدمة و{l} قانون.",
-tr_gapBr:"{s} خدمة قد تفيد.",
-aReport:"أبلغ عن معلومة قديمة أو خاطئة",
-repH:"ما الخطأ؟",
-repHint:"بلا أسماء أو هواتف أو هويات.",
-repSend:"أرسل",
-repEmpty:"اكتب ما الخطأ.",
-repOkDb:"شكراً. أُرسل.",
-repOkLocal:"حُفظ على جهازك فقط. لم يُرسل إلى أحد.",
-repMine:"بلاغاتك",
-liveGone:"تغيّر أو سُحب. اسأل مجدداً.",
-stLive:"تصحيحات مطبّقة",
-stSvc:"الخدمات",
-stLaws:"القوانين",
-stFz:"المناطق الحرة",
-ed_emirates:"الإمارات",
-ed_who:"لمن هذه الإجابة",
-ed_sector:"نوع العمل",
-v_obj:"الإجابة فارغة.",
-v_id:"يجب أن يكون المعرّف قصيراً بأحرف إنجليزية صغيرة وشرطات، مثل housing-dubai-ejari.",
-v_idTaken:"هذا المعرّف مستخدم لإجابة أخرى.",
-v_topic:"اختر موضوعاً.",
-v_idTopic:"يُفضَّل أن يبدأ المعرّف بـ «{t}-».",
-v_q:"يحتاج السؤال إلى نص بالإنجليزية والعربية.",
-v_a:"تحتاج الإجابة إلى نص بالإنجليزية والعربية.",
-v_aLong:"الإجابة الإنجليزية أطول من 450 حرفاً، فاختصرها.",
-v_sources:"أضف مصدراً واحداً على الأقل.",
-v_src:"يحتاج المصدر {n} إلى عنوان وجهة ناشرة ورابط يبدأ بـ https.",
-v_step:"تحتاج الخطوة {n} إلى نص بالإنجليزية والعربية.",
-v_doc:"يحتاج المستند {n} إلى نص بالإنجليزية والعربية.",
-v_facts:"أضف معلومة واحدة على الأقل.",
-v_fact:"تحتاج المعلومة {n} إلى نص بالإنجليزية والعربية.",
-v_factSrc:"تحتاج المعلومة {n} إلى مصدر.",
-v_list:"{f}: اختر خياراً صحيحاً واحداً على الأقل.",
-v_auth:"اختر الجهة المختصة.",
-v_conf:"يجب أن تكون درجة التوثيق «موثّقة» أو «موثّقة جزئياً».",
-v_checked:"يجب أن يكون تاريخ التحقق تاريخاً صحيحاً.",
-v_changed:"يحتاج «ما الذي تغيّر» إلى شهر (YYYY-MM) ونص بالإنجليزية والعربية ومصدر.",
-v_disagree:"يحتاج «المصادر مختلفة» إلى نص بالإنجليزية والعربية.",
-v_dep:"تحتاج النقطة {n} في «أمور تغيّر الجواب» إلى نص بالإنجليزية والعربية.",
-v_cav:"يحتاج التنبيه إلى نص بالإنجليزية والعربية.",
-v_law:"يحتاج القانون إلى اسم.",
-v_ask:"يجب أن تكون كلمات البحث نصاً.",
-v_nums:"هذه الأرقام غير موجودة في المعلومات: {list}.",
-mon:["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
-lazyLoading:"جارٍ التحميل…",
-lazyErr:"تعذّر التحميل. تحقق من اتصالك.",retry:"حاول مرة أخرى",
-loading:"جارٍ التحميل…",
-loadFail:"تعذّر التحميل. حاول مجدداً.",
-tr_offline:"بعض الأجوبة تحتاج إنترنت.",
-ncB:"لم تُراجع مرتين",
-secTables:"جداول",
-secPlaces:"أدلة الأماكن",
-secDirectory:"دليل",
-brSearch_tables:"ابحث في الجداول",
-brSearch_places:"ابحث في الأماكن",
-brSearch_directory:"ابحث عن نوع مكان",
-relH:"ذات صلة",
-kind_table:"جدول",
-kind_place:"دليل مكان",
-kind_directory:"دليل",
-kind_service:"خدمة",
-kind_law:"قانون",
-kind_freezone:"منطقة حرة",
-dirKinds:"اختر",
-dirCount:"{n}",
-dirShown:"{n} من {m}",
-dirMore:"المزيد",
-dirNear:"الأقرب لي",
-dirNearNote:"موقعك يبقى في هذه الصفحة.",
-dirLocErr:"لا موقع. اسمح به أو اختر إمارة.",
-dirAll:"كل الإمارات",
-dirSearch:"الاسم أو المنطقة",
-dirKm:"{n} كم",
-dirCall:"اتصل",
-dirMap:"الخريطة",
-dirKindsBack:"الكل",
-dirNcNote:"لم تُراجع مرتين. أكّد الدوام والهاتف.",
-dirNoLoc:"تُستبعد الأماكن بلا موقع على الخريطة.",
-dirNone:"لا تطابق.",
-plcWhere:"أين…؟",
-plcFind:"ابحث عن قسم",
-plcHours:"الدوام",
-plcContact:"التواصل",
-plcEntr:"المداخل",
-plcProc:"كيف…",
-plcPark:"المواقف",
-plcVisit:"الزيارة",
-plcApps:"التطبيقات",
-plcTips:"مفيد",
-plcGaps:"غير معروف بعد",
-plcAddr:"العنوان",
-plcMap:"افتح في الخرائط",
-plcAsk:"غير مذكور؟ اسأل في الاستعلامات.",
-tblNotes:"ملاحظات",
-tblFrom:"سارٍ من {d}",
-tblFromYear:"من {d}",
-tblSrc:"المصادر",
-libMore:"المزيد",
-menuH:"القائمة",
-menuA:"القائمة",
-closeA:"إغلاق",
-backA:"رجوع",
-s_gate:"فحص التطابق",
-tr_und_inz:"قرأ نموذج انزين السؤال: {topic}، {n} رقم.",
-tr_tbl:"وُجد صف في جدول: «{t}».",
-tr_gate_nonum:"أقرب جواب بلا {what}. لم يُعرض.",
-tr_gate_concept:"أقرب جواب لا يناسب إلا جزئياً. لم يُعرض.",
-tr_gate_drop:"استُبعدت أجوبة لا تناسب: {n}.",
-fig_money:"مبلغ (غرامة أو رسم أو سعر)",
-fig_time:"عدد الأيام أو المدة",
-fig_points:"عدد النقاط",
-gate_nonum:"أقرب جواب لدينا لا يذكر ما سألت عنه: {what}، لذلك لا نعرضه.",
-gate_concept:"أقرب جواب لدينا لا يناسب سؤالك إلا جزئياً، لذلك لا نعرضه.",
-liveH:"ابحث مباشرة",
-liveP:"يفتح بحث البوابة الرسمية u.ae بكلماتك. تحقق من تاريخ الصفحة.",
-liveGo:"ابحث في الموقع الرسمي",
-s_live:"بحث مباشر",
-tblAnsH:"من جدول رسمي",
-tblFine:"الغرامة {v}",
-tblPoints:"{v} نقطة سوداء",
-tblImpound:"حجز {v} يوماً",
-tblFor:"عند {v} {what}",
-tblBelow:"عند {v} {what}: يبدأ الجدول من {from} ولا يذكر شيئاً أقل منه.",
-tblRowsNote:"أقرب الصفوف في الجدول. افتحه لرؤية كل الصفوف.",
-tblAllNote:"أول صفوف الجدول. افتحه لرؤية كل الصفوف والملاحظات.",
-ansClosest:"أقرب جواب لدينا",
-notMeanH:"ليس هذا ما تقصده؟",
-partsH:"سؤالك فيه عدة أجزاء",partsNone:"لا جواب موثّق بعد",partsFull:"الجواب كاملاً",partsMore:"أجزاء متبقية: {n}. اسألها واحداً واحداً.",partsLawyer:"القضية التي فيها عدة نزاعات تحتاج إلى محامٍ.",tr_parts:"عدة مسائل في سؤال واحد. الجواب على أجزاء.",
-tr_swap:"اخترت جواباً آخر: {q}",
-tblCheck:"روجع جزئياً. تأكد من {auth} قبل الاعتماد عليه.",
-tblNext:"ماذا يحدث بعد ذلك",
-tblOpen:"افتح الجدول كاملاً",
-plcSum:"نبذة",
-plcFacts:"معلومات سريعة",
-plcAskH:"اسأل عن هذا المكان",
-plcAskP:"الجواب من دليل هذا المكان وحده.",
-plcAskPh:"مثال: أين أدفع؟ أين الصيدلية؟",
-plcAskGo:"اسأل",
-plcAskNone:"الدليل لا يذكر ذلك. اسأل في الاستعلامات.",
-plcAskFrom:"من دليل هذا المكان. غير مذكور؟ اسأل في الاستعلامات.",
-dirArea:"المنطقة",
-dirAreaAll:"كل المناطق",
-canH:"ما يستطيعه انزين وما لا يستطيعه",
-canYesH:"يستطيع انزين",
-canNoH:"لا يستطيع انزين",
-can1:"الإجابة عن أسئلة القواعد في الإمارات، بالعربية أو الإنجليزية، مع المصدر الرسمي والتاريخ.",
-can2:"إيجاد الغرامة أو الرسم أو عدد الأيام في جداول رسمية، من أرقامك أنت.",
-can3:"عرض الخطوات والمستندات والجهة المسؤولة بحسب الإمارة.",
-can4:"إرشادك داخل الأماكن: موقع القسم والدوام والمواقف والإجراءات.",
-can5:"عرض ما يجوز وما لا يجوز في الإمارات، مع الفصل بين القانون والعُرف.",
-can6:"قول ذلك بوضوح حين لا يعرف، وإحالتك إلى الجهة المناسبة.",
-cant1:"تقديم استشارة قانونية أو الحكم في قضيتك. لذلك تحدّث مع شخص.",
-cant2:"أن يحلّ محل الجهة. الجهة وحدها تؤكد ملفك أو مخالفتك أو وضعك.",
-cant3:"الاطلاع على تأشيرتك أو مخالفاتك أو هويتك أو تعديلها. لا يسجّل دخولك أبداً.",
-cant4:"الدفع أو الحجز أو تقديم نموذج عنك.",
-cant5:"معرفة تغيير قبل تحديث المكتبة. راجع التاريخ على كل جواب.",
-cant6:"أن يَعِد بجواب لكل سؤال. حين لا يجد جواباً يقول ذلك.",
-secDos:"ما يجوز وما لا يجوز",
-dosH:"ما يجوز وما لا يجوز في الإمارات",
-dosP:"لكل بند مصدره، والقانون إن وُجد.",
-dosDo:"افعل",
-dosDont:"لا تفعل",
-dosRule:"اعرف القاعدة",
-dosLaw:"القانون",
-dosC_public:"السلوك العام",
-dosC_dress:"اللباس والتصوير",
-dosC_drone:"الطائرات المسيّرة",
-dosC_alcohol:"الكحول والتدخين والفيب",
-dosC_ramadan:"رمضان",
-dosC_driving:"القيادة",
-tagline:"احصل على جواب مختصر ومصدره الرسمي، بالعربية أو الإنجليزية."}};
+const I18N=(P=>{const o={en:{},ar:{}};for(const k in P){o.en[k]=P[k][0];o.ar[k]=P[k][1]}return o})({skip:["Skip","تخطّي"],
+banner:["",""],
+themeOn:["Theme: Dark","المظهر: داكن"],
+themeOff:["Theme: Light","المظهر: فاتح"],
+tabsLabel:["Sections","الأقسام"],
+tAsk:["Ask","اسأل"],
+tLib:["Library","المكتبة"],
+tLife:["Life events","مواقف الحياة"],
+tChg:["What’s new","الجديد"],
+tSaved:["Saved","المحفوظ"],
+tGaps:["Unanswered","أسئلة بلا جواب"],
+tHow:["How it works","كيف يعمل"],
+h1:["Ask about UAE rules","اسأل عن قوانين الإمارات"],
+noKB:["No library loaded.","لا توجد مكتبة."],
+askLabel:["Your question","سؤالك"],
+askPh:["My salary is late","راتبي متأخر"],
+exH:["Try an example","جرّب مثالًا"],
+abMore:["Five more helpers","خمسة مساعدين آخرين"],
+abOpen:["Open {name}","افتح {name}"],
+abAsk:["Do you mean the helper {name}?","هل تقصد المساعد «{name}»؟"],
+askBtn:["Ask","اسأل"],
+askEmpty:["Type a question.","اكتب سؤالاً."],
+gapTag:["Gap","فجوة"],
+topicsH:["Topics","المواضيع"],
+lifeHomeH:["Checklists for life events","قوائم خطوات لمواقف الحياة"],
+runH:["Answer","الجواب"],
+traceH:["How we searched","كيف بحثنا"],
+traceNote:["“Rule” means a fixed step, with no AI.","«قاعدة» تعني خطوة ثابتة، دون ذكاء اصطناعي."],
+moreH:["More","المزيد"],
+youAsked:["{q}","{q}"],
+working:["Working…","لحظة…"],
+kAI:["AI","ذكاء اصطناعي"],
+kRule:["Rule","قاعدة"],
+s_shield:["Privacy","الخصوصية"],
+s_understand:["Understand","الفهم"],
+s_find:["Find","البحث"],
+s_pick:["Pick","الاختيار"],
+s_route:["Route","التوجيه"],
+s_clarify:["Clarify","الاستيضاح"],
+s_fit:["Check fit","المطابقة"],
+s_write:["Write","الكتابة"],
+s_plan:["Plan","الخطة"],
+s_gap:["No answer","لا جواب"],
+tr_masked:["Hidden: {list}.","أُخفي: {list}."],
+m_email1:["1 email","بريد واحد"],
+m_emailn:["{n} emails","{n} بريد"],
+m_eid1:["1 Emirates ID","هوية واحدة"],
+m_eidn:["{n} Emirates IDs","{n} هويات"],
+m_iban1:["1 IBAN","IBAN واحد"],
+m_ibann:["{n} IBANs","{n} IBAN"],
+m_card1:["1 card","بطاقة واحدة"],
+m_cardn:["{n} cards","{n} بطاقات"],
+m_passport1:["1 passport","جواز واحد"],
+m_plate1:["1 plate number","لوحة سيارة واحدة"],
+m_platen:["{n} plate numbers","{n} لوحات سيارات"],
+m_caseno1:["1 case or file number","رقم قضية أو ملف واحد"],
+m_casenon:["{n} case or file numbers","{n} أرقام قضايا أو ملفات"],
+m_name1:["1 name","اسم واحد"],
+m_namen:["{n} names","{n} أسماء"],
+m_passportn:["{n} passports","{n} جوازات"],
+m_phone1:["1 phone","هاتف واحد"],
+m_phonen:["{n} phones","{n} هواتف"],
+tr_nomask:["No personal numbers found.","لا أرقام شخصية."],
+tr_inj:["Text aimed at an AI was ignored: “{p}”.","تم تجاهل نص موجّه للذكاء الاصطناعي: «{p}»."],
+tr_und_rule:["Spotted: {hints}.","لاحظت: {hints}."],
+tr_und_none:["No emirate or status found.","لا إمارة أو صفة."],
+tr_find:["Searched all {n} answers. Closest: “{q}”.","بحثتُ في كل الأجوبة ({n}). الأقرب: «{q}»."],
+tr_find_none:["Searched all {n} answers. Nothing close.","بحثتُ في كل الأجوبة ({n}). لا شيء قريب."],
+tr_pick:["Kept {n} of {m}.","أبقيت {n} من {m}."],
+tr_pick_none:["None answers it.","لا شيء يجيب."],
+tr_pick_drop:["Ignored {n} unknown id(s).","تجاهلت {n} معرّف غير معروف."],
+tr_clarify_none:["No questions asked.","لم أطرح أسئلة."],
+tr_answered:["You said: {list}.","قلت: {list}."],
+tr_fit_ok:["Fits your case.","يناسب حالتك."],
+tr_fit_flag:["{n} may not fit.","{n} قد لا يناسب."],
+tr_write_ai:["AI wrote from {n} library answer(s).","كتب الذكاء من {n} جواب في المكتبة."],
+tr_removed1:["Removed 1 unbacked claim.","حُذف ادعاء بلا سند."],
+tr_removedn:["Removed {n} unbacked claims.","حُذفت {n} ادعاءات بلا سند."],
+tr_dropped:["Dropped {n} point(s).","حُذفت {n} نقطة."],
+tr_trim:["Shortened to 120 words.","اختُصر إلى 120 كلمة."],
+tr_write_rule:["Library answer, as written.","جواب المكتبة كما هو."],
+tr_plan:["{s} steps, {d} documents, {f} numbers.","{s} خطوات، {d} مستندات، {f} أرقام."],
+tr_gap:["Your question was saved on this device.","حُفظ سؤالك على جهازك."],
+tr_route_ai:["Office: {auth}.","الجهة: {auth}."],
+tr_route_rule:["Office: {auth}.","الجهة: {auth}."],
+tr_lang:["Screen set to {lang}.","اللغة: {lang}."],
+tr_nothing:["Nothing left this device.","لم يغادر شيء جهازك."],
+tr_aisent:["Only the text you sent to the AI (test) left this device.","لم يغادر جهازك إلا النص الذي أرسلته إلى الذكاء الاصطناعي (تجربة)."],
+tr_testb:["This is a test.","هذه تجربة."],
+tr_test:["On this test link, the owner sees the questions you type and the result you get.","على رابط التجربة هذا يرى صاحب المشروع الأسئلة التي تكتبها والنتيجة التي تحصل عليها."],
+tr_test_ai:["“Send to AI” also sends the text shown to you to an AI service.","زر «أرسل إلى الذكاء الاصطناعي» يرسل أيضًا النص المعروض عليك إلى خدمة ذكاء اصطناعي."],
+tr_test_sent:["The text shown to you went to an AI service.","أُرسل النص المعروض عليك إلى خدمة ذكاء اصطناعي."],
+em_dubai:["Dubai","دبي"],
+em_abu_dhabi:["Abu Dhabi","أبوظبي"],
+em_sharjah:["Sharjah","الشارقة"],
+em_ajman:["Ajman","عجمان"],
+em_umm_al_quwain:["Umm Al Quwain","أم القيوين"],
+em_ras_al_khaimah:["Ras Al Khaimah","رأس الخيمة"],
+em_fujairah:["Fujairah","الفجيرة"],
+em_unsure:["Not sure","لست متأكداً"],
+st_emirati:["Emirati","مواطن إماراتي"],
+st_resident:["Resident","مقيم"],
+st_visitor:["Visitor","زائر"],
+st_business:["Business owner","صاحب عمل"],
+sc_private:["Private company","شركة خاصة"],
+sc_government:["Government","جهة حكومية"],
+sc_free_zone:["Free zone","منطقة حرة"],
+sc_domestic:["Domestic worker","عامل منزلي"],
+sc_none:["Not working","لا أعمل"],
+sc_any:["any job","أي وظيفة"],
+notSet:["Not set","غير محدد"],
+profH:["Your case:","حالتك:"],
+profNone:["Optional. Helps fit answers to you.","اختياري. يساعد على أن تناسبك الأجوبة."],
+pf_emirate:["Emirate","الإمارة"],
+pf_status:["You are","أنت"],
+pf_sector:["Work","العمل"],
+profChange:["Change: {what}","غيّر: {what}"],
+profClear:["Clear","مسح"],
+profNote:["Kept on this device.","محفوظ على جهازك."],
+q_emirate:["Which emirate?","أي إمارة؟"],
+q_status:["You are…","أنت…"],
+q_sector:["Where do you work?","أين تعمل؟"],
+ansAI:["Written by AI · {name}","كتبه الذكاء الاصطناعي · {name}"],
+aiBy:["this service’s own model","نموذج هذه الخدمة نفسها"],
+ansRule:["From the library","من المكتبة"],
+ansLang:["Written in {lang}.","مكتوب بـ{lang}."],
+missingH:["Not covered:","غير مشمول:"],
+fromL:["From:","من:"],
+verified:["Verified","موثّق"],
+partial:["Partly verified. Ask {auth}.","موثّق جزئياً. اسأل {auth}."],
+changedB:["Changed {m}","تغيّر {m}"],
+staleW:["Last checked {date}.","آخر مراجعة {date}."],
+whoseH:["Where this applies","أين ينطبق هذا"],
+federal:["Federal: all emirates.","اتحادي: كل الإمارات."],
+localRule:["Emirate rule: {list}.","نظام إمارة: {list}."],
+handledBy:["{auth}.","{auth}."],
+handledOver:["In {em}: {auth}, not {base}.","في {em}: {auth}، لا {base}."],
+handledExcept:["{auth}, except {em}: {other}.","{auth}، إلا في {em}: {other}."],
+fit_emirate:["This answer is for {list}. You said {em}. Ask {auth}.","هذا الجواب لـ{list}. ذكرت {em}. اسأل {auth}."],
+fit_status:["This answer is for {list}. You said {st}. Ask {auth}.","هذا الجواب لـ{list}. ذكرت {st}. اسأل {auth}."],
+fit_sector:["This answer is for {list}. You said {sc}. Ask {auth}.","هذا الجواب لـ{list}. ذكرت {sc}. اسأل {auth}."],
+alsoH:["Also","أيضاً"],
+langName_en:["English","الإنجليزية"],
+langName_ar:["Arabic","العربية"],
+planH:["Your plan","خطتك"],
+stepsH:["Steps","الخطوات"],
+whereL:["Where:","أين:"],
+docsH:["Documents","المستندات"],
+factsH:["Key numbers","أرقام مهمة"],
+dependsH:["It depends on","يعتمد على"],
+lawH:["Law","القانون"],
+articleL:["Article {a}","المادة {a}"],
+lawOpen:["Official text","النص الرسمي"],
+authH:["Contact","تواصل"],
+srcChip:["Source","المصدر"],
+newTab:["opens in a new tab","تفتح في تبويب جديد"],
+srcOfficial:["Official source","مصدر رسمي"],
+srcNews:["News source","مصدر إخباري"],
+srcChecked:["Checked {date}","روجع {date}"],
+openSrc:["Official page","الصفحة الرسمية"],
+openPage:["Open","افتح"],
+callN:["Call {n}","اتصل {n}"],
+waN:["WhatsApp {n}","واتساب {n}"],
+website:["Website","الموقع"],
+appN:["App: {n}","تطبيق: {n}"],
+channelsSrc:["Checked {date}","روجع {date}"],
+noChannels:["No verified contact yet.","لا وسيلة تواصل موثّقة بعد."],
+handoff:["Another helper: {name}","مساعد آخر: {name}"],
+calcH:["Count the days","احسب الأيام"],
+calcDays:["Days","الأيام"],
+calcLeft:["{n} days from today.","بعد {n} يوم من اليوم."],
+calcToday:["Today.","اليوم."],
+calcPassed:["Passed.","انقضى."],
+calcRem:["Remind me","ذكّرني"],
+calcNote:["Rough count. Confirm with {auth}.","حساب تقريبي. أكّد مع {auth}."],
+calcPick:["Your case","حالتك"],
+daysN:["{n} days","{n} يوم"],
+aCopy:["Copy","نسخ"],
+aShare:["Share","مشاركة"],
+aSave:["Save","حفظ"],
+aRem:["Reminder","تذكير"],
+aCall:["Notes for a call","ملاحظات للمكالمة"],
+aDraft:["Write a message","اكتب رسالة"],
+aNo:["Not helpful","غير مفيد"],
+aYes:["Helpful","مفيد"],
+thanks:["Thanks.","شكراً."],
+copied:["Copied.","تم النسخ."],
+copyFail:["Copy failed.","تعذّر النسخ."],
+shareWa:["Opening WhatsApp.","فتح واتساب."],
+savedOk:["Saved.","تم الحفظ."],
+remH:["Reminder","تذكير"],
+remDate:["Date","التاريخ"],
+remBtn:["Download for calendar","تنزيل للتقويم"],
+remOk:["Ready. Open it to add.","جاهز. افتحه للإضافة."],
+dlFail:["Download failed.","تعذّر التنزيل."],
+callH:["Read this out","اقرأه بصوت عالٍ"],
+callCopy:["Copy","نسخ"],
+draftH:["Message to {auth}","رسالة إلى {auth}"],
+draftKind:["Type","النوع"],
+dk_enquiry:["Enquiry","استفسار"],
+dk_complaint:["Complaint","شكوى"],
+draftWrite:["Write","اكتب"],
+draftBusy:["Writing…","أكتب…"],
+draftNote:["Check it first. Inzain never sends it.","راجعها أولاً. انزين لا يرسلها."],
+draftAI:["AI · {name}","ذكاء · {name}"],
+draftRule:["Ready-made text","نص جاهز"],
+draftCopy:["Copy","نسخ"],
+sumTitle:["Inzain summary","ملخص انزين"],
+sumQ:["Question:","السؤال:"],
+sumSit:["My case:","حالتي:"],
+sumTopic:["Topic:","الموضوع:"],
+sumWho:["Office:","الجهة:"],
+sumFound:["Found ({date}):","ما وجدت ({date}):"],
+sumSrc:["Source:","المصدر:"],
+sumAsk:["Does this apply to me? What next?","هل ينطبق عليّ؟ وما الخطوة التالية؟"],
+planTitle:["My plan (Inzain)","خطتي (انزين)"],
+dr_subj:["Question: {topic}","سؤال: {topic}"],
+dr_hello:["Dear {auth},","السادة {auth}،"],
+dr_intro_enquiry:["I would like to ask: {q}","أود الاستفسار: {q}"],
+dr_intro_complaint:["I would like to complain: {q}","أود تقديم شكوى: {q}"],
+dr_sit:["My case: {sit}.","حالتي: {sit}."],
+dr_found:["From your official information:","من معلوماتكم الرسمية:"],
+dr_ask_enquiry:["Does this apply to me? What next?","هل ينطبق عليّ؟ وما الخطوة التالية؟"],
+dr_ask_complaint:["Please look into this. What is the next step?","يرجى النظر في الأمر وبيان الخطوة التالية."],
+dr_thanks:["Thank you.","شكراً."],
+dr_name:["[Your name]","[اسمك]"],
+dr_contact:["[Your phone]","[هاتفك]"],
+gapH:["No verified answer yet","لا جواب موثّق بعد"],
+gapP:["Best office to ask:","أفضل جهة للسؤال:"],
+gapPortal:["Ask at the official portal:","اسأل في البوابة الرسمية:"],
+gapMore:["Talk to a person, offices and related answers","تحدث مع شخص، الجهات والأجوبة القريبة"],
+gapAuthH:["Office","الجهة"],
+gapClosest:["Maybe you meant","ربما تقصد"],
+gapSaved:["Saved on this device, under “Unanswered”.","حُفظ على جهازك، ضمن «أسئلة بلا جواب»."],
+gapNoAuth:["Ask the UAE Government portal.","اسأل بوابة حكومة الإمارات."],
+libH:["Library","المكتبة"],
+libP:["Every answer has a source and date.","لكل جواب مصدر وتاريخ."],
+lifeH:["Life events","مواقف الحياة"],
+lifeP:["Pick one for a checklist.","اختر موقفاً لقائمة خطوات."],
+chgH:["What’s new","الجديد"],
+chgP:["Recent changes.","تغييرات حديثة."],
+savedH:["Saved","المحفوظ"],
+savedP:["Kept on this device.","محفوظ على جهازك."],
+gapsH:["Unanswered","أسئلة بلا جواب"],
+gapsP:["Questions without a verified answer.","أسئلة بلا جواب موثّق."],
+libSearch:["Search","ابحث"],
+libAll:["All topics","كل المواضيع"],
+libNone:["Nothing found.","لا نتائج."],
+back:["Back","رجوع"],
+scopeAll:["All emirates","كل الإمارات"],
+libCount:["{n} of {m}","{n} من {m}"],
+lifeHidden:["{n} hidden: not for you.","{n} مخفي: لا يخصك."],
+lifeShow:["Show","أظهر"],
+lifeHide:["Hide","أخفِ"],
+lifeDone:["{d} of {n}","{d} من {n}"],
+noJourneys:["None yet.","لا شيء بعد."],
+lifeAsk:["First, a few questions","أولاً، بعض الأسئلة"],
+lifeChecklist:["Checklist","القائمة"],
+lifeOpen:["Details","التفاصيل"],
+lifeMissing:["Not here yet.","غير متوفر بعد."],
+chgNone:["No changes yet.","لا تغييرات بعد."],
+chgOpen:["Open","افتح"],
+savedNone:["Nothing saved.","لا شيء محفوظ."],
+savedOpen:["Open","افتح"],
+del:["Delete","حذف"],
+savedChanged:["Changed since you saved it","تغيّر منذ حفظه"],
+savedGone:["No longer in the library.","لم يعد في المكتبة."],
+savedOn:["Saved {date}","حُفظ {date}"],
+gapsP2:["",""],
+byTopic:["By topic","حسب الموضوع"],
+byEmirate:["By emirate","حسب الإمارة"],
+gapsNone:["No unanswered questions yet.","لا أسئلة بلا جواب بعد."],
+expCSV:["CSV","CSV"],
+expJSON:["JSON","JSON"],
+clear:["Clear","مسح"],
+clearConfirm:["Tap again","اضغط مجدداً"],
+noTopic:["No topic","بلا موضوع"],
+noEmirate:["Not given","غير محدد"],
+rs_low:["No close match","لا تطابق قريب"],
+rs_pick:["No match","لا تطابق"],
+rs_fb:["Not helpful","غير مفيد"],
+rs_gate:["Closest answer did not fit","أقرب جواب لا يناسب"],
+gapsList:["Questions","الأسئلة"],
+howH:["How it works","كيف يعمل"],
+tr1b:["Official sources.","مصادر رسمية."],
+tr1:["Each fact links to an official page and a date.","كل معلومة بها رابط رسمي وتاريخ."],
+tr2b:["AI adds nothing.","الذكاء لا يضيف شيئاً."],
+tr2:["It writes only from library answers. Unbacked numbers are removed.","يكتب من جواب المكتبة فقط. تُحذف الأرقام غير المسنودة."],
+tr3b:["Your data stays here.","بياناتك تبقى عندك."],
+tr3:["Nothing you type leaves your device.","لا شيء مما تكتبه يغادر جهازك."],
+tr3s:["Your question goes only to this service’s own server, with ID, phone, email and card numbers hidden.","سؤالك يذهب فقط إلى خادم هذه الخدمة نفسها، مع إخفاء أرقام الهوية والهاتف والبريد والبطاقات."],
+tr4b:["Not legal advice.","ليست استشارة قانونية."],
+tr4:["For your own case, use “Talk to a person”.","لحالتك الخاصة، استخدم «تحدّث مع شخص»."],
+tr5b:["Works without AI.","يعمل دون ذكاء اصطناعي."],
+tr5:["If the AI is off or slow, the library answer is shown.","إذا توقف الذكاء أو تأخر، يُعرض جواب المكتبة."],
+tr6b:["No guessing.","بلا تخمين."],
+tr6:["No verified answer? We say so and point to the office.","لا جواب موثّق؟ نقول ذلك ونحيلك إلى الجهة."],
+statsH:["Library","المكتبة"],
+stEntries:["Answers","الأجوبة"],
+stVerified:["Verified","موثّقة"],
+stPartial:["Partly","جزئياً"],
+stAuth:["Offices","الجهات"],
+stChecked:["Checked","آخر مراجعة"],
+stTopics:["Topics","المواضيع"],
+selfH:["Self-test","اختبار ذاتي"],
+selfP:["{n} questions, run here.","{n} سؤالاً، يعمل هنا."],
+selfBtn:["Run","شغّل"],
+selfRes:["hit@1 {a}% · hit@3 {b}% · {n}","hit@1 {a}% · hit@3 {b}% · {n}"],
+selfMiss:["Missed:","أخطأ:"],
+selfNone:["No test questions.","لا أسئلة اختبار."],
+selfGot:["want {e} · got {g}","المطلوب {e} · الناتج {g}"],
+selfIn3:["top 3","ضمن الثلاثة"],
+selfAll:["All correct first.","كلها صحيحة أولاً."],
+tourH:["How to use it","طريقة الاستخدام"],
+tourDone:["Got it","فهمت"],
+how1:["Type your question, or tap an example.","اكتب سؤالك، أو اضغط على مثال."],
+how2:["Read the short answer and its official source.","اقرأ الجواب المختصر ومصدره الرسمي."],
+how3:["Tap “More” for details and the office to contact.","اضغط على «المزيد» للتفاصيل والجهة التي تتواصل معها."],
+foot:["Not legal advice. Not a government service.","ليست استشارة قانونية ولا خدمة حكومية."],
+footGov:["General information, not legal advice.","معلومات عامة، وليست استشارة قانونية."],
+reset:["Clear my data","امسح بياناتي"],
+resetConfirm:["Tap again to clear","اضغط مجددًا للمسح"],
+resetDone:["Cleared.","تم المسح."],
+fail_off:["The server’s AI did not answer. Rules used.","لم يجب ذكاء الخادم. استُخدمت القواعد."],
+fail_slow:["The server’s AI was too slow. Rules used.","تأخر ذكاء الخادم. استُخدمت القواعد."],
+fail_json:["AI reply unreadable. Rules used.","رد الذكاء غير مقروء. استُخدمت القواعد."],
+fail_empty:["AI answer failed the checks. Library answer shown.","فشل جواب الذكاء في الفحص. عُرض جواب المكتبة."],
+legalNote:["General information, not legal advice. Not a government service.","معلومات عامة، وليست استشارة قانونية ولا خدمة حكومية."],
+legalNoteGov:["General information from the library, not legal advice.","معلومات عامة من المكتبة، وليست استشارة قانونية."],
+legalNoteAI:["AI-assisted information, not legal advice.","معلومات بمساعدة الذكاء الاصطناعي، وليست استشارة قانونية."],
+aiDisc:["AI disclosure: written from the library. Check the source.","إفصاح: كتبه الذكاء الاصطناعي من المكتبة. راجع المصدر."],
+updatedB:["Updated {date}","حُدّث {date}"],
+disagreeB:["Sources disagree","المصادر تختلف"],
+checkedB:["Checked {date}","روجع {date}"],
+retiredB:["Retired {date}","سُحب {date}"],
+sampleB:["Sample","عيّنة"],
+personH:["Talk to a person","تحدّث مع شخص"],
+personP:["Official channels for your own case. Legal help is free if you qualify.","قنوات رسمية لحالتك. المساعدة القانونية مجانية لمن يستحقها."],
+personLegal:["Free legal help","مساعدة قانونية مجانية"],
+personAuth:["This topic’s office","جهة هذا الموضوع"],
+personGov:["Government help lines","خطوط المساعدة الحكومية"],
+svcH:["Official services","الخدمات الرسمية"],
+svcNone:["No service found.","لا خدمة مطابقة."],
+svcCh:["Channels:","القنوات:"],
+svcFee:["Fee:","الرسوم:"],
+svcOpen:["Open","افتح"],
+lawsH:["Related laws","قوانين ذات صلة"],
+lawsNone:["No law found.","لا قانون مطابق."],
+lawRb:["Replaced by {x}","حلّ محله {x}"],
+lvFederal:["Federal","اتحادي"],
+lvFz:["Free zone","منطقة حرة"],
+lst_in_force:["In force","ساري"],
+lst_amended:["Amended","معدّل"],
+lst_replaced:["Replaced","مستبدل"],
+lst_repealed:["Repealed","ملغى"],
+fzFocus:["Focus:","التركيز:"],
+fzLic:["Licences:","التراخيص:"],
+fzFinder:["Free zones","المناطق الحرة"],
+fzFinderP:["",""],
+fzEmAll:["All emirates","كل الإمارات"],
+fzFocusAll:["Any focus","أي تركيز"],
+libSecs:["Sections","الأقسام"],
+secAnswers:["Answers","أجوبة"],
+secServices:["Services","خدمات"],
+secLaws:["Laws","قوانين"],
+secFz:["Free zones","مناطق حرة"],
+brSearch_services:["Search services","ابحث في الخدمات"],
+brSearch_laws:["Search laws","ابحث في القوانين"],
+brSearch_freezones:["Search free zones","ابحث في المناطق الحرة"],
+brCount:["{n} of {m}","{n} من {m}"],
+tr_breadth:["Found {s} service(s), {l} law(s).","وُجدت {s} خدمة و{l} قانون."],
+tr_gapBr:["{s} service(s) may help.","{s} خدمة قد تفيد."],
+aReport:["Report outdated or wrong","أبلغ عن معلومة قديمة أو خاطئة"],
+repH:["What is wrong?","ما الخطأ؟"],
+repHint:["No names, phones or IDs.","بلا أسماء أو هواتف أو هويات."],
+repSend:["Send","أرسل"],
+repEmpty:["Write what is wrong.","اكتب ما الخطأ."],
+repOkDb:["Thanks. Sent.","شكراً. أُرسل."],
+repOkLocal:["Saved on this device only. It was not sent to anyone.","حُفظ على جهازك فقط. لم يُرسل إلى أحد."],
+repMine:["Your reports","بلاغاتك"],
+liveGone:["Changed or retired. Ask again.","تغيّر أو سُحب. اسأل مجدداً."],
+stLive:["Corrections applied","تصحيحات مطبّقة"],
+stSvc:["Services","الخدمات"],
+stLaws:["Laws","القوانين"],
+stFz:["Free zones","المناطق الحرة"],
+ed_emirates:["Emirates","الإمارات"],
+ed_who:["Who it is for","لمن هذه الإجابة"],
+ed_sector:["Work type","نوع العمل"],
+v_obj:["The answer is empty.","الإجابة فارغة."],
+v_id:["The id must be short kebab-case, for example housing-dubai-ejari.","يجب أن يكون المعرّف قصيراً بأحرف إنجليزية صغيرة وشرطات، مثل housing-dubai-ejari."],
+v_idTaken:["Another answer already uses this id.","هذا المعرّف مستخدم لإجابة أخرى."],
+v_topic:["Pick a topic.","اختر موضوعاً."],
+v_idTopic:["The id should start with “{t}-”.","يُفضَّل أن يبدأ المعرّف بـ «{t}-»."],
+v_q:["The question needs English and Arabic.","يحتاج السؤال إلى نص بالإنجليزية والعربية."],
+v_a:["The answer needs English and Arabic.","تحتاج الإجابة إلى نص بالإنجليزية والعربية."],
+v_aLong:["The English answer is over 450 characters. Keep it short.","الإجابة الإنجليزية أطول من 450 حرفاً، فاختصرها."],
+v_sources:["Add at least one source.","أضف مصدراً واحداً على الأقل."],
+v_src:["Source {n} needs a title, a publisher and an https link.","يحتاج المصدر {n} إلى عنوان وجهة ناشرة ورابط يبدأ بـ https."],
+v_step:["Step {n} needs English and Arabic.","تحتاج الخطوة {n} إلى نص بالإنجليزية والعربية."],
+v_doc:["Document {n} needs English and Arabic.","يحتاج المستند {n} إلى نص بالإنجليزية والعربية."],
+v_facts:["Add at least one fact.","أضف معلومة واحدة على الأقل."],
+v_fact:["Fact {n} needs English and Arabic.","تحتاج المعلومة {n} إلى نص بالإنجليزية والعربية."],
+v_factSrc:["Fact {n} needs a source.","تحتاج المعلومة {n} إلى مصدر."],
+v_list:["{f}: pick at least one valid option.","{f}: اختر خياراً صحيحاً واحداً على الأقل."],
+v_auth:["Pick the office that handles it.","اختر الجهة المختصة."],
+v_conf:["Confidence must be verified or partial.","يجب أن تكون درجة التوثيق «موثّقة» أو «موثّقة جزئياً»."],
+v_checked:["The checked date must be a real date.","يجب أن يكون تاريخ التحقق تاريخاً صحيحاً."],
+v_changed:["“What changed” needs a month (YYYY-MM), English, Arabic and a source.","يحتاج «ما الذي تغيّر» إلى شهر (YYYY-MM) ونص بالإنجليزية والعربية ومصدر."],
+v_disagree:["“Sources disagree” needs English and Arabic.","يحتاج «المصادر مختلفة» إلى نص بالإنجليزية والعربية."],
+v_dep:["Point {n} under “Things that change the answer” needs English and Arabic.","تحتاج النقطة {n} في «أمور تغيّر الجواب» إلى نص بالإنجليزية والعربية."],
+v_cav:["The caveat needs English and Arabic.","يحتاج التنبيه إلى نص بالإنجليزية والعربية."],
+v_law:["The law needs a name.","يحتاج القانون إلى اسم."],
+v_ask:["Search words must be text.","يجب أن تكون كلمات البحث نصاً."],
+v_nums:["These numbers are not in the facts: {list}.","هذه الأرقام غير موجودة في المعلومات: {list}."],
+mon:[["January","February","March","April","May","June","July","August","September","October","November","December"],["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]],
+lazyLoading:["Loading…","جارٍ التحميل…"],
+lazyErr:["Could not load. Check your connection.","تعذّر التحميل. تحقق من اتصالك."],
+retry:["Try again","حاول مرة أخرى"],
+loading:["Loading…","جارٍ التحميل…"],
+loadFail:["Could not load. Try again.","تعذّر التحميل. حاول مجدداً."],
+tr_offline:["Some answers need internet.","بعض الأجوبة تحتاج إنترنت."],
+ncB:["Not double-checked","لم تُراجع مرتين"],
+secTables:["Tables","جداول"],
+secPlaces:["Place guides","أدلة الأماكن"],
+secDirectory:["Directory","دليل"],
+brSearch_tables:["Search tables","ابحث في الجداول"],
+brSearch_places:["Search places","ابحث في الأماكن"],
+brSearch_directory:["Search a kind of place","ابحث عن نوع مكان"],
+relH:["Related","ذات صلة"],
+kind_table:["Table","جدول"],
+kind_place:["Place guide","دليل مكان"],
+kind_directory:["Directory","دليل"],
+kind_service:["Service","خدمة"],
+kind_law:["Law","قانون"],
+kind_freezone:["Free zone","منطقة حرة"],
+dirKinds:["Pick one","اختر"],
+dirCount:["{n}","{n}"],
+dirShown:["{n} of {m}","{n} من {m}"],
+dirMore:["More","المزيد"],
+dirNear:["Near me","الأقرب لي"],
+dirNearNote:["Your location stays on this page.","موقعك يبقى في هذه الصفحة."],
+dirLocErr:["No location. Allow it, or pick an emirate.","لا موقع. اسمح به أو اختر إمارة."],
+dirAll:["All emirates","كل الإمارات"],
+dirSearch:["Name or area","الاسم أو المنطقة"],
+dirKm:["{n} km","{n} كم"],
+dirCall:["Call","اتصل"],
+dirMap:["Map","الخريطة"],
+dirKindsBack:["All","الكل"],
+dirNcNote:["Not double-checked. Confirm hours and phone.","لم تُراجع مرتين. أكّد الدوام والهاتف."],
+dirNoLoc:["Places without a map pin are left out.","تُستبعد الأماكن بلا موقع على الخريطة."],
+dirNone:["No match.","لا تطابق."],
+plcWhere:["Where is…?","أين…؟"],
+plcFind:["Find a department","ابحث عن قسم"],
+plcHours:["Hours","الدوام"],
+plcContact:["Contacts","التواصل"],
+plcEntr:["Entrances","المداخل"],
+plcProc:["How to…","كيف…"],
+plcPark:["Parking","المواقف"],
+plcVisit:["Visiting","الزيارة"],
+plcApps:["Apps","التطبيقات"],
+plcTips:["Good to know","مفيد"],
+plcGaps:["Not known yet","غير معروف بعد"],
+plcAddr:["Address","العنوان"],
+plcMap:["Open in Maps","افتح في الخرائط"],
+plcAsk:["Not listed? Ask at the information desk.","غير مذكور؟ اسأل في الاستعلامات."],
+tblNotes:["Notes","ملاحظات"],
+tblFrom:["Valid from {d}","سارٍ من {d}"],
+tblFromYear:["From {d}","من {d}"],
+tblSrc:["Sources","المصادر"],
+libMore:["More","المزيد"],
+menuH:["Menu","القائمة"],
+menuA:["Menu","القائمة"],
+closeA:["Close","إغلاق"],
+backA:["Back","رجوع"],
+s_gate:["Match check","فحص التطابق"],
+tr_und_inz:["Inzain model read the question: {topic}, {n} number(s).","قرأ نموذج انزين السؤال: {topic}، {n} رقم."],
+tr_tbl:["Found a table row: “{t}”.","وُجد صف في جدول: «{t}»."],
+tr_gate_nonum:["The closest answer has no {what}. Not shown.","أقرب جواب بلا {what}. لم يُعرض."],
+tr_gate_concept:["The closest answer only partly fits. Not shown.","أقرب جواب لا يناسب إلا جزئياً. لم يُعرض."],
+tr_gate_drop:["Left out answers that did not fit: {n}.","استُبعدت أجوبة لا تناسب: {n}."],
+fig_money:["amount (fine, fee or price)","مبلغ (غرامة أو رسم أو سعر)"],
+fig_time:["number of days or time","عدد الأيام أو المدة"],
+fig_points:["number of points","عدد النقاط"],
+gate_nonum:["Our closest answer does not give the {what} you asked for, so it is not shown.","أقرب جواب لدينا لا يذكر ما سألت عنه: {what}، لذلك لا نعرضه."],
+gate_concept:["Our closest answer only partly fits your question, so it is not shown.","أقرب جواب لدينا لا يناسب سؤالك إلا جزئياً، لذلك لا نعرضه."],
+liveH:["Look it up live","ابحث مباشرة"],
+liveP:["Opens the official u.ae search with your key words. Check the date on the page.","يفتح بحث البوابة الرسمية u.ae بكلماتك. تحقق من تاريخ الصفحة."],
+liveGo:["Search the official site","ابحث في الموقع الرسمي"],
+s_live:["Live lookup","بحث مباشر"],
+tblAnsH:["From an official table","من جدول رسمي"],
+tblFine:["Fine {v}","الغرامة {v}"],
+tblPoints:["{v} black points","{v} نقطة سوداء"],
+tblImpound:["{v} days impound","حجز {v} يوماً"],
+tblFor:["For {v} {what}","عند {v} {what}"],
+tblBelow:["For {v} {what}: this table starts at {from} and lists nothing below that.","عند {v} {what}: يبدأ الجدول من {from} ولا يذكر شيئاً أقل منه."],
+tblRowsNote:["Closest rows in the table. Open it to see every row.","أقرب الصفوف في الجدول. افتحه لرؤية كل الصفوف."],
+tblAllNote:["The first rows of the table. Open it to see every row and the notes.","أول صفوف الجدول. افتحه لرؤية كل الصفوف والملاحظات."],
+ansClosest:["Closest answer we have","أقرب جواب لدينا"],
+notMeanH:["Not what you meant?","ليس هذا ما تقصده؟"],
+partsH:["Your question has several parts","سؤالك فيه عدة أجزاء"],
+partsNone:["No verified answer yet","لا جواب موثّق بعد"],
+partsFull:["Full answer","الجواب كاملاً"],
+partsMore:["Parts left: {n}. Ask them one at a time.","أجزاء متبقية: {n}. اسألها واحداً واحداً."],
+partsLawyer:["A case with several disputes needs a lawyer.","القضية التي فيها عدة نزاعات تحتاج إلى محامٍ."],
+tr_parts:["Several issues in one question. Answered in parts.","عدة مسائل في سؤال واحد. الجواب على أجزاء."],
+tr_swap:["You chose another answer: {q}","اخترت جواباً آخر: {q}"],
+tblCheck:["Partly checked. Confirm with {auth} before relying on it.","روجع جزئياً. تأكد من {auth} قبل الاعتماد عليه."],
+tblNext:["What happens next","ماذا يحدث بعد ذلك"],
+tblOpen:["Open the full table","افتح الجدول كاملاً"],
+plcSum:["About","نبذة"],
+plcFacts:["Quick facts","معلومات سريعة"],
+plcAskH:["Ask about this place","اسأل عن هذا المكان"],
+plcAskP:["Answers come only from this place’s own guide.","الجواب من دليل هذا المكان وحده."],
+plcAskPh:["e.g. where do I pay? where is the pharmacy?","مثال: أين أدفع؟ أين الصيدلية؟"],
+plcAskGo:["Ask","اسأل"],
+plcAskNone:["This guide does not say. Ask at the information desk.","الدليل لا يذكر ذلك. اسأل في الاستعلامات."],
+plcAskFrom:["From this place’s guide. Not listed? Ask at the information desk.","من دليل هذا المكان. غير مذكور؟ اسأل في الاستعلامات."],
+dirArea:["Area","المنطقة"],
+dirAreaAll:["All areas","كل المناطق"],
+canH:["What Inzain can and can’t do","ما يستطيعه انزين وما لا يستطيعه"],
+canYesH:["Inzain can","يستطيع انزين"],
+canNoH:["Inzain can’t","لا يستطيع انزين"],
+can1:["Answer questions about UAE rules, in Arabic or English, with the official source and date.","الإجابة عن أسئلة القواعد في الإمارات، بالعربية أو الإنجليزية، مع المصدر الرسمي والتاريخ."],
+can2:["Find the fine, fee or number of days in official tables, from your own numbers.","إيجاد الغرامة أو الرسم أو عدد الأيام في جداول رسمية، من أرقامك أنت."],
+can3:["Show the steps, documents and the office that handles it, by emirate.","عرض الخطوات والمستندات والجهة المسؤولة بحسب الإمارة."],
+can4:["Guide you inside places: where a department is, hours, parking, procedures.","إرشادك داخل الأماكن: موقع القسم والدوام والمواقف والإجراءات."],
+can5:["Show UAE do’s and don’ts, and keep law and custom apart.","عرض ما يجوز وما لا يجوز في الإمارات، مع الفصل بين القانون والعُرف."],
+can6:["Say plainly when it does not know, and point you to the right office.","قول ذلك بوضوح حين لا يعرف، وإحالتك إلى الجهة المناسبة."],
+cant1:["Give legal advice or decide your case. For that, talk to a person.","تقديم استشارة قانونية أو الحكم في قضيتك. لذلك تحدّث مع شخص."],
+cant2:["Replace the office. Only the authority can confirm your file, fine or status.","أن يحلّ محل الجهة. الجهة وحدها تؤكد ملفك أو مخالفتك أو وضعك."],
+cant3:["See or change your own visa, fines or Emirates ID. It never logs in for you.","الاطلاع على تأشيرتك أو مخالفاتك أو هويتك أو تعديلها. لا يسجّل دخولك أبداً."],
+cant4:["Pay, book or submit a form for you.","الدفع أو الحجز أو تقديم نموذج عنك."],
+cant5:["Know a change before the library is updated. Check the date on every answer.","معرفة تغيير قبل تحديث المكتبة. راجع التاريخ على كل جواب."],
+cant6:["Promise an answer to every question. When it has none, it says so.","أن يَعِد بجواب لكل سؤال. حين لا يجد جواباً يقول ذلك."],
+secDos:["Do’s and don’ts","ما يجوز وما لا يجوز"],
+dosH:["UAE do’s and don’ts","ما يجوز وما لا يجوز في الإمارات"],
+dosP:["Each item shows its source, and the law if there is one.","لكل بند مصدره، والقانون إن وُجد."],
+dosDo:["Do","افعل"],
+dosDont:["Don’t","لا تفعل"],
+dosRule:["Know the rule","اعرف القاعدة"],
+dosLaw:["Law","القانون"],
+dosC_public:["Public behaviour","السلوك العام"],
+dosC_dress:["Dress and photography","اللباس والتصوير"],
+dosC_drone:["Drones","الطائرات المسيّرة"],
+dosC_alcohol:["Alcohol, smoking and vaping","الكحول والتدخين والفيب"],
+dosC_ramadan:["Ramadan","رمضان"],
+dosC_driving:["Driving","القيادة"],
+tagline:["Get a short answer and its official source, in Arabic or English.","احصل على جواب مختصر ومصدره الرسمي، بالعربية أو الإنجليزية."]});
 let LANG='en';
 function t(k,v){let s=I18N[LANG]&&I18N[LANG][k];if(s==null)s=I18N.en[k];if(s==null)return k;if(v&&isStr(s))s=s.replace(/\{(\w+)\}/g,(m,x)=>v[x]!=null?String(resolveVar(v[x])):m);return s}
 const T=(k,v)=>esc(t(k,v));
@@ -1932,6 +1423,39 @@ caveats:p.c?bi(p.c):null,authority:isStr(p.au)?p.au:'',law:Array.isArray(p.l)&&s
 sources:ar(p.so).map(x=>({title:s(x[0]),publisher:s(x[1]),url:safeUrl(s(x[2])),official:x[3]!==0})),confidence:p.v===1?'verified':'partial',
 changed:Array.isArray(p.ch)&&/^\d{4}-\d{2}$/.test(String(p.ch[0]))?{date:p.ch[0],...bi(p.ch.slice(1)),src:n(p.ch[3])}:null,handoff:isStr(p.h)?p.h:null,calc:p.cl&&['deadline','per-day'].includes(p.cl.kind)?p.cl:null,
 unchecked:p.nc===1,disagree:Array.isArray(p.dg)&&(isStr(p.dg[0])||isStr(p.dg[1]))?{...bi(p.dg),src:arr(p.dg[2]).filter(Number.isInteger)}:null}}
+function validateEntry(e,ctx){ctx=ctx||{};const errors=[],warnings=[],E=(k,v)=>errors.push(v?{k,v}:{k}),W=(k,v)=>warnings.push(v?{k,v}:{k});
+if(!e||typeof e!=='object'||Array.isArray(e))return {errors:[{k:'v_obj'}],warnings};
+if(!isStr(e.id)||!KEBAB.test(e.id))E('v_id');else if(ctx.isNew&&hasOwn(BY_ID,e.id))E('v_idTaken');
+if(!isStr(e.topic)||!KEBAB.test(e.topic))E('v_topic');else if(isStr(e.id)&&KEBAB.test(e.id)&&!e.id.startsWith(e.topic+'-'))W('v_idTopic',{t:e.topic});
+if(!hasBi(e.q))E('v_q');if(!hasBi(e.a))E('v_a');else if(e.a.en.length>450)W('v_aLong');
+const src=arr(e.sources);if(!src.length)E('v_sources');
+src.forEach((s,i)=>{if(!s||!isStr(s.title)||!s.title.trim()||!isStr(s.publisher)||!s.publisher.trim()||!safeUrl(s.url))E('v_src',{n:i+1})});
+arr(e.steps).forEach((s,i)=>{if(!hasBi(s))E('v_step',{n:i+1})});
+arr(e.docs).forEach((s,i)=>{if(!hasBi(s))E('v_doc',{n:i+1})});
+const facts=arr(e.facts);if(!facts.length)E('v_facts');
+facts.forEach((f,i)=>{if(!hasBi(f))E('v_fact',{n:i+1});if(!f||!Number.isInteger(f.src)||f.src<0||f.src>=src.length)E('v_factSrc',{n:i+1})});
+for(const [k,ok] of [['emirates',['all',...EMIRATES]],['who',['any',...STATUSES]],['sector',['any',...SECTORS.slice(0,4)]]]){const v=e[k];if(!Array.isArray(v)||!v.length||!v.every(x=>ok.includes(x)))E('v_list',{f:{k:'ed_'+k}})}
+if(!isStr(e.authority)||!e.authority||(Object.keys(AUTH).length&&!hasOwn(AUTH,e.authority)))E('v_auth');
+if(!['verified','partial'].includes(e.confidence))E('v_conf');
+if(!validISO(e.checked))E('v_checked');
+const ch=e.changed;if(ch!=null&&!(ch&&/^\d{4}-(0[1-9]|1[0-2])$/.test(String(ch.date||''))&&hasBi(ch)&&Number.isInteger(ch.src)&&ch.src>=0&&ch.src<src.length))E('v_changed');
+if(e.disagree!=null&&!hasBi(e.disagree))E('v_disagree');
+arr(e.depends).forEach((d,i)=>{if(!hasBi(d))E('v_dep',{n:i+1})});
+if(e.caveats!=null&&!hasBi(e.caveats))E('v_cav');
+if(e.law!=null&&!(e.law&&isStr(e.law.name)&&e.law.name.trim()))E('v_law');
+if(e.ask!=null&&!(Array.isArray(e.ask)&&e.ask.every(isStr)))E('v_ask');
+const two=o=>o&&typeof o==='object'?[o.en,o.ar].filter(isStr).join(' '):'',fn=new Set(numsIn(facts.map(two).join(' ')));
+const loose=[...new Set(numsIn([e.a,...arr(e.steps),e.caveats].map(two).join(' ')))].filter(x=>!fn.has(x));if(loose.length)W('v_nums',{list:loose.join(', ')});
+return {errors,warnings}}
+function loadBreadth(d){d=d||{};const sa=x=>arr(x).filter(isStr),bo=x=>Array.isArray(x)&&(isStr(x[0])||isStr(x[1]))?bi(x):null,ok=x=>x&&isStr(x.i)&&KEBAB.test(x.i)&&Array.isArray(x.n)&&safeUrl(x.u);
+const base=x=>({id:x.i,name:bi(x.n),url:safeUrl(x.u),keywords:sa(x.k),sample:x.x===1,checked:validISO(x.ck)||''});
+BR={services:arr(d.services).filter(ok).map(x=>({...base(x),what:bo(x.w),authority:isStr(x.au)?x.au:'',emirates:sa(x.m).length?sa(x.m):['all'],who:sa(x.o).length?sa(x.o):['any'],topic:isStr(x.t)?x.t:'',channels:arr(x.c).map(bo).filter(Boolean),fee:bo(x.f)})),
+laws:arr(d.laws).filter(ok).map(x=>{const lv=isStr(x.lv)?x.lv:'';return {...base(x),number:isStr(x.no)?x.no:'',level:lv,emirates:EMIRATES.includes(lv)?[lv]:['all'],topic:sa(x.t),summary:bo(x.s),status:LAW_STATUS.includes(x.st)?x.st:'in-force',replacedBy:isStr(x.rb)?x.rb:''}}),
+freezones:arr(d.freezones).filter(x=>ok(x)&&EMIRATES.includes(x.em)).map(x=>({...base(x),emirate:x.em,emirates:[x.em],focus:bo(x.fo),licences:bo(x.li),notes:bo(x.nt)}))};
+for(const k of Object.keys(BR)){const seen=new Set();BR[k]=BR[k].filter(x=>!seen.has(x.id)&&seen.add(x.id));BR_BY[k]={};for(const x of BR[k])BR_BY[k][x.id]=x}
+BR_IDX={services:buildIndex(BR.services,svcFields),laws:buildIndex(BR.laws,lawFields),freezones:buildIndex(BR.freezones,fzFields)};
+for(const k of ['services','laws'])prepPhrases(k);
+return BR.services.length+BR.laws.length+BR.freezones.length}
 let BASE={entries:[],topics:[]};
 function loadKB(text){let d=null;try{d=JSON.parse(text)}catch(e){d=null}if(!d||typeof d!=='object')d={};
 LAZY=null;DATA_CACHE.clear();BREADTH_P=null;
@@ -1953,6 +1477,17 @@ KB.journeys=KB.journeys.filter(j=>j&&isStr(j.id)).map(j=>({id:j.id,title:bi(j.ti
 KB.evalset=KB.evalset.filter(x=>x&&isStr(x.q)&&Array.isArray(x.expect));
 KB.chips=KB.chips.filter(c=>c&&(isStr(c.en)||isStr(c.ar))).map(c=>({...bi(c),gap:c.gap===true}));
 IDX=buildEntries(ENTRIES);BASE={entries:ENTRIES.slice(),topics:TOPICS.map(x=>({...x}))};loadBreadth(ix?{}:d);if(ix)buildOther();return ENTRIES.length}
+function placeChunks(p){const out=[],bl=x=>Array.isArray(x)?{en:x.map(y=>bl(y).en).join(' ').trim(),ar:x.map(y=>bl(y).ar).join(' ').trim()}:isStr(x)?{en:x,ar:x}:x&&typeof x==='object'?{en:isStr(x.en)?x.en:'',ar:isStr(x.ar)?x.ar:''}:{en:'',ar:''};
+const add=(k,title,body)=>{const ti=bl(title),bo=bl(body);if(ti.en||ti.ar||bo.en||bo.ar)out.push({k,ti,bo})};
+for(const d of arr(p.directory))if(d&&d.dept)add('plcWhere',d.dept,[d.where,d.notes]);
+for(const x of arr(p.procedures))if(x&&x.title)add('plcProc',x.title,arr(x.steps));
+for(const x of arr(p.hours))if(x&&x.what)add('plcHours',x.what,x.when);
+for(const x of arr(p.contact))if(x&&x.what)add('plcContact',x.what,[x.phone||'']);
+for(const x of arr(p.entrances))if(x&&x.name)add('plcEntr',x.name,[x.for,x.where]);
+for(const x of arr(p.apps))if(x&&x.name)add('plcApps',x.name,x.for);
+arr(p.tips).forEach(x=>add('plcTips',x,''));
+if(p.parking)add('plcPark',{en:'Parking',ar:'المواقف'},p.parking);if(p.visiting)add('plcVisit',{en:'Visiting',ar:'الزيارة'},p.visiting);if(p.address)add('plcAddr',{en:'Address',ar:'العنوان'},p.address);if(p.summary)add('plcSum',p.name,p.summary);
+return out}
 function setEntries(list){ENTRIES=list.slice();BY_ID={};for(const e of ENTRIES)BY_ID[e.id]=e;
 const tps=BASE.topics.map(x=>({...x,count:0}));for(const e of ENTRIES){let x=tps.find(z=>z.key===e.topic);if(!x){x={key:e.topic,title:{en:e.topic,ar:e.topic},checked:'',count:0};tps.push(x)}x.count++}
 TOPICS=tps.filter(x=>x.count>0);IDX=buildEntries(ENTRIES);return ENTRIES.length}
@@ -2050,15 +1585,9 @@ return `<div class="card"><label for="otQ" class="sr">${T('brSearch_'+sec)}</lab
 function otherPost(sec){if(sec==='directory'){renderDirList();return}if(sec==='tables'&&OTV.open)return;if(sec==='places'&&OTV.plc){renderPlcDir();return}renderOtList()}
 async function openTable(id){OTV.open=id;OTV.plc='';OTV.state='load';OTV.data=null;LIB.sec='tables';LIB.open='';renderLibrary();showTab('library');
 try{OTV.data=await fetchData('tables.json');OTV.state='ok'}catch(e){OTV.state='err'}if(OTV.open===id){renderLibrary();focusEl($('otH'))}}
+function openEntry(id){if(!entryById(id))return;id=canon(id);if(LAZY&&BY_ID[id])LAZY.failed.delete(BY_ID[id].topic);LIB.open=id;LIB.sec='answers';OTV.open='';OTV.plc='';renderLibrary();showTab('library');if(LAZY&&BY_ID[id]&&BY_ID[id]._stub){ensureBreadth().catch(()=>{});hydrate([id]).then(()=>{if(LIB.open===id){renderLibrary();focusEl($('libEntryH'))}});return}focusEl($('libEntryH'))}
 function cellText(c,r){const v=r&&r[c.key];if(v==null||v==='')return '—';if(typeof v==='object')return BL(v);if((c.key==='check'||c.key==='verified')&&(v==='verified'||v==='partial'))return v==='verified'?t('verified'):t('stPartial');return typeof v==='number'&&Number.isInteger(v)&&Math.abs(v)>=10000?v.toLocaleString('en-US'):String(v)}
 function srcLinks(list){const l=arr(list).filter(x=>x&&x.url);return l.length?`<div class="plcsec"><h3>${T('tblSrc')}</h3><ul class="brl">${l.map(x=>`<li>${link(x.url,[x.publisher,x.title].filter(isStr).join(': ')||x.url)}</li>`).join('')}</ul></div>`:''}
-function tableViewHTML(){const back=`<div class="actions"><button type="button" class="btn ghost sm" data-otback>${T('back')}</button></div>`;
-if(OTV.state==='load')return back+loadingHTML();
-const tb=OTV.state==='ok'?arr(OTV.data&&OTV.data.tables).find(x=>x&&x.id===OTV.open):null;if(!tb)return back+`<p class="warn">${T('loadFail')}</p>`;
-const cols=arr(tb.columns).filter(c=>c&&isStr(c.key)),rows=arr(tb.rows);
-return back+`<article class="card plan"><h2 dir="auto" tabindex="-1" id="otH">${esc(BL(tb.title))}</h2><div class="badges">${tblOk(tb)?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
-<div class="tblwrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th scope="col" dir="auto">${esc(BL(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td dir="auto">${esc(cellText(c,r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-${tb.notes&&(tb.notes.en||tb.notes.ar)?`<div class="plcsec"><h3>${T('tblNotes')}</h3><p dir="auto">${esc(BL(tb.notes))}</p></div>`:''}${srcLinks(tb.sources)}<p class="legal">${T('legalNote')}</p></article>`}
 async function openPlace(id){if(!KEBAB.test(String(id)))return;OTV.plc=id;OTV.open='';OTV.pq='';OTV.askq='';OTV.state='load';OTV.data=null;LIB.sec='places';LIB.open='';renderLibrary();showTab('library');
 try{OTV.data=await fetchData('places/'+id+'.json');OTV.state='ok'}catch(e){OTV.state='err'}if(OTV.plc===id){renderLibrary();focusEl($('plcH'))}}
 function plcDirItems(p){const q=norm(OTV.pq||'').trim(),ws=q?q.split(/\s+/):[];const l=arr(p.directory).filter(d=>d&&d.dept).filter(d=>{if(!ws.length)return true;const h=norm(both(d.dept)+' '+both(d.where)+' '+both(d.notes));return ws.every(w=>h.includes(w))});
@@ -2083,6 +1612,10 @@ m+=sec('plcTips',li(arr(p.tips).filter(x=>x&&(x.en||x.ar)),x=>`<li dir="auto">${
 m+=sec('plcGaps',p.gaps&&(p.gaps.en||p.gaps.ar)?`<p dir="auto">${esc(BL(p.gaps))}</p>`:'');
 if(m)h+=`<details class="more"><summary>${T('moreH')}</summary><div class="plan">${m}</div></details>`;
 return back+h+srcLinks(arr(p.sources).map(x=>({...x,publisher:x&&x.publisher,title:x&&x.title})))+`<p class="legal">${T('legalNote')}</p></article>`}
+function plcFactsHTML(p){const f=[],first=(o,n)=>clip(firstSentence(BL(o)),n||150);if(p.address)f.push(['plcAddr',first(p.address)]);
+const hs=arr(p.hours).filter(x=>x&&x.what&&x.when).slice(0,2);for(const x of hs)f.push(['plcHours',BL(x.what)+': '+BL(x.when)]);
+const ph=arr(p.contact).find(x=>x&&x.phone);if(ph)f.push(['plcContact',BL(ph.what)+' '+ph.phone]);if(p.parking)f.push(['plcPark',first(p.parking)]);
+return f.length?`<div class="plcsec"><h3>${T('plcFacts')}</h3><ul class="brl">${f.map(([k,v])=>`<li><b>${T(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul></div>`:''}
 async function openDirectory(kind,opt){if(!KEBAB.test(String(kind)))return;DIRV={...newDirv(),kind,state:'load'};LIB.sec='directory';LIB.open='';renderLibrary();showTab('library');
 try{const D=await fetchData('directory/'+kind+'.json'),by={};for(const x of arr(D&&D.items))by[x.e]=(by[x.e]||0)+1;if(DIRV.kind===kind){DIRV.data=D;DIRV.by=by;DIRV.state='ok'}}catch(e){if(DIRV.kind===kind)DIRV.state='err'}if(DIRV.kind===kind){renderLibrary();focusEl($('dirH'))}}
 function dirHTML(){if(!DIRV.kind){const q=DIRV.q||'',ks=OTHER.directory.slice().sort((a,b)=>b.n-a.n);
@@ -2106,8 +1639,6 @@ function renderDirList(){const el=$('dirList');if(!el||DIRV.state!=='ok')return;
 el.innerHTML=l.slice(0,DIRV.more).map(x=>dirItemHTML(x,D)).join('')||`<li class="tip">${T('dirNone')}</li>`;if(l.length>DIRV.more)el.insertAdjacentHTML('beforeend',`<li><button type="button" class="btn ghost sm" data-dirmore>${T('dirMore')}</button></li>`);
 const c=$('dirCount');if(c)c.textContent=t('dirShown',{n:Math.min(l.length,DIRV.more),m:l.length})+(DIRV.near?' · '+t('dirNoLoc'):'')}
 function plcAskGo(){const i=$('plcAskQ'),o=$('plcAskOut');if(!i||!o||!OTV.plc||OTV.state!=='ok'||!OTV.data)return;OTV.askq=i.value.trim();o.innerHTML=OTV.askq?plcAskHTML(OTV.data,OTV.askq):''}
-function dirNear(){if(!(typeof navigator!=='undefined'&&navigator.geolocation)){toast(t('dirLocErr'));return}
-navigator.geolocation.getCurrentPosition(p=>{DIRV.near={lat:p.coords.latitude,lng:p.coords.longitude};DIRV.more=60;renderDirList()},()=>toast(t('dirLocErr')),{timeout:12000,maximumAge:300000})}
 function openOther(v){const [ty,...r]=String(v).split(':'),id=r.join(':');if(ty==='table')openTable(id);else if(ty==='place')openPlace(id);else if(ty==='directory'&&hasOwn(OTHER_BY,id))openDirectory(OTHER_BY[id].kind)}
 function relHTML(R){const l=arr(R&&R.rel);if(!l.length)return '';return `<h3>${T('relH')}</h3><ul class="brl">${l.map(o=>`<li class="bri"><button type="button" class="eitem" data-other="${esc(o.type)}:${esc(o.id)}"><b dir="auto">${esc(L(o.name))}</b><span class="badges"><span class="pill">${T('kind_'+o.type)}</span>${ncPill(o.unchecked)}</span></button></li>`).join('')}</ul>`}
 
@@ -2116,17 +1647,6 @@ const BR_MIN=1.2,BR_COV=.45,BR_OOV=.4,BR_REL=.6,KEBAB=/^[a-z0-9]+(?:-[a-z0-9]+)*
 const svcFields=s=>[[both(s.name),3],...s.keywords.map(k=>[k,2.5]),[both(s.what),1],[s.authority+' \n '+both((AUTH[s.authority]||{}).name),.5]];
 const lawFields=l=>[[both(l.name),3],[l.number,2.5],...l.keywords.map(k=>[k,2.5]),[both(l.summary),1]];
 const fzFields=f=>[[both(f.name),3],...f.keywords.map(k=>[k,2.5]),[both(f.focus),1.5],[both(f.licences),1],[both(f.notes),.5]];
-function loadBreadth(d){d=d||{};const sa=x=>arr(x).filter(isStr),bo=x=>Array.isArray(x)&&(isStr(x[0])||isStr(x[1]))?bi(x):null,ok=x=>x&&isStr(x.i)&&KEBAB.test(x.i)&&Array.isArray(x.n)&&safeUrl(x.u);
-const base=x=>({id:x.i,name:bi(x.n),url:safeUrl(x.u),keywords:sa(x.k),sample:x.x===1,checked:validISO(x.ck)||''});
-BR={services:arr(d.services).filter(ok).map(x=>({...base(x),what:bo(x.w),authority:isStr(x.au)?x.au:'',emirates:sa(x.m).length?sa(x.m):['all'],who:sa(x.o).length?sa(x.o):['any'],topic:isStr(x.t)?x.t:'',channels:arr(x.c).map(bo).filter(Boolean),fee:bo(x.f)})),
-laws:arr(d.laws).filter(ok).map(x=>{const lv=isStr(x.lv)?x.lv:'';return {...base(x),number:isStr(x.no)?x.no:'',level:lv,emirates:EMIRATES.includes(lv)?[lv]:['all'],topic:sa(x.t),summary:bo(x.s),status:LAW_STATUS.includes(x.st)?x.st:'in-force',replacedBy:isStr(x.rb)?x.rb:''}}),
-freezones:arr(d.freezones).filter(x=>ok(x)&&EMIRATES.includes(x.em)).map(x=>({...base(x),emirate:x.em,emirates:[x.em],focus:bo(x.fo),licences:bo(x.li),notes:bo(x.nt)}))};
-for(const k of Object.keys(BR)){const seen=new Set();BR[k]=BR[k].filter(x=>!seen.has(x.id)&&seen.add(x.id));BR_BY[k]={};for(const x of BR[k])BR_BY[k][x.id]=x}
-BR_IDX={services:buildIndex(BR.services,svcFields),laws:buildIndex(BR.laws,lawFields),freezones:buildIndex(BR.freezones,fzFields)};
-for(const k of ['services','laws'])prepPhrases(k);
-return BR.services.length+BR.laws.length+BR.freezones.length}
-function prepPhrases(kind){const I=BR_IDX[kind],idf=t=>{const n=I.df.get(t)||0;return Math.log(1+(I.N-n+.5)/(n+.5))};
-for(const x of BR[kind]){x.phr=[];for(const ph of [x.name.en,x.name.ar,...x.keywords]){const ts=[...new Set(terms(ph))].filter(t=>!EMI_KEYS.has(t)&&!/^\d/.test(t));if(ts.length<2)continue;const w=ts.map(idf);x.phr.push({ts,w,tot:w.reduce((a,b)=>a+b,0)})}}}
 function phraseCov(x,bag){let best=0;for(const p of arr(x&&x.phr)){let a=0;p.ts.forEach((t,i)=>{if(bag.has(t))a+=p.w[i]});if(p.tot&&a/p.tot>best)best=a/p.tot}return best}
 function breadthSearch(kind,text,opt){opt=opt||{};const I=BR_IDX[kind];if(!I||!I.N)return [];const em=EMIRATES.includes(opt.emirate)?opt.emirate:'';
 const res=searchIdx(I,text,{topic:opt.topic,oov:BR_OOV});return em?res.filter(r=>{const x=BR_BY[kind][r.id];return x&&(x.emirates.includes('all')||x.emirates.includes(em))}):res}
@@ -2157,30 +1677,6 @@ if(validISO(e.checked))b.push({c:'',k:'checkedB',d:e.checked});
 return b}
 
 const hasBi=o=>!!(o&&typeof o==='object'&&isStr(o.en)&&o.en.trim()&&isStr(o.ar)&&o.ar.trim());
-function validateEntry(e,ctx){ctx=ctx||{};const errors=[],warnings=[],E=(k,v)=>errors.push(v?{k,v}:{k}),W=(k,v)=>warnings.push(v?{k,v}:{k});
-if(!e||typeof e!=='object'||Array.isArray(e))return {errors:[{k:'v_obj'}],warnings};
-if(!isStr(e.id)||!KEBAB.test(e.id))E('v_id');else if(ctx.isNew&&hasOwn(BY_ID,e.id))E('v_idTaken');
-if(!isStr(e.topic)||!KEBAB.test(e.topic))E('v_topic');else if(isStr(e.id)&&KEBAB.test(e.id)&&!e.id.startsWith(e.topic+'-'))W('v_idTopic',{t:e.topic});
-if(!hasBi(e.q))E('v_q');if(!hasBi(e.a))E('v_a');else if(e.a.en.length>450)W('v_aLong');
-const src=arr(e.sources);if(!src.length)E('v_sources');
-src.forEach((s,i)=>{if(!s||!isStr(s.title)||!s.title.trim()||!isStr(s.publisher)||!s.publisher.trim()||!safeUrl(s.url))E('v_src',{n:i+1})});
-arr(e.steps).forEach((s,i)=>{if(!hasBi(s))E('v_step',{n:i+1})});
-arr(e.docs).forEach((s,i)=>{if(!hasBi(s))E('v_doc',{n:i+1})});
-const facts=arr(e.facts);if(!facts.length)E('v_facts');
-facts.forEach((f,i)=>{if(!hasBi(f))E('v_fact',{n:i+1});if(!f||!Number.isInteger(f.src)||f.src<0||f.src>=src.length)E('v_factSrc',{n:i+1})});
-for(const [k,ok] of [['emirates',['all',...EMIRATES]],['who',['any',...STATUSES]],['sector',['any',...SECTORS.slice(0,4)]]]){const v=e[k];if(!Array.isArray(v)||!v.length||!v.every(x=>ok.includes(x)))E('v_list',{f:{k:'ed_'+k}})}
-if(!isStr(e.authority)||!e.authority||(Object.keys(AUTH).length&&!hasOwn(AUTH,e.authority)))E('v_auth');
-if(!['verified','partial'].includes(e.confidence))E('v_conf');
-if(!validISO(e.checked))E('v_checked');
-const ch=e.changed;if(ch!=null&&!(ch&&/^\d{4}-(0[1-9]|1[0-2])$/.test(String(ch.date||''))&&hasBi(ch)&&Number.isInteger(ch.src)&&ch.src>=0&&ch.src<src.length))E('v_changed');
-if(e.disagree!=null&&!hasBi(e.disagree))E('v_disagree');
-arr(e.depends).forEach((d,i)=>{if(!hasBi(d))E('v_dep',{n:i+1})});
-if(e.caveats!=null&&!hasBi(e.caveats))E('v_cav');
-if(e.law!=null&&!(e.law&&isStr(e.law.name)&&e.law.name.trim()))E('v_law');
-if(e.ask!=null&&!(Array.isArray(e.ask)&&e.ask.every(isStr)))E('v_ask');
-const two=o=>o&&typeof o==='object'?[o.en,o.ar].filter(isStr).join(' '):'',fn=new Set(numsIn(facts.map(two).join(' ')));
-const loose=[...new Set(numsIn([e.a,...arr(e.steps),e.caveats].map(two).join(' ')))].filter(x=>!fn.has(x));if(loose.length)W('v_nums',{list:loose.join(', ')});
-return {errors,warnings}}
 
 function packPlain(e){const S=[],ix=new Map(),s=x=>{x=isStr(x)?x:'';if(!ix.has(x)){ix.set(x,S.length);S.push(x)}return ix.get(x)},B=o=>o&&typeof o==='object'?[o.en,o.ar]:['',''];
 const p={id:e.id,q:B(e.q),k:arr(e.ask).filter(isStr),a:B(e.a),w:arr(e.who),m:arr(e.emirates),s:arr(e.sector),st:arr(e.steps).map(x=>[...B(x),s(x&&x.where)]),d:arr(e.docs).map(B),
@@ -2222,17 +1718,6 @@ const EMI_AFTER_AUTH=/^\s*(?:police|municipality|municipal|courts?|government|he
 const EMI_RES=/^\s*(?:resident|residents|based|citizen|tenant|landlord|here)\b|^\s*(?:مقيم|مقيمه|ساكن|ساكنه)/;
 function emirateHint(n){let best='',at=1e9;for(const em of EMIRATES){EMI_RX[em].lastIndex=0;let m;while((m=EMI_RX[em].exec(n))){const start=m.index+m[1].length,pre=m[2]||'',end=m.index+m[0].length,before=n.slice(0,start),after=n.slice(end);
 if(EMI_AFTER_AUTH.test(after))continue;if(/[بل]/.test(pre)||EMI_LOC.test(before)||EMI_RES.test(after)){if(start<at){at=start;best=em}break}}}return best}
-function ruleHints(text){const n=' '+norm(text)+' ';const h={emirate:emirateHint(n),status:'',sector:''};
-if(/\b(?:i am|i'm|im|as|we are|we're)\s+(?:an?\s+)?(?:emirati|uae national|uae citizen|citizen|national|local)\b|\bmy (?:nationality|citizenship) is (?:emirati|uae)|(?:انا|اني|انني|نحن|بصفتي|كوني|كمواطن|كمواطنه|كاماراتي|كاماراتيه)\s*(?:ال)?(?:مواطن|مواطنه|اماراتي|اماراتيه|من مواطني)/.test(n))h.status='emirati';
-else if(/\b(?:i am|i'm|im) (?:a |on a )?(?:visitor|tourist)|\bmy (?:visit|tourist) visa|\bon a (?:visit|tourist) visa|\bon (?:a )?visit\b|\bvisiting (?:dubai|the uae|abu dhabi)|انا (?:زاير|سايح)|زيارتي|(?:انا|جيت|دخلت) (?:علي |ب)(?:تاشيره|فيزا) (?:ال)?زياره|فيزتي السياحيه|تاشيرتي السياحيه|فيزا الزياره حقتي/.test(n))h.status='visitor';
-else if(/\bmy (?:own )?(?:trade|business|commercial) licen[cs]e|\bi (?:have|hold|own|run) an? (?:trade |business |commercial )?(?:licen[cs]e|business|shop|company|startup|establishment)\b|business owner|\bmy (?:own )?(?:business|shop|startup|establishment)\b|my company(?:'?s)? (?:licen|registration|vat|tax)|(?:عندي|لدي|املك|امتلك) (?:ال)?(?:رخصه تجاريه|شركه|محل|مشروع|موسسه)|رخصتي التجاريه|صاحب (?:شركه|موسسه|مشروع)|موسستي/.test(n))h.status='business';
-else if(/\b(?:i am|i'm|im|as|we are|we're)\s+(?:an?\s+)?(?:\w+\s+)?(?:resident|expat|expatriate)s?\b|\b(?:resident|expat|expatriate)s? here\b|\b[a-z]{2,4} resident\b|(?:انا|اني|انني|نحن|بصفتي|كوني)\s*(?:ال)?(?:مقيم|مقيمه|وافد|وافده)|(?:مقيم|مقيمه|وافد) (?:في|هنا|ب)/.test(n))h.status='resident';
-if(/\bmaids?\b|housemaid|nanny|domestic (?:worker|helper)|خادمه|خدامه|شغاله|عامله منزليه|عامل منزلي|العماله المنزليه|مربيه|دريول/.test(n))h.sector='domestic';
-else if(/free ?zone|\bdmcc\b|\bjafza\b|\bdifc\b|\badgm\b|\brakez\b|منطقه حره|المنطقه الحره|فري زون/.test(n))h.sector='free-zone';
-else if(/\b(?:government|public sector|federal) (?:job|employee|sector|entity|work)|\bwork (?:for|in) (?:the |a )?government|حكومي|القطاع الحكومي|جهه حكوميه/.test(n))h.sector='government';
-else if(/private (?:company|sector|job)|القطاع الخاص|شركه خاصه/.test(n))h.sector='private';
-else if(/not working|unemployed|\bno job\b|عاطل|بدون عمل|ما اشتغل|بلا عمل/.test(n))h.sector='none';
-return h}
 
 const emList=list=>({list:list.map(x=>({k:keyName('em',x)}))});
 function routeOf(e,sit){sit=sit||{};const base=e.authority,A=AUTH[base];let id=base,over=false;const em=EMIRATES.includes(sit.emirate)?sit.emirate:'';
@@ -2311,10 +1796,6 @@ let list=rows.map(a=>line(a,80)).join('\n');if(head.length+list.length>11800)lis
 function vPick(o,cands){if(!o||typeof o!=='object')throw {code:'invalid_json'};const ok=new Set(cands.map(c=>c.id));const ids=[];let dropped=0;
 for(const x of arr(o.ids||o.entries)){if(isStr(x)&&ok.has(x)){if(!ids.includes(x))ids.push(x)}else dropped++}return {ids:ids.slice(0,3),dropped}}
 function vRoute(o){if(!o||typeof o!=='object')throw {code:'invalid_json'};const a=isStr(o.authority)?o.authority.trim():'';return hasOwn(AUTH,a)?a:''}
-function vDraft(o,e,authId){if(!o||typeof o!=='object')throw {code:'invalid_json'};const A=AUTH[authId]||{};
-const allowed=numSetOf([e]);for(const n of numsIn([A.phone,A.whatsapp].join(' ')))allowed.add(n);const backing=backingOf([e]);for(const k of linksIn(String(A.web||'')))backing.add(k);if(isStr(A.web)&&A.web){const k=urlKey(A.web);if(k)backing.add(k)}let removed=0;
-const clean=s=>{const nc=numberCheck(String(s||'').slice(0,2000),allowed);removed+=nc.removed;return splitSentences(nc.text).filter(x=>{if(unbackedLink(x,backing)){removed++;return false}return true}).join('').trim()};
-const r={subject:clean(o.subject).slice(0,160),body:clean(o.body),removed};if(!r.body)throw {code:'invalid_json'};return r}
 
 function planText(e,o){o=o||{};const sit=o.sit||{};const out=[t('planTitle')];
 if(o.q)out.push(t('sumQ')+' '+o.q);out.push('',L(e.q),o.answer||L(e.a));if(o.answer)out.push(t('aiDisc'));
@@ -2347,8 +1828,6 @@ const in3=got.some(id=>exp.includes(id));if(got[0]&&exp.includes(got[0]))out.h1+
 return out}
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 function getList(k){const v=store.get(k,[]);return Array.isArray(v)?v:[]}
-function addGap(g){const item={q:clip(String(g.q||''),400),topic:isStr(g.topic)?g.topic:'',emirate:EMIRATES.includes(g.emirate)?g.emirate:'',date:todayISO(),reason:['low','pick','fb','gate'].includes(g.reason)?g.reason:'low'};
-const list=getList(K.gaps);list.unshift(item);store.set(K.gaps,list.slice(0,300));sendFeedback(item.reason==='fb'?'not_helpful':'gap',{q:item.q,topic:item.topic,emirate:item.emirate,entry:g.entry});return list.length}
 
 const CFG=(()=>{try{const c=window.INZAIN_CONFIG;return c&&typeof c==='object'?c:{}}catch(e){return {}}})();
 if(CFG.edition==='government')for(const l of ['en','ar'])Object.assign(I18N[l],{foot:I18N[l].footGov,legalNote:I18N[l].legalNoteGov});
@@ -2360,9 +1839,6 @@ const AI_MS={understand:4000,pick:3000,route:3000,write:12000,draft:12000};
 const AI_OFF={};  
 const aiReady=task=>AI_ON&&!(AI_OFF[task]>Date.now());
 const withTimeout=(p,ms)=>new Promise((res,rej)=>{const tm=setTimeout(()=>res(null),ms);Promise.resolve(p).then(v=>{clearTimeout(tm);res(v)},e=>{clearTimeout(tm);rej(e)})});
-async function serverCall(path,body,ms){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),ms);
-try{const r=await fetch(API+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'omit',signal:ctl.signal});if(!r.ok)throw {code:'http'};return await r.json()}
-catch(e){throw e&&e.code?e:{code:e&&e.name==='AbortError'?'timeout':'network'}}finally{clearTimeout(tm)}}
 async function serverUnderstand(q){const r=await serverCall('/ai/understand',{question:q,lang:LANG},AI_MS.understand);if(!r||r.fallback)throw {code:'fallback'};return vInzain(r)}
 async function aiJSON(task,prompt){guardPrompt(prompt);if(!aiReady(task))throw {code:'fallback'};
 const r=await serverCall('/ai/complete',{task,prompt,max_tokens:task==='write'||task==='draft'?600:200},AI_MS[task]);
@@ -2388,7 +1864,6 @@ function closeSheets(){document.querySelectorAll('dialog.sheet[open]').forEach(d
 function stripThink(s){return String(s||'').replace(/<think>[\s\S]*?<\/think>/gi,'').trim()}
 function parseJSONText(s){s=stripThink(s);const f=s.match(/```(?:json)?\s*([\s\S]*?)```/i);if(f)s=f[1].trim();
 try{return JSON.parse(s)}catch(e){}const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a>=0&&b>a){try{return JSON.parse(s.slice(a,b+1))}catch(e){}}throw {code:'invalid_json',message:'The reply was not JSON'}}
-const deadline=(p,ms)=>new Promise((res,rej)=>{const tm=setTimeout(()=>rej({code:'timeout'}),ms);Promise.resolve(p).then(v=>{clearTimeout(tm);res(v)},e=>{clearTimeout(tm);rej(e)})});
 const PII_RX=/(?:^|\D)784[\s-]?\d{4}[\s-]?\d{7}[\s-]?\d(?!\d)|\bAE\s?\d{2}(?:[\s-]?\d){19}(?!\d)/i;
 function guardPrompt(prompt){if(PII_RX.test(String(prompt)))throw {code:'pii'};if(RUN&&RUN.noAI)throw {code:'inj'}}
 
@@ -2528,17 +2003,6 @@ const c=conceptCov(text,e);if(c.n&&c.n<=GATE_MAXN&&c.cov<GATE_COV)return {ok:fal
 if((c.n||c.oov)&&c.n+c.oov<=4&&c.covAll<GATE_TOP&&c.top&&(c.topMiss||c.n+c.oov<=3))return {ok:false,why:'concept',cov:c.cov,miss:c.miss.slice(0,4)};return {ok:true}}
 
 const kmhText=s=>' '+toWest(s).toLowerCase().replace(/km\s*\/\s*h|kmh|kph|km per hour|kilomet(?:er|re)s? per hour|كم\s*\/\s*س|كم في الساعه|كم في الساعة|كلم/g,' kmh ').replace(/\s+/g,' ')+' ';
-function speedOver(text){const s=kmhText(text);const ctx=/\b(?:speed|speeding|limit|radar|camera|kmh|exceed|over the)\b|سرع|رادار|تجاوز/.test(s+' '+norm(text));let m;
-const unit=(t,i,d)=>/^\s*(?:%|٪|percent\b|per ?cent\b|aed\b|dhs?\b|dirhams?\b|usd\b|dollars?\b|\$|thousand\b|million\b|days\b|weeks\b|months\b|years\b|(?:(?:ب|في )ال(?:ميه|مايه)|درهم|دراهم|الف|الاف|مليون)ا?(?![ء-ي])|(?:ايام|اسابيع|اشهر|شهور|سنوات|سنين|يوما|اسبوعا|شهرا)(?![ء-ي]|\sال))/.test(normAr(t.slice(i+d.length))),km=(t,x,k,v)=>unit(t,x.index+x[0].lastIndexOf(x[k]),x[k])?null:v;  
-if(ctx&&(m=/\bby\s+(\d{1,3})\b/.exec(s)))return km(s,m,1,+m[1]);
-if((m=/\b(\d{1,3})\s*(?:kmh\s*)?(?:over|above|beyond|faster than)\b/.exec(s)))return km(s,m,1,+m[1]);
-const n=normAr(s);if((m=/(?:بمقدار|بزياده|تجاوز(?:ت)?(?: السرعه)?(?: المسموحه)?(?: ب)?)\s*(\d{1,3})/.exec(n)))return km(n,m,1,+m[1]);
-if((m=/تجاوز(?:ت)?(?: السرعه)? (?:المسموحه|المحدده|القانونيه|القصوي) (ب|باكثر من|بمقدار|بزياده) ?(\d{1,3})(?!\d)/.exec(n)))return km(n,m,2,+m[2]+(m[1]==='باكثر من'?1:0));  
-if((m=/(\d{1,3})\s*(?:kmh\s*)?(?:فوق|زياده عن|اكثر من)\s*(?:ال)?(?:حد|سرعه)/.exec(n)))return km(n,m,1,+m[1]);
-const nums=(s.match(/\b\d{2,3}\b/g)||[]).map(Number).filter(x=>x>=20&&x<=300);
-if(nums.length===2&&/limit|zone|road|حد|منطقه/.test(s+' '+n)&&nums[0]!==nums[1])return [...s.matchAll(/\b\d{2,3}\b/g)].some(x=>+x[0]>=20&&+x[0]<=300&&unit(s,x.index,x[0]))?null:Math.max(...nums)-Math.min(...nums);return null}
-function moneyIn(text){const s=toWest(text),toks=[...s.matchAll(/(\d[\d,٬]*(?:\.\d+)?)\s*(k\b|thousand|الف|ألف)?(\s*(?:aed|dhs?|dirhams?|درهم))?/gi)].map(m=>({v:parseNum(m[1])*(m[2]?1000:1),cur:!!m[3]||!!m[2]})).filter(x=>Number.isFinite(x.v));
-const c=toks.find(x=>x.cur);return c?c.v:toks.length===1?toks[0].v:null}
 function parseNum(s){return Number(String(s).replace(/[,٬]/g,''))}
 function overFromModel(n){const ks=Object.keys(n).filter(k=>Number.isFinite(n[k]));let k=ks.find(x=>/(over|exceed|excess)/.test(x)&&/(kmh|km|speed|limit)/.test(x));if(k)return n[k];
 const sp=ks.find(x=>/speed|kmh/.test(x)&&!/limit/.test(x)),lm=ks.find(x=>/limit/.test(x));return sp&&lm&&n[sp]>n[lm]?n[sp]-n[lm]:null}
@@ -2585,36 +2049,13 @@ async function nextEntries(R,tb){const ids=[],take=l=>{for(const c of l)if(c.cov
 const pick=ids.slice(0,3);if(LAZY)await hydrate(pick);return pick.map(id=>BY_ID[id]).filter(e=>e&&!e._stub)}
 function rowLabel(tb,r){for(const k of ['item_en','item','band_en','band']){if(!hasOwn(r,k))continue;const v=r[k],ar=r[k.replace(/_en$/,'')+'_ar'];if(isStr(v)&&v&&!/^Item \d/.test(v))return LANG==='ar'&&isStr(ar)&&ar?ar:v;if(v&&typeof v==='object'){const x=L(v);if(x)return x}}return ''}
 function tblOk(tb){return tb.confidence==='verified'&&!(validISO(tb.valid_to)&&todayISO()>tb.valid_to)}  
-function tableAnswerHTML(R){const x=R.tbl,tb=x.table,src=arr(tb.sources).find(s=>s&&s.url),sit=R.sit||{};
-const lines=x.kind==='all'?arr(tb.rows).slice(0,6).map(r=>{const lab=rowLabel(tb,r),ln=tblLineText(tb,r);return lab&&!ln.startsWith(lab)?lab+' · '+ln:ln}):x.kind==='rows'?x.rows.map(r=>tblLineText(tb,r)):x.kind==='below'?[]:[tblLineText(tb,x.row)];
-let h=`<div class="answer tblans"><span class="who">${T('tblAnsH')}</span>${lines.map(l=>`<p class="tblline" dir="auto"><b>${esc(l)}</b></p>`).join('')}<p dir="auto">${esc(tblForText(x))}</p>
-<div class="badges">${tblOk(tb)?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
-<p class="tip">${T('tblSrc')}: ${src?link(src.url,[src.publisher,src.title].filter(isStr).join(': ')||src.url):esc(L(tb.title))}</p>${tblOk(tb)?'':`<p class="stale">${T('tblCheck',{auth:authName(tb.authority)})}</p>`}</div><p class="legal">${T('legalNote')}</p>`;
-const nx=arr(R.next);if(nx.length)h+=`<h3>${T('tblNext')}</h3>`+nx.map(e=>`<details class="more"><summary dir="auto">${esc(L(e.q))}</summary><div class="plan"><p dir="auto">${esc(firstSentence(L(e.a)))}</p>${e.facts.length?`<ul>${e.facts.slice(0,3).map(f=>`<li dir="auto">${esc(L(f))}</li>`).join('')}</ul>`:''}<div class="actions"><button type="button" class="btn ghost sm" data-open="${esc(e.id)}">${T('openPage')}</button></div></div></details>`).join('');
-const notes=tb.notes&&(tb.notes.en||tb.notes.ar)?`<h3>${T('tblNotes')}</h3><p dir="auto">${esc(BL(tb.notes))}</p>`:'';
-return h+moreHTML(`${notes}<div class="actions"><button type="button" class="btn ghost sm" data-other="table:${esc(tb.id)}">${T('tblOpen')}</button></div>`+personBox(personIds(null,sit,tb.topic)))}
 
 const PLC_GENERIC=new Set(terms('hospital hospitals centre center centres office building floor location place here there where find located go way tell show map inside hall department section clinic'));
-function placeChunks(p){const out=[],bl=x=>Array.isArray(x)?{en:x.map(y=>bl(y).en).join(' ').trim(),ar:x.map(y=>bl(y).ar).join(' ').trim()}:isStr(x)?{en:x,ar:x}:x&&typeof x==='object'?{en:isStr(x.en)?x.en:'',ar:isStr(x.ar)?x.ar:''}:{en:'',ar:''};
-const add=(k,title,body)=>{const ti=bl(title),bo=bl(body);if(ti.en||ti.ar||bo.en||bo.ar)out.push({k,ti,bo})};
-for(const d of arr(p.directory))if(d&&d.dept)add('plcWhere',d.dept,[d.where,d.notes]);
-for(const x of arr(p.procedures))if(x&&x.title)add('plcProc',x.title,arr(x.steps));
-for(const x of arr(p.hours))if(x&&x.what)add('plcHours',x.what,x.when);
-for(const x of arr(p.contact))if(x&&x.what)add('plcContact',x.what,[x.phone||'']);
-for(const x of arr(p.entrances))if(x&&x.name)add('plcEntr',x.name,[x.for,x.where]);
-for(const x of arr(p.apps))if(x&&x.name)add('plcApps',x.name,x.for);
-arr(p.tips).forEach(x=>add('plcTips',x,''));
-if(p.parking)add('plcPark',{en:'Parking',ar:'المواقف'},p.parking);if(p.visiting)add('plcVisit',{en:'Visiting',ar:'الزيارة'},p.visiting);if(p.address)add('plcAddr',{en:'Address',ar:'العنوان'},p.address);if(p.summary)add('plcSum',p.name,p.summary);
-return out}
 function placeAnswer(p,q){const qs=[...new Set(terms(q))].filter(x=>!/^\d/.test(x)&&!PLC_GENERIC.has(x));if(!qs.length||!p)return [];
 const sc=placeChunks(p).map(c=>{const ts=new Set(terms(c.ti.en+' '+c.ti.ar)),bs=new Set(terms(c.bo.en+' '+c.bo.ar));let s=0,th=0;for(const x of qs){if(ts.has(x)){s+=3;th++}else if(bs.has(x))s+=1}return {c,s,th}}).filter(x=>x.s>0&&(x.th>0||x.s>=2));
 sc.sort((a,b)=>b.s-a.s);return sc.slice(0,3).map(x=>x.c)}
 function plcAskHTML(p,q){const l=placeAnswer(p,q);if(!l.length)return `<p class="tip" role="status">${T('plcAskNone')}</p>`;const pick=o=>LANG==='ar'&&o.ar?o.ar:o.en||o.ar;
 return `<ul class="brl">${l.map(c=>`<li class="bri"><b dir="auto">${esc(pick(c.ti))}</b> <span class="pill">${T(c.k)}</span>${pick(c.bo)?`<br><span dir="auto">${esc(clip(pick(c.bo),420))}</span>`:''}</li>`).join('')}</ul><p class="tip">${T('plcAskFrom')}</p>`}
-function plcFactsHTML(p){const f=[],first=(o,n)=>clip(firstSentence(BL(o)),n||150);if(p.address)f.push(['plcAddr',first(p.address)]);
-const hs=arr(p.hours).filter(x=>x&&x.what&&x.when).slice(0,2);for(const x of hs)f.push(['plcHours',BL(x.what)+': '+BL(x.when)]);
-const ph=arr(p.contact).find(x=>x&&x.phone);if(ph)f.push(['plcContact',BL(ph.what)+' '+ph.phone]);if(p.parking)f.push(['plcPark',first(p.parking)]);
-return f.length?`<div class="plcsec"><h3>${T('plcFacts')}</h3><ul class="brl">${f.map(([k,v])=>`<li><b>${T(k)}:</b> <span dir="auto">${esc(v)}</span></li>`).join('')}</ul></div>`:''}
 
 const DOS_TOPICS=['justice-safety','courts','everyday','police','safety','culture','living','community','transport','travel','customs','municipality','environment','health'];
 const DOS_CATS=[{k:'dosC_public',rx:/public (?:behaviou?r|order|morals|decency)|indecen|obscene|swear|insult|offensive|gestur|affection|jaywalk|littering|noise|respect|rude/i},
@@ -2762,16 +2203,21 @@ async function swapAnswer(id){const R=RUN;if(!R||R.stage!=='done'||!hasOwn(BY_ID
 if(LAZY)await hydrate([id]);if(gen!==GEN||RUN!==R)return;const e=BY_ID[id];if(!e||e._stub){toast(t('lazyErr'));return}
 const sit=sitOf(PROFILE,R.hints);R.sit=sit;R.order=[id];R.chosen=[id];R.picked=true;R.close=false;R.issues={[id]:fitIssues(e,sit)};R.write={source:'rule'};
 R.routed=routeOf(e,sit).authority;R.br=relatedBreadth(e,unmaskQ(R.q),sit);trace(R,'rule','pick','tr_swap',{q:e.q});renderRunBody();focusEl($('runH'))}
-function answerHTML(R){const e=BY_ID[R.order[0]];if(!e)return '';const sit=R.sit||{},W=R.write||{source:'rule'};let h=`<h3 class="atitle" dir="auto">${esc(L(e.q))}</h3>`+statusHTML(e,sit,R.close&&!R.picked);
-if(W.source==='ai')h+=`<div class="answer"><span class="who">${T('ansAI',{name:W.by})}</span>${W.answer?`<p dir="auto">${esc(W.answer)}</p>`:''}${W.points.length?`<ul dir="auto">${W.points.map(p=>`<li>${esc(p.text)} <span class="cite">· ${T('fromL')} ${esc(clip(L((entryById(p.entry)||{}).q),48))}</span></li>`).join('')}</ul>`:''}${W.missing?`<p class="tip"><b>${T('missingH')}</b> <span dir="auto">${esc(W.missing)}</span></p>`:''}${W.lang!==LANG?`<p class="tip">${T('ansLang',{lang:t('langName_'+W.lang)})}</p>`:''}<p class="aidisc">${T('aiDisc')}</p></div>`;
-else h+=`<div class="answer rules"><span class="who">${T('ansRule')}</span><p dir="auto">${esc(L(e.a))}</p><ul>${e.facts.slice(0,3).map(f=>`<li dir="auto">${esc(L(f))}</li>`).join('')}</ul></div>`;
-h+=firstSrcHTML(e)+`<p class="legal">${T(W.source==='ai'?'legalNoteAI':'legalNote')}</p>`;
-for(const x of R.issues[e.id]||[])h+=`<p class="warn">${esc(t(x.k,x.v))}</p>`;
-h+=aiSlot(R)+altHTML(R,e)+refineHTML(e,sit)+profBox(R)+planHTML(e,sit,'run','steps')+actHTML(e.id,'run','main');
-const rest=R.order.slice(1).map(id=>BY_ID[id]).filter(Boolean);
-let more=badgesHTML(e,sit,R.close&&!R.picked)+routeHTML(e,sit)+handoffHTML(e)+planHTML(e,sit,'run','rest')+breadthHTML(R.br||relatedBreadth(e,unmaskQ(R.q),sit))+relHTML(R)+personHTML(e,sit);
-if(rest.length)more+=`<h3>${T('alsoH')}</h3>`+rest.map(x=>`<details class="more"><summary dir="auto">${esc(L(x.q))}</summary>${(R.issues[x.id]||[]).map(i=>`<p class="warn">${esc(t(i.k,i.v))}</p>`).join('')}${entryFullHTML(x,sit,'alt')}</details>`).join('');
-h+=moreHTML(more+actHTML(e.id,'run','more'));if(R.fb)h+=gapCardHTML(R,routeOf(e,sit).authority,true);return h}
+function tableAnswerHTML(R){const x=R.tbl,tb=x.table,src=arr(tb.sources).find(s=>s&&s.url),sit=R.sit||{};
+const lines=x.kind==='all'?arr(tb.rows).slice(0,6).map(r=>{const lab=rowLabel(tb,r),ln=tblLineText(tb,r);return lab&&!ln.startsWith(lab)?lab+' · '+ln:ln}):x.kind==='rows'?x.rows.map(r=>tblLineText(tb,r)):x.kind==='below'?[]:[tblLineText(tb,x.row)];
+let h=`<div class="answer tblans"><span class="who">${T('tblAnsH')}</span>${lines.map(l=>`<p class="tblline" dir="auto"><b>${esc(l)}</b></p>`).join('')}<p dir="auto">${esc(tblForText(x))}</p>
+<div class="badges">${tblOk(tb)?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
+<p class="tip">${T('tblSrc')}: ${src?link(src.url,[src.publisher,src.title].filter(isStr).join(': ')||src.url):esc(L(tb.title))}</p>${tblOk(tb)?'':`<p class="stale">${T('tblCheck',{auth:authName(tb.authority)})}</p>`}</div><p class="legal">${T('legalNote')}</p>`;
+const nx=arr(R.next);if(nx.length)h+=`<h3>${T('tblNext')}</h3>`+nx.map(e=>`<details class="more"><summary dir="auto">${esc(L(e.q))}</summary><div class="plan"><p dir="auto">${esc(firstSentence(L(e.a)))}</p>${e.facts.length?`<ul>${e.facts.slice(0,3).map(f=>`<li dir="auto">${esc(L(f))}</li>`).join('')}</ul>`:''}<div class="actions"><button type="button" class="btn ghost sm" data-open="${esc(e.id)}">${T('openPage')}</button></div></div></details>`).join('');
+const notes=tb.notes&&(tb.notes.en||tb.notes.ar)?`<h3>${T('tblNotes')}</h3><p dir="auto">${esc(BL(tb.notes))}</p>`:'';
+return h+moreHTML(`${notes}<div class="actions"><button type="button" class="btn ghost sm" data-other="table:${esc(tb.id)}">${T('tblOpen')}</button></div>`+personBox(personIds(null,sit,tb.topic)))}
+function tableViewHTML(){const back=`<div class="actions"><button type="button" class="btn ghost sm" data-otback>${T('back')}</button></div>`;
+if(OTV.state==='load')return back+loadingHTML();
+const tb=OTV.state==='ok'?arr(OTV.data&&OTV.data.tables).find(x=>x&&x.id===OTV.open):null;if(!tb)return back+`<p class="warn">${T('loadFail')}</p>`;
+const cols=arr(tb.columns).filter(c=>c&&isStr(c.key)),rows=arr(tb.rows);
+return back+`<article class="card plan"><h2 dir="auto" tabindex="-1" id="otH">${esc(BL(tb.title))}</h2><div class="badges">${tblOk(tb)?`<span class="pill ok">✓ ${T('verified')}</span>`:`<span class="pill bad">${T('stPartial')}</span>`}${ncPill(tb.nc)}${validISO(tb.checked)?`<span class="pill">${T('checkedB',{date:fmtDate(tb.checked)})}</span>`:''}${isStr(tb.valid_from)&&tb.valid_from?`<span class="pill">${validISO(tb.valid_from)?T('tblFrom',{d:fmtDate(tb.valid_from)}):T('tblFromYear',{d:tb.valid_from})}</span>`:''}</div>
+<div class="tblwrap"><table class="tbl"><thead><tr>${cols.map(c=>`<th scope="col" dir="auto">${esc(BL(c))}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${cols.map(c=>`<td dir="auto">${esc(cellText(c,r))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+${tb.notes&&(tb.notes.en||tb.notes.ar)?`<div class="plcsec"><h3>${T('tblNotes')}</h3><p dir="auto">${esc(BL(tb.notes))}</p></div>`:''}${srcLinks(tb.sources)}<p class="legal">${T('legalNote')}</p></article>`}
 function liveLinkHTML(R){const ws=searchWords(unmaskQ(R.q));if(!ws.length)return '';
 return `<div class="actions">${link(officialSearchUrl(ws,LANG),t('liveGo'),'btn teal sm')}</div>`}
 function liveLookupHTML(R){const l=liveLinkHTML(R);return l?`<div class="live"><h3>${T('liveH')}</h3><p class="tip">${T('liveP')}</p>${l}</div>`:''}
@@ -2831,6 +2277,22 @@ else h+=`<li class="part"><b dir="auto">${esc(clip(p.s,110))}</b><span class="pi
 h+='</ul>';if(R.partsMore)h+=`<p class="tip">${T('partsMore',{n:R.partsMore})}</p>`;
 h+=`<p class="tip">${T('partsLawyer')}</p>`;const la=R.legalAid&&BY_ID[R.legalAid];if(la&&!la._stub)h+=`<ul class="elist">${itemHTML(la,true)}</ul>`;
 return h+`<p class="legal">${T('legalNote')}</p></div>`}
+function answerHTML(R){const e=BY_ID[R.order[0]];if(!e)return '';const sit=R.sit||{},W=R.write||{source:'rule'};let h=`<h3 class="atitle" dir="auto">${esc(L(e.q))}</h3>`+statusHTML(e,sit,R.close&&!R.picked);
+if(W.source==='ai')h+=`<div class="answer"><span class="who">${T('ansAI',{name:W.by})}</span>${W.answer?`<p dir="auto">${esc(W.answer)}</p>`:''}${W.points.length?`<ul dir="auto">${W.points.map(p=>`<li>${esc(p.text)} <span class="cite">· ${T('fromL')} ${esc(clip(L((entryById(p.entry)||{}).q),48))}</span></li>`).join('')}</ul>`:''}${W.missing?`<p class="tip"><b>${T('missingH')}</b> <span dir="auto">${esc(W.missing)}</span></p>`:''}${W.lang!==LANG?`<p class="tip">${T('ansLang',{lang:t('langName_'+W.lang)})}</p>`:''}<p class="aidisc">${T('aiDisc')}</p></div>`;
+else h+=`<div class="answer rules"><span class="who">${T('ansRule')}</span><p dir="auto">${esc(L(e.a))}</p><ul>${e.facts.slice(0,3).map(f=>`<li dir="auto">${esc(L(f))}</li>`).join('')}</ul></div>`;
+h+=firstSrcHTML(e)+`<p class="legal">${T(W.source==='ai'?'legalNoteAI':'legalNote')}</p>`;
+for(const x of R.issues[e.id]||[])h+=`<p class="warn">${esc(t(x.k,x.v))}</p>`;
+h+=aiSlot(R)+altHTML(R,e)+refineHTML(e,sit)+profBox(R)+planHTML(e,sit,'run','steps')+actHTML(e.id,'run','main');
+const rest=R.order.slice(1).map(id=>BY_ID[id]).filter(Boolean);
+let more=badgesHTML(e,sit,R.close&&!R.picked)+routeHTML(e,sit)+handoffHTML(e)+planHTML(e,sit,'run','rest')+breadthHTML(R.br||relatedBreadth(e,unmaskQ(R.q),sit))+relHTML(R)+personHTML(e,sit);
+if(rest.length)more+=`<h3>${T('alsoH')}</h3>`+rest.map(x=>`<details class="more"><summary dir="auto">${esc(L(x.q))}</summary>${(R.issues[x.id]||[]).map(i=>`<p class="warn">${esc(t(i.k,i.v))}</p>`).join('')}${entryFullHTML(x,sit,'alt')}</details>`).join('');
+h+=moreHTML(more+actHTML(e.id,'run','more'));if(R.fb)h+=gapCardHTML(R,routeOf(e,sit).authority,true);return h}
+async function draftGo(eid,id,ctx,btn){const e=BY_ID[eid];if(!e||btn.disabled)return;const C=actCtx(eid,ctx),kind=($(id+'-k')||{}).value==='complaint'?'complaint':'enquiry',ro=routeOf(e,C.sit);
+btn.disabled=true;btn.innerHTML=`<span class="spin"></span>${T('draftBusy')}`;let d=null,by='',note=null;
+try{if(aiReady('draft')){try{d=vDraft(await aiJSON('draft',draftPrompt(C.q||L(e.q),C.sit,e,authName(ro.authority),kind,LANG)),e,ro.authority);by=t('aiBy')}catch(err){note={k:failKey(err)};d=null}}
+if(!d)d=draftTemplate(e,C,kind);const o=$(id+'-o');if(!o)return;
+o.innerHTML=`<p class="tip">${by?T('draftAI',{name:by}):T('draftRule')}${d.removed?' · '+T(d.removed===1?'tr_removed1':'tr_removedn',{n:d.removed}):''}</p>${note?`<p class="tip">${T(note.k,note.v)}</p>`:''}<label for="${esc(id)}-t" class="sr">${T('aDraft')}</label><textarea class="outtext" id="${esc(id)}-t" dir="auto">${esc((d.subject?d.subject+'\n\n':'')+d.body)}</textarea><p class="tip">${T('draftNote')} ${T(by?'legalNoteAI':'legalNote')}</p><div class="actions"><button type="button" class="btn teal sm" data-copyfrom="${esc(id)}-t">${T('draftCopy')}</button></div>`}
+finally{btn.disabled=false;btn.textContent=t('draftWrite')}}
 function gapCardHTML(R,aid,fb){const close=fb?[]:R.kg?[...arr(R.kg.closest),...arr(R.cands).map(c=>c.id)].filter((id,i,a)=>a.indexOf(id)===i).map(id=>BY_ID[id]).filter(e=>e&&!e._stub).slice(0,3):arr(R.cands).filter(c=>c.cov>=GATE_COV&&mainOk(R.stext||unmaskQ(R.q||''),c.id)).map(c=>BY_ID[c.id]).filter(e=>e&&!e._stub&&gateOf(R.stext||unmaskQ(R.q||''),e,unmaskQ(R.q||'')).ok).slice(0,3),br=(!fb&&R.br)||{svc:[],laws:[]},p=personIds(null,R.sit||{},R.gapTopic);
 p.legal=p.legal.filter(x=>x!==aid);p.gov=p.gov.filter(x=>x!==aid);
 const gw=!fb&&R.gate?`<p class="warn" role="status">${R.gate.why==='nonum'?T('gate_nonum',{what:t('fig_'+R.gate.kind)}):T('gate_concept',{miss:(R.gate.miss||[]).join(', ')||'—'})}</p>`:'',live=!fb&&FEAT.live_lookup?liveLookupHTML(R):'';
@@ -2953,6 +2415,8 @@ if(a==='rem'){const id=`rem-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>$
 else if(a==='call'){const id=`call-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>${T('callH')}</h3><textarea class="outtext" readonly dir="auto" id="${esc(id)}">${esc(callSummary(e,C))}</textarea><div class="actions"><button type="button" class="btn teal sm" data-copyfrom="${esc(id)}">${T('callCopy')}</button></div></div>`}
 else if(a==='draft'){const id=`dr-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>${T('draftH',{auth:authName(routeOf(e,C.sit).authority)})}</h3><label for="${esc(id)}-k">${T('draftKind')}<select id="${esc(id)}-k"><option value="enquiry">${T('dk_enquiry')}</option><option value="complaint">${T('dk_complaint')}</option></select></label><div class="actions"><button type="button" class="btn teal sm" data-draftgo="${esc(eid)}" data-draftid="${esc(id)}" data-ctx="${ctx}">${T('draftWrite')}</button></div><div id="${esc(id)}-o" aria-live="polite"></div></div>`}
 const f=out.querySelector('input,select,textarea');if(f)f.focus()}
+function addGap(g){const item={q:clip(String(g.q||''),400),topic:isStr(g.topic)?g.topic:'',emirate:EMIRATES.includes(g.emirate)?g.emirate:'',date:todayISO(),reason:['low','pick','fb','gate'].includes(g.reason)?g.reason:'low'};
+const list=getList(K.gaps);list.unshift(item);store.set(K.gaps,list.slice(0,300));sendFeedback(item.reason==='fb'?'not_helpful':'gap',{q:item.q,topic:item.topic,emirate:item.emirate,entry:g.entry});return list.length}
 const reportItem=(eid,raw)=>({entry:String(eid||''),text:clip(mask(String(raw||'').trim()).text,600),date:todayISO()});
 async function repGo(eid,inId,btn){const el=$(inId),m=$(inId+'-m'),raw=String(el&&el.value||'').trim();if(!raw){if(m)m.textContent=t('repEmpty');if(el)el.focus();return}
 if(btn.disabled)return;btn.disabled=true;const item=reportItem(eid,raw);let ok=false;
@@ -2961,22 +2425,12 @@ if(!ok){const list=getList(K.reports);list.unshift(item);store.set(K.reports,lis
 btn.disabled=false;if(el)el.value='';if(m)m.textContent=ok?t('repOkDb'):t('repOkLocal');renderGaps()}
 async function remGo(eid,inputId){const e=BY_ID[eid];if(!e)return;const d=validISO(($(inputId)||{}).value)||addDays(todayISO(),7),s=e.sources.find(x=>x.url);
 dlToast(await download('inzain-reminder-'+d+'.ics',makeICS('Inzain: '+L(e.q),planText(e,{sit:PROFILE}).slice(0,1500),d,s?s.url:''),'text/calendar'),'remOk')}
-async function draftGo(eid,id,ctx,btn){const e=BY_ID[eid];if(!e||btn.disabled)return;const C=actCtx(eid,ctx),kind=($(id+'-k')||{}).value==='complaint'?'complaint':'enquiry',ro=routeOf(e,C.sit);
-btn.disabled=true;btn.innerHTML=`<span class="spin"></span>${T('draftBusy')}`;let d=null,by='',note=null;
-try{if(aiReady('draft')){try{d=vDraft(await aiJSON('draft',draftPrompt(C.q||L(e.q),C.sit,e,authName(ro.authority),kind,LANG)),e,ro.authority);by=t('aiBy')}catch(err){note={k:failKey(err)};d=null}}
-if(!d)d=draftTemplate(e,C,kind);const o=$(id+'-o');if(!o)return;
-o.innerHTML=`<p class="tip">${by?T('draftAI',{name:by}):T('draftRule')}${d.removed?' · '+T(d.removed===1?'tr_removed1':'tr_removedn',{n:d.removed}):''}</p>${note?`<p class="tip">${T(note.k,note.v)}</p>`:''}<label for="${esc(id)}-t" class="sr">${T('aDraft')}</label><textarea class="outtext" id="${esc(id)}-t" dir="auto">${esc((d.subject?d.subject+'\n\n':'')+d.body)}</textarea><p class="tip">${T('draftNote')} ${T(by?'legalNoteAI':'legalNote')}</p><div class="actions"><button type="button" class="btn teal sm" data-copyfrom="${esc(id)}-t">${T('draftCopy')}</button></div>`}
-finally{btn.disabled=false;btn.textContent=t('draftWrite')}}
 
 const EX=[{id:'work-unpaid-salary',en:'My salary is late or unpaid. What can I do?',ar:'راتبي متأخر أو لم يُدفع. ماذا أفعل؟',label_en:'My salary is late',label_ar:'راتبي متأخر'},
 {id:'residency-golden-visa',en:'Do I qualify for the Golden Visa, and how do I apply?',ar:'هل أستحق الإقامة الذهبية، وكيف أقدّم عليها؟',label_en:'Do I qualify for the Golden Visa?',label_ar:'هل أستحق الإقامة الذهبية؟'},
 {id:'everyday-medicines-travel',en:'Can I bring my medicines into the UAE? Do I need a permit?',ar:'هل يمكنني إدخال أدويتي إلى الإمارات؟ وهل أحتاج إلى تصريح؟',label_en:'Can I bring my medicines into the UAE?',label_ar:'هل يمكنني إدخال أدويتي إلى الإمارات؟'}];
 function chipList(){if(KB.chips.length)return EX.concat(KB.chips);const seen=new Set();return EX.concat(ENTRIES.filter(e=>!seen.has(e.topic)&&seen.add(e.topic)).slice(0,4).map(e=>({en:e.q.en,ar:e.q.ar,gap:false})))}
 const jHTML=j=>`<button type="button" class="jcard" data-journey="${esc(j.id)}"><span class="jicon" aria-hidden="true">${JICON}</span><span><b dir="auto">${esc(L(j.title))}</b></span></button>`;
-function renderHome(){const nk=$('noKB');nk.dataset.i=LAZY&&!LAZY.err&&!LAZY.ready?'lazyLoading':LAZY&&LAZY.err?'lazyErr':'noKB';nk.textContent=t(nk.dataset.i);if(nk.dataset.i==='lazyErr'){const b=document.createElement('button');b.type='button';b.className='btn ghost sm';b.dataset.retrylazy='1';b.textContent=t('retry');nk.append(' ',b)}nk.hidden=ENTRIES.length>0;
-$('chips').innerHTML=`<p class="tip" id="exH">${T('exH')}</p>`+chipList().slice(0,3).map((c,i)=>`<button type="button" class="chip${c.gap?' gap':''}" data-chip="${i}"><span dir="auto">${esc(c.label_en?(LANG==='ar'?c.label_ar:c.label_en):L(c))}</span>${c.gap?`<span class="tag">${T('gapTag')}</span>`:''}</button>`).join('');
-$('tiles').innerHTML=[...TOPICS].sort((a,b)=>b.count-a.count).slice(0,8).map(x=>`<button type="button" class="tile" data-topic="${esc(x.key)}"><b dir="auto">${esc(L(x.title))}</b></button>`).join('')+(TOPICS.length>8?`<button type="button" class="tile" data-topic=""><b dir="auto">${T('libAll')}</b></button>`:'')+(OTHER.places.length&&FEAT.places?`<button type="button" class="tile" data-homeplaces><b dir="auto">${T('secPlaces')}</b></button>`:'');
-$('homeLife').hidden=!KB.journeys.length;$('homeJourneys').innerHTML=KB.journeys.map(jHTML).join('');renderProfiles()}
 let LIB={topic:'',q:'',open:''},LIFE={open:'',all:false},SAVEDV='',libTimer=null,gapArmed=null,repArmed=null;
 function libList(){let list=ENTRIES.filter(e=>!LIB.topic||e.topic===LIB.topic);if(LIB.q.trim()){const sc=new Map(search(LIB.q).map(x=>[x.id,x.score]));list=list.filter(e=>sc.has(e.id)).sort((a,b)=>sc.get(b.id)-sc.get(a.id))}return list}
 function renderLibList(){const el=$('libList');if(!el)return;const list=libList();const mx=LIB.max||200;el.innerHTML=list.slice(0,mx).map(itemHTML).join('')||`<li class="tip">${T('libNone')}</li>`;if(list.length>mx)el.insertAdjacentHTML('beforeend',`<li><button type="button" class="btn ghost sm" data-libmore>${T('libMore')}</button></li>`);$('libCount').textContent=t('libCount',{n:list.length,m:ENTRIES.length})}
@@ -2998,7 +2452,6 @@ if(OTHER_SECS.includes(sec)){v.innerHTML=secs+otherSecHTML(sec);otherPost(sec);r
 if(sec==='dos'){v.innerHTML=secs+dosHTML();return}
 if(sec!=='answers'){if(LAZY&&!BR[sec].length&&!LAZY.btried){v.innerHTML=secs+loadingHTML();ensureBreadth().then(()=>renderLibrary());return}v.innerHTML=secs+breadthLibHTML(sec);renderBrList();return}
 v.innerHTML=secs+`<div class="card"><div class="chips" role="group" aria-label="${T('topicsH')}"><button type="button" class="chip" data-libtopic="" aria-pressed="${!LIB.topic}">${T('libAll')} · ${ENTRIES.length}</button>${TOPICS.map(x=>`<button type="button" class="chip" data-libtopic="${esc(x.key)}" aria-pressed="${LIB.topic===x.key}">${esc(L(x.title))} · ${x.count}</button>`).join('')}</div><label for="libQ" class="sr">${T('libSearch')}</label><input type="search" id="libQ" dir="auto" placeholder="${T('libSearch')}" value="${esc(LIB.q)}"><p class="tip" id="libCount" aria-live="polite"></p></div><ul class="elist" id="libList"></ul>`;renderLibList()}
-function openEntry(id){if(!entryById(id))return;id=canon(id);if(LAZY&&BY_ID[id])LAZY.failed.delete(BY_ID[id].topic);LIB.open=id;LIB.sec='answers';OTV.open='';OTV.plc='';renderLibrary();showTab('library');if(LAZY&&BY_ID[id]&&BY_ID[id]._stub){ensureBreadth().catch(()=>{});hydrate([id]).then(()=>{if(LIB.open===id){renderLibrary();focusEl($('libEntryH'))}});return}focusEl($('libEntryH'))}
 function renderLife(){const v=$('lifeView');if(!v)return;if(!KB.journeys.length){v.innerHTML=`<p class="tip">${T('noJourneys')}</p>`;return}
 const j=KB.journeys.find(x=>x.id===LIFE.open);if(!j){v.innerHTML=`<div class="jlist">${KB.journeys.map(jHTML).join('')}</div>`;return}
 if(needFull(j.entries,renderLife)){v.innerHTML=loadingHTML();return}
@@ -3034,6 +2487,9 @@ async function gapAction(a,btn){const list=getList(K.gaps);
 if(a==='csv')dlToast(await download('inzain-gaps-'+todayISO()+'.csv',toCSV([['date','topic','emirate','reason','question'],...list.map(g=>[g.date,g.topic,g.emirate,g.reason,g.q])]),'text/csv'),'savedOk');
 else if(a==='json')dlToast(await download('inzain-gaps-'+todayISO()+'.json',JSON.stringify({exported:todayISO(),gaps:list},null,1),'application/json'),'savedOk');
 else if(a==='clear'){if(gapArmed!==btn){gapArmed=btn;btn.textContent=t('clearConfirm');setTimeout(()=>{if(gapArmed===btn){gapArmed=null;btn.textContent=t('clear')}},4000);return}store.del(K.gaps);renderGaps();renderCounts()}}
+async function serverCall(path,body,ms){const ctl=new AbortController(),tm=setTimeout(()=>ctl.abort(),ms);
+try{const r=await fetch(API+path,{method:body?'POST':'GET',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined,credentials:'omit',signal:ctl.signal});if(!r.ok)throw {code:'http'};return await r.json()}
+catch(e){throw e&&e.code?e:{code:e&&e.name==='AbortError'?'timeout':'network'}}finally{clearTimeout(tm)}}
 function renderCounts(){const s=getList(K.saved).length,g=getList(K.gaps).length;const a=$('savedCnt'),b=$('gapCnt');if(a){a.hidden=!s;a.textContent=s}if(b){b.hidden=!g;b.textContent=g}}
 function renderHow(){const v=$('howView');if(!v)return;$('posText').textContent=t('tagline');const ver=ENTRIES.filter(e=>e.confidence==='verified').length;
 const note=brandText('notice')||(isStr((CFG.privacy||{})['notice_'+LANG])?CFG.privacy['notice_'+LANG].trim().slice(0,400):'');
@@ -3041,6 +2497,10 @@ v.innerHTML=`<div class="card"><ul class="trust">${[1,2,3,4,5,6].filter(i=>AI_ON
 <div class="card">${canCantHTML()}</div>
 <div class="card"><h3>${T('statsH')}</h3><div class="stats">${[[ENTRIES.length,'stEntries'],[ver,'stVerified'],[ENTRIES.length-ver,'stPartial'],[Object.keys(AUTH).length,'stAuth'],[TOPICS.length,'stTopics'],[LIB_CHECKED?fmtDate(LIB_CHECKED):'—','stChecked'],...[[BR.services.length,'stSvc'],[BR.laws.length,'stLaws'],[BR.freezones.length,'stFz']].filter(x=>x[0]),...(LIVE.on?[[LIVE.updated,'stLive']]:[])].map(([n,k])=>`<div class="stat"><b>${esc(n)}</b><span>${T(k)}</span></div>`).join('')}</div></div>
 ${ADMIN?`<div class="card"><h3>${T('selfH')}</h3><p class="tip">${KB.evalset.length?T('selfP',{n:KB.evalset.length}):T('selfNone')}</p>${KB.evalset.length?`<div class="actions"><button type="button" class="btn teal" data-selftest>${T('selfBtn')}</button></div>`:''}<div id="selfOut" aria-live="polite"></div></div>`:''}`}
+function renderHome(){const nk=$('noKB');nk.dataset.i=LAZY&&!LAZY.err&&!LAZY.ready?'lazyLoading':LAZY&&LAZY.err?'lazyErr':'noKB';nk.textContent=t(nk.dataset.i);if(nk.dataset.i==='lazyErr'){const b=document.createElement('button');b.type='button';b.className='btn ghost sm';b.dataset.retrylazy='1';b.textContent=t('retry');nk.append(' ',b)}nk.hidden=ENTRIES.length>0;
+$('chips').innerHTML=`<p class="tip" id="exH">${T('exH')}</p>`+chipList().slice(0,3).map((c,i)=>`<button type="button" class="chip${c.gap?' gap':''}" data-chip="${i}"><span dir="auto">${esc(c.label_en?(LANG==='ar'?c.label_ar:c.label_en):L(c))}</span>${c.gap?`<span class="tag">${T('gapTag')}</span>`:''}</button>`).join('');
+$('tiles').innerHTML=[...TOPICS].sort((a,b)=>b.count-a.count).slice(0,8).map(x=>`<button type="button" class="tile" data-topic="${esc(x.key)}"><b dir="auto">${esc(L(x.title))}</b></button>`).join('')+(TOPICS.length>8?`<button type="button" class="tile" data-topic=""><b dir="auto">${T('libAll')}</b></button>`:'')+(OTHER.places.length&&FEAT.places?`<button type="button" class="tile" data-homeplaces><b dir="auto">${T('secPlaces')}</b></button>`:'');
+$('homeLife').hidden=!KB.journeys.length;$('homeJourneys').innerHTML=KB.journeys.map(jHTML).join('');renderProfiles()}
 function showSelfTest(){const r=runSelfTest(),o=$('selfOut');if(!o)return;
 o.innerHTML=`<p><b>${T('selfRes',{a:pct(r.h1,r.n),b:pct(r.h3,r.n),n:r.n})}</b></p>${r.miss.length?`<h3>${T('selfMiss')}</h3><ul class="elist">${r.miss.map(m=>`<li class="card"><b dir="auto">${esc(m.q)}</b><span class="tip">${T('selfGot',{e:m.expect.join(', '),g:m.got.join(', ')||'—'})}${m.in3?' · '+T('selfIn3'):''}</span></li>`).join('')}</ul>`:`<p class="tip">${T('selfAll')}</p>`}`}
 function renderTour(){const b=$('tourBox');if(!b)return;if(store.get(K.tour,'')==='done'||RUN||QS.get('q')){b.innerHTML='';return}b.innerHTML=`<div class="card tour" role="region" aria-labelledby="tourH"><details class="more"><summary id="tourH">${T('tourH')}</summary><ol>${[1,2,3].map(i=>`<li>${T('how'+i)}</li>`).join('')}</ol><details class="more"><summary>${T('canH')}</summary>${canCantHTML()}</details><div class="actions"><button type="button" class="btn teal sm" data-tour="done">${T('tourDone')}</button></div></details></div>`}
@@ -3355,6 +2815,8 @@ renderAll();showTab('ask');
 try{window.INZAIN_READY=true}catch(e){}
 const autoAsk=()=>{if(EMBED&&q0)ask(String(q0).slice(0,2500))};
 if(LAZY&&!LAZY.ready)loadLazy().then(()=>{autoAsk();if(PENDQ&&ENTRIES.length){const p=PENDQ;PENDQ='';ask(p)}loadOverrides()});else{autoAsk();loadOverrides()}}
+function dirNear(){if(!(typeof navigator!=='undefined'&&navigator.geolocation)){toast(t('dirLocErr'));return}
+navigator.geolocation.getCurrentPosition(p=>{DIRV.near={lat:p.coords.latitude,lng:p.coords.longitude};DIRV.more=60;renderDirList()},()=>toast(t('dirLocErr')),{timeout:12000,maximumAge:300000})}
 if(!(typeof window!=='undefined'&&window.INZAIN_TEST))boot();
 </script>
 </body>
