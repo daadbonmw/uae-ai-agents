@@ -427,7 +427,7 @@ const QS=(()=>{try{return new URLSearchParams(location.search)}catch(e){return {
 const EMBED=QS.get('embed')==='1',ADMIN=QS.get('admin')==='1';  
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const $=id=>document.getElementById(id);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ASK_ARROW='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13M12.5 6l6 6-6 6"/></svg>';
 const JICON='<svg class="ico" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M10 7h22a4 4 0 0 1 4 4v14M10 7a4 4 0 0 0-4 4v26a4 4 0 0 0 4 4h14M14 17h14M14 24h8M14 31h6"/><circle class="s" cx="34" cy="34" r="9"/><path d="m29.5 34 3 3 5.5-6"/></svg>';
 const hasOwn=(o,k)=>o!=null&&typeof k==='string'&&Object.prototype.hasOwnProperty.call(o,k);
@@ -456,7 +456,7 @@ function diffDays(a,b){return Math.round((utc(b)-utc(a))/DAY)}
 const clip=(s,n)=>{s=String(s||'');return s.length>n?s.slice(0,n-1)+'…':s};
 const fmtN=n=>Number(n).toLocaleString('en-US',{maximumFractionDigits:2});
 
-function toWest(s){return String(s??'').replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6F0))}
+function toWest(s){return String(s==null?'':s).replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-0x660)).replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-0x6F0))}
 function normAr(s){return String(s).replace(/[ؐ-ًؚ-ٰٟـ]/g,'').replace(/[آأإٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ک/g,'ك').replace(/ی/g,'ي').replace(/چ/g,'ك').replace(/گ/g,'ق').replace(/پ/g,'ب').replace(/ڤ/g,'ف').replace(/([ء-ي])\1{2,}/g,'$1')}
 function norm(s){return normAr(toWest(s).toLowerCase().replace(/n['’]t\b/g,'nt').replace(/['’]s\b/g,''))}
 const AR_LETTER=/[ء-ي]/;
@@ -689,8 +689,10 @@ const RK={lb:0,wq:2,wa:2.5,wp:1,k1:3,b:.75,topicB:.15,ngW:.3,sentG:.3,sentMin:20
 let PHRASE={},SS=null;const RKA={};
 function qWords(text){return (norm(text).match(/[a-z0-9ء-ي]+/g)||[]).map(stem).filter(w=>w.length>=3&&!STOP.has(w)&&!/^\d+$/.test(w))}
 const grams=w=>{const g='#'+w+'#',o=[];for(let i=0;i+3<=g.length;i++)o.push(g.slice(i,i+3));return o};
-function buildEntries(entries){const docs=[],post=new Map(),gpost=new Map(),gsets=[],dfq=new Map();let tot=0;
-entries.forEach((e,di)=>{const fq=new Map(),fa=new Map(),fp=new Map();let lq=0,la=0,lp=0;
+function buildEntries(entries){const b=entryBuilder(entries);b.run(()=>false);return b.done()}
+function entryBuilder(entries){const docs=[],post=new Map(),gpost=new Map(),gsets=[],dfq=new Map(),vd=[],vq=[];let tot=0,st=0,di=0,N,df,gh,gnorm,it;
+const vo=(o,stop)=>{let k=0;for(let x=it.next();!x.done;x=it.next()){const v=x.value;if(!v.startsWith('~')&&!/^\d+$/.test(v))o.push(v);if(!(++k&511)&&stop())return false}return true};
+const one=(e,di)=>{const fq=new Map(),fa=new Map(),fp=new Map();let lq=0,la=0,lp=0;
 let nA=0;const add=(m,txt)=>{let n=0;nA=0;for(const x of termsE(txt)){m.set(x,(m.get(x)||0)+1);n++;if(AR_LETTER.test(x))nA++}return n};
 const ph=PHRASE[e.id]||'',ask=arr(e.ask).join(' \n ');
 lq=add(fq,both(e.q));const aq=nA;la=add(fa,ask);const aa=nA;lp=add(fp,ph);const ap=nA;
@@ -698,15 +700,27 @@ const len=RK.wq*lq+RK.wa*la+RK.wp*lp,lenA=RK.wq*aq+RK.wa*aa+RK.wp*ap;docs.push({
 const fx=new Map();if(!e._stub){add(fx,both(e.a));for(const f of arr(e.facts))add(fx,both(f))}
 for(const t of new Set([...fq.keys(),...fa.keys(),...fx.keys()]))dfq.set(t,(dfq.get(t)||0)+1);
 for(const t of new Set([...fq.keys(),...fa.keys(),...fp.keys()])){let l=post.get(t);if(!l)post.set(t,l=[]);l.push(di,RK.wq*(fq.get(t)||0)+RK.wa*(fa.get(t)||0)+RK.wp*(fp.get(t)||0))}
-const gs=new Set();for(const w of qWords(both(e.q)+' '+ask+' '+ph))for(const g of grams(w))gs.add(g);gsets.push(gs);for(const g of gs){let l=gpost.get(g);if(!l)gpost.set(g,l=[]);l.push(di)}});
-const N=SS&&docs.length?SS.n:docs.length,df=new Map(),gh=new Map();for(const [t,l] of post)df.set(t,l.length/2);
+const gs=new Set();for(const w of qWords(both(e.q)+' '+ask+' '+ph))for(const g of grams(w))gs.add(g);gsets.push(gs);for(const g of gs){let l=gpost.get(g);if(!l)gpost.set(g,l=[]);l.push(di)}};
+return {at:()=>di,run(stop){
+if(st<1){for(;di<entries.length;)if(di in entries){one(entries[di],di++);if(stop())return false}else di++;
+N=SS&&docs.length?SS.n:docs.length;df=new Map();gh=new Map();it=post.entries();st=1}
+if(st<2){let k=0;for(let x=it.next();!x.done;x=it.next()){df.set(x.value[0],x.value[1].length/2);if(!(++k&511)&&stop())return false}
 const H=SS&&SS.h||{};for(const [m,o,c] of [[df,H.d,df],[dfq,H.q,dfq],[gh,H.g,gpost]])for(const k in o)for(const t of String(o[k]).split(' '))if(c.has(t))m.set(t,(m.get(t)||0)+ +k);
-const gnorm=new Float64Array(docs.length);gsets.forEach((gs,di)=>{let n=0;for(const g of gs){const i=Math.log(1+N/(gpost.get(g).length+(gh.get(g)||0)));n+=i*i}gnorm[di]=Math.sqrt(n)||1});
-const vo=m=>[...m.keys()].filter(v=>!v.startsWith('~')&&!/^\d+$/.test(v));
-let tA=0;for(const d of docs)tA+=d.lenA;if(SS&&docs.length){tot=SS.t;tA=SS.a}const avgA=tA/Math.max(1,N),avgE=(tot-tA)/Math.max(1,N);
-return {docs,post,gpost,gh,gnorm,df,N,avg:tot/Math.max(1,N),avgs:[avgE+RK.lb*avgA,avgA+RK.lb*avgE],vocab:vo(df),dfq,vocabq:vo(dfq)}}
+gnorm=new Float64Array(docs.length);di=0;st=2;if(stop())return false}
+if(st<3){for(;di<gsets.length;){let n=0;for(const g of gsets[di]){const i=Math.log(1+N/(gpost.get(g).length+(gh.get(g)||0)));n+=i*i}gnorm[di++]=Math.sqrt(n)||1;if(stop())return false}it=df.keys();st=3}
+if(st<4){if(!vo(vd,stop))return false;it=dfq.keys();st=4}
+if(st<5){if(!vo(vq,stop))return false;st=5}
+return true},
+done(){let tA=0;for(const d of docs)tA+=d.lenA;if(SS&&docs.length){tot=SS.t;tA=SS.a}const avgA=tA/Math.max(1,N),avgE=(tot-tA)/Math.max(1,N);
+return {docs,post,gpost,gh,gnorm,df,N,avg:tot/Math.max(1,N),avgs:[avgE+RK.lb*avgA,avgA+RK.lb*avgE],vocab:vd,dfq,vocabq:vq}}}}
+async function sliced(step,ms){const d=typeof document!=='undefined'?document:{},sc=typeof navigator!=='undefined'&&navigator.scheduling,ip=sc&&sc.isInputPending?()=>sc.isInputPending():()=>false;
+let c=null,go=null;if(typeof MessageChannel==='function'){c=new MessageChannel();c.port1.onmessage=()=>go()}
+try{for(;;){const end=d.hidden?Infinity:Date.now()+(ms==null?5:ms);if(step(()=>Date.now()>=end||ip()))break;await new Promise(r=>{go=r;if(c)c.port2.postMessage(0);else setTimeout(r,0)})}}finally{if(c)c.port1.close()}}
+async function buildSliced(list,ms){const b=entryBuilder(list);await sliced(s=>b.run(s),ms);return b.done()}
+const genStep=g=>s=>{for(;;){if(g.next().done)return true;if(s())return false}};
 let XL=null,XMAP=null;const termsE=t=>{if(!XMAP)return terms(t);const o=[];for(const x of terms(t)){const m=XMAP.get(x);if(m){o.push(m);if(XLC.both)o.push(x)}else o.push(x)}return o};const XLC={xt:.3,can:1,oov:0,w:.2,ar:0,en:1,mu:0,n:1,add:.5,dmin:.3};
-function loadXL(x){XL=null;UNIT_SET=null;if(!x||typeof x!=='object')return;const mk=o=>{const m=new Map();if(o&&typeof o==='object')for(const k of Object.keys(o))if(isStr(o[k]))m.set(k,o[k].split(' ').map(p=>{const i=p.lastIndexOf(':');return [p.slice(0,i),(+p.slice(i+1)||0)/100]}));return m};XL={a:mk(x.a),e:mk(x.e)};XMAP=null;if(XLC.xt<=1){XMAP=new Map();for(const [k,l] of XL.a)if(l[0][1]>=XLC.xt){if(XLC.can){const b=XL.e.get(l[0][0]);if(b&&b[0][0]!==k&&AR_LETTER.test(b[0][0])&&b[0][1]>=XLC.xt)XMAP.set(k,b[0][0])}else XMAP.set(k,l[0][0])}}}
+function loadXL(x){for(const s of xlGen(x));}
+function* xlGen(x){XL=null;UNIT_SET=null;if(!x||typeof x!=='object')return;const mk=function*(o,m){if(o&&typeof o==='object')for(const k of Object.keys(o)){if(isStr(o[k]))m.set(k,o[k].split(' ').map(p=>{const i=p.lastIndexOf(':');return [p.slice(0,i),(+p.slice(i+1)||0)/100]}));yield}};const a=new Map(),e=new Map();yield* mk(x.a,a);yield* mk(x.e,e);XL={a,e};XMAP=null;if(XLC.xt<=1){const M=new Map();for(const [k,l] of XL.a){if(l[0][1]>=XLC.xt){if(XLC.can){const b=XL.e.get(l[0][0]);if(b&&b[0][0]!==k&&AR_LETTER.test(b[0][0])&&b[0][1]>=XLC.xt)M.set(k,b[0][0])}else M.set(k,l[0][0])}yield}XMAP=M}}
 function crossTerms(text,qs,I,idf,maxIdf){const have=new Set(qs),out=new Map();
 for(const w of rawWords(text)){const s=stem(w);if(s.length<2||STOP.has(s))continue;const own=SYN_ONE.get(s)||s;const l=(AR_LETTER.test(s)?XL.a:XL.e).get(s);if(!l)continue;
 if(XLC.oov&&I.df.has(own))continue;const cw=I.df.has(own)?idf(own):maxIdf*OOV_W;
@@ -899,11 +913,8 @@ tr_clarify_none:["No questions asked.","لم أطرح أسئلة."],
 tr_answered:["You said: {list}.","قلت: {list}."],
 tr_fit_ok:["Fits your case.","يناسب حالتك."],
 tr_fit_flag:["{n} may not fit.","{n} قد لا يناسب."],
-tr_write_ai:["AI wrote from {n} library answer(s).","كتب الذكاء من {n} جواب في المكتبة."],
 tr_removed1:["Removed 1 unbacked claim.","حُذف ادعاء بلا سند."],
 tr_removedn:["Removed {n} unbacked claims.","حُذفت {n} ادعاءات بلا سند."],
-tr_dropped:["Dropped {n} point(s).","حُذفت {n} نقطة."],
-tr_trim:["Shortened to 120 words.","اختُصر إلى 120 كلمة."],
 tr_write_rule:["Library answer, as written.","جواب المكتبة كما هو."],
 tr_plan:["{s} steps, {d} documents, {f} numbers.","{s} خطوات، {d} مستندات، {f} أرقام."],
 tr_gap:["Your question was saved on this device.","حُفظ سؤالك على جهازك."],
@@ -1147,10 +1158,6 @@ footGov:["General information, not legal advice.","معلومات عامة، و�
 reset:["Clear my data","امسح بياناتي"],
 resetConfirm:["Tap again to clear","اضغط مجددًا للمسح"],
 resetDone:["Cleared.","تم المسح."],
-fail_off:["The server’s AI did not answer. Rules used.","لم يجب ذكاء الخادم. استُخدمت القواعد."],
-fail_slow:["The server’s AI was too slow. Rules used.","تأخر ذكاء الخادم. استُخدمت القواعد."],
-fail_json:["AI reply unreadable. Rules used.","رد الذكاء غير مقروء. استُخدمت القواعد."],
-fail_empty:["AI answer failed the checks. Library answer shown.","فشل جواب الذكاء في الفحص. عُرض جواب المكتبة."],
 legalNote:["General information, not legal advice. Not a government service.","معلومات عامة، وليست استشارة قانونية ولا خدمة حكومية."],
 legalNoteGov:["General information from the library, not legal advice.","معلومات عامة من المكتبة، وليست استشارة قانونية."],
 legalNoteAI:["AI-assisted information, not legal advice.","معلومات بمساعدة الذكاء الاصطناعي، وليست استشارة قانونية."],
@@ -1209,35 +1216,6 @@ stLive:["Corrections applied","تصحيحات مطبّقة"],
 stSvc:["Services","الخدمات"],
 stLaws:["Laws","القوانين"],
 stFz:["Free zones","المناطق الحرة"],
-ed_emirates:["Emirates","الإمارات"],
-ed_who:["Who it is for","لمن هذه الإجابة"],
-ed_sector:["Work type","نوع العمل"],
-v_obj:["The answer is empty.","الإجابة فارغة."],
-v_id:["The id must be short kebab-case, for example housing-dubai-ejari.","يجب أن يكون المعرّف قصيراً بأحرف إنجليزية صغيرة وشرطات، مثل housing-dubai-ejari."],
-v_idTaken:["Another answer already uses this id.","هذا المعرّف مستخدم لإجابة أخرى."],
-v_topic:["Pick a topic.","اختر موضوعاً."],
-v_idTopic:["The id should start with “{t}-”.","يُفضَّل أن يبدأ المعرّف بـ «{t}-»."],
-v_q:["The question needs English and Arabic.","يحتاج السؤال إلى نص بالإنجليزية والعربية."],
-v_a:["The answer needs English and Arabic.","تحتاج الإجابة إلى نص بالإنجليزية والعربية."],
-v_aLong:["The English answer is over 450 characters. Keep it short.","الإجابة الإنجليزية أطول من 450 حرفاً، فاختصرها."],
-v_sources:["Add at least one source.","أضف مصدراً واحداً على الأقل."],
-v_src:["Source {n} needs a title, a publisher and an https link.","يحتاج المصدر {n} إلى عنوان وجهة ناشرة ورابط يبدأ بـ https."],
-v_step:["Step {n} needs English and Arabic.","تحتاج الخطوة {n} إلى نص بالإنجليزية والعربية."],
-v_doc:["Document {n} needs English and Arabic.","يحتاج المستند {n} إلى نص بالإنجليزية والعربية."],
-v_facts:["Add at least one fact.","أضف معلومة واحدة على الأقل."],
-v_fact:["Fact {n} needs English and Arabic.","تحتاج المعلومة {n} إلى نص بالإنجليزية والعربية."],
-v_factSrc:["Fact {n} needs a source.","تحتاج المعلومة {n} إلى مصدر."],
-v_list:["{f}: pick at least one valid option.","{f}: اختر خياراً صحيحاً واحداً على الأقل."],
-v_auth:["Pick the office that handles it.","اختر الجهة المختصة."],
-v_conf:["Confidence must be verified or partial.","يجب أن تكون درجة التوثيق «موثّقة» أو «موثّقة جزئياً»."],
-v_checked:["The checked date must be a real date.","يجب أن يكون تاريخ التحقق تاريخاً صحيحاً."],
-v_changed:["“What changed” needs a month (YYYY-MM), English, Arabic and a source.","يحتاج «ما الذي تغيّر» إلى شهر (YYYY-MM) ونص بالإنجليزية والعربية ومصدر."],
-v_disagree:["“Sources disagree” needs English and Arabic.","يحتاج «المصادر مختلفة» إلى نص بالإنجليزية والعربية."],
-v_dep:["Point {n} under “Things that change the answer” needs English and Arabic.","تحتاج النقطة {n} في «أمور تغيّر الجواب» إلى نص بالإنجليزية والعربية."],
-v_cav:["The caveat needs English and Arabic.","يحتاج التنبيه إلى نص بالإنجليزية والعربية."],
-v_law:["The law needs a name.","يحتاج القانون إلى اسم."],
-v_ask:["Search words must be text.","يجب أن تكون كلمات البحث نصاً."],
-v_nums:["These numbers are not in the facts: {list}.","هذه الأرقام غير موجودة في المعلومات: {list}."],
 mon:[["January","February","March","April","May","June","July","August","September","October","November","December"],["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"]],
 lazyLoading:["Loading…","جارٍ التحميل…"],
 lazyErr:["Could not load. Check your connection.","تعذّر التحميل. تحقق من اتصالك."],
@@ -1411,9 +1389,9 @@ LAZY=null;DATA_CACHE.clear();BREADTH_P=null;
 if(d.lazy){LAZY={base:isStr(d.base)?d.base:'data/',pre:d.pre&&typeof d.pre==='object'?d.pre:{},ready:false,err:false,failed:new Set(),btried:false};
 if(d.index&&typeof d.index==='object')return loadIndex(d.index,d.auth);d={}}
 return loadData(d,null)}
-function loadIndex(ix,au){ix=ix&&typeof ix==='object'?ix:{};au=au&&typeof au==='object'?au:{};
-const n=loadData({brand:ix.brand,authorities:au.authorities,authChecked:au.checked,journeys:ix.journeys,evalset:ix.evalset,chips:ix.chips},ix);if(LAZY)LAZY.ready=true;return n}
-function loadData(d,ix){PHRASE={};SS=null;
+function loadIndex(ix,au,nb){ix=ix&&typeof ix==='object'?ix:{};au=au&&typeof au==='object'?au:{};
+const n=loadData({brand:ix.brand,authorities:au.authorities,authChecked:au.checked,journeys:ix.journeys,evalset:ix.evalset,chips:ix.chips},ix,nb);if(LAZY)LAZY.ready=true;return n}
+function loadData(d,ix,nb){PHRASE={};SS=null;
 KB={topics:arr(d.topics),brand:d.brand&&typeof d.brand==='object'?d.brand:{},authorities:arr(d.authorities),journeys:arr(d.journeys),evalset:arr(d.evalset),chips:arr(d.chips)};
 BRAND=KB.brand;ENTRIES=[];BY_ID={};AUTH={};TOPICS=[];OTHER={tables:[],places:[],directory:[],services:[],laws:[],freezones:[]};OTHER_BY={};OTHER_IDX=null;TOPIC_AUTH={};
 const S=arr(d.str);
@@ -1425,7 +1403,7 @@ AUTH_CHECKED=validISO(d.authChecked)||'';LIB_CHECKED=TOPICS.map(x=>x.checked).fi
 KB.journeys=KB.journeys.filter(j=>j&&isStr(j.id)).map(j=>({id:j.id,title:bi(j.title),icon:isStr(j.icon)?j.icon:'',ask:arr(j.ask).filter(k=>['emirate','status','sector'].includes(k)),entries:arr(j.entries).filter(isStr)}));
 KB.evalset=KB.evalset.filter(x=>x&&isStr(x.q)&&Array.isArray(x.expect));
 KB.chips=KB.chips.filter(c=>c&&(isStr(c.en)||isStr(c.ar))).map(c=>({...bi(c),gap:c.gap===true}));
-IDX=buildEntries(ENTRIES);BASE={entries:ENTRIES.slice(),topics:TOPICS.map(x=>({...x}))};loadBreadth(ix?{}:d);if(ix)buildOther();return ENTRIES.length}
+STUBS=ix?ENTRIES.slice():null;IDX=nb?null:buildEntries(ENTRIES);BASE={entries:ENTRIES.slice(),topics:TOPICS.map(x=>({...x}))};loadBreadth(ix?{}:d);if(ix)buildOther();return ENTRIES.length}
 function placeChunks(p){const out=[],bl=x=>Array.isArray(x)?{en:x.map(y=>bl(y).en).join(' ').trim(),ar:x.map(y=>bl(y).ar).join(' ').trim()}:isStr(x)?{en:x,ar:x}:x&&typeof x==='object'?{en:isStr(x.en)?x.en:'',ar:isStr(x.ar)?x.ar:''}:{en:'',ar:''};
 const add=(k,title,body)=>{const ti=bl(title),bo=bl(body);if(ti.en||ti.ar||bo.en||bo.ar)out.push({k,ti,bo})};
 for(const d of arr(p.directory))if(d&&d.dept)add('plcWhere',d.dept,[d.where,d.notes]);
@@ -1441,18 +1419,19 @@ let ALIAS={};const canon=id=>isStr(id)&&!hasOwn(BY_ID,id)&&hasOwn(ALIAS,id)&&isS
 const entryById=id=>{id=canon(id);return isStr(id)&&hasOwn(BY_ID,id)?BY_ID[id]:null};
 
 let LAZY=null,OTHER={tables:[],places:[],directory:[],services:[],laws:[],freezones:[]},OTHER_BY={},OTHER_IDX=null,TOPIC_AUTH={},BREADTH_P=null;
-const DATA_CACHE=new Map(),OTHER_KIND={table:'tables',place:'places',directory:'directory',service:'services',law:'laws',freezone:'freezones'},OTHER_SECS=['tables','places','directory'];
+const DATA_CACHE=new Map(),PK=new Map(),PACK=12,OTHER_KIND={table:'tables',place:'places',directory:'directory',service:'services',law:'laws',freezone:'freezones'},OTHER_SECS=['tables','places','directory'];
 const dataURL=rel=>(LAZY&&isStr(LAZY.base)?LAZY.base:'data/')+rel;
-function fetchTO(url,ms){if(typeof AbortController!=='function')return fetch(url);const ctl=new AbortController(),tm=setTimeout(()=>{try{ctl.abort()}catch(e){}},ms);return fetch(url,{signal:ctl.signal}).finally(()=>clearTimeout(tm))}
+function fetchTO(url,ms,rd){if(typeof AbortController!=='function')return rd?fetch(url).then(rd):fetch(url);const ctl=new AbortController(),tm=setTimeout(()=>{try{ctl.abort()}catch(e){}},ms),f=fetch(url,{signal:ctl.signal});return (rd?f.then(rd):f).finally(()=>clearTimeout(tm))}
+const okJSON=r=>{if(!r||!r.ok)throw new Error('HTTP '+(r&&r.status));return r.json()};
 const tblKw=d=>{const n=d.kn;if(n){d.tables.forEach((t,i)=>{if(n[i])t.keywords=arr((OTHER_BY[t.id]||{}).keywords).slice(0,n[i]).concat(t.keywords)});delete d.kn}return d};
-function fetchData(rel){if(!/^[a-z0-9][a-z0-9\/-]*\.json$/.test(String(rel)))return Promise.reject(new Error('bad path'));if(DATA_CACHE.has(rel))return DATA_CACHE.get(rel);
-const p=Promise.resolve().then(()=>{if(typeof fetch!=='function')throw new Error('no fetch');return fetchTO(dataURL(rel),10000)}).then(r=>{if(!r||!r.ok)throw new Error('HTTP '+(r&&r.status));return r.json()}).then(d=>rel==='tables.json'?tblKw(d):d);
+function fetchData(rel,ms){if(!/^[a-z0-9][a-z0-9\/-]*\.json$/.test(String(rel)))return Promise.reject(new Error('bad path'));if(DATA_CACHE.has(rel))return DATA_CACHE.get(rel);
+const p=Promise.resolve().then(()=>{if(typeof fetch!=='function')throw new Error('no fetch');return ms?fetchTO(dataURL(rel),ms,okJSON):fetchTO(dataURL(rel),10000).then(okJSON)}).then(d=>rel==='tables.json'?tblKw(d):d);
 DATA_CACHE.set(rel,p);p.catch(()=>{if(DATA_CACHE.get(rel)===p)DATA_CACHE.delete(rel)});return p}
 function stubEntry(it,tm){const em=arr(it.em).filter(isStr);return {id:String(it.id),topic:it.topic,checked:tm&&validISO(tm.checked)||'',q:bi(it.q),ask:arr(it.ask).filter(isStr),who:['any'],emirates:em.length?em:['all'],sector:['any'],a:{en:'',ar:''},steps:[],docs:[],facts:[],depends:[],caveats:null,authority:'',law:null,sources:[],confidence:it.v===1?'verified':'partial',unchecked:it.nc===1,changed:/^\d{4}-\d{2}$/.test(String(it.ch||''))?{date:it.ch,en:'',ar:'',src:-1}:null,handoff:null,calc:null,disagree:null,_stub:true}}
 function otherItem(it){const em=arr(it.em).filter(isStr);return {id:String(it.id),type:it.type,kind:isStr(it.kind)?it.kind:'',name:bi(it.name),keywords:arr(it.k).filter(isStr),emirates:em.length?em:['all'],topic:isStr(it.topic)?it.topic:'',verified:it.v===1,valid_to:isStr(it.valid_to)?it.valid_to:'',unchecked:it.nc===1,n:Number.isInteger(it.n)?it.n:0,by:it.by&&typeof it.by==='object'?it.by:{}}}
-function fillIndex(ix){const meta={},cnt={};for(const tp of arr(ix.topics))if(tp&&isStr(tp.key)){meta[tp.key]=tp;TOPIC_AUTH[tp.key]=isStr(tp.auth)?tp.auth:''}
+function fillIndex(ix){const meta={},cnt={};PK.clear();for(const tp of arr(ix.topics))if(tp&&isStr(tp.key)){meta[tp.key]=tp;TOPIC_AUTH[tp.key]=isStr(tp.auth)?tp.auth:''}
 for(const it of arr(ix.items)){if(!it||!isStr(it.id)||!isStr(it.type))continue;
-if(it.type==='entry'){if(!isStr(it.topic)||hasOwn(BY_ID,it.id))continue;const e=stubEntry(it,meta[it.topic]);if(isStr(it.ph)&&it.ph)PHRASE[e.id]=it.ph;ENTRIES.push(e);BY_ID[e.id]=e;cnt[e.topic]=(cnt[e.topic]||0)+1}
+if(it.type==='entry'){if(!isStr(it.topic)||hasOwn(BY_ID,it.id))continue;const e=stubEntry(it,meta[it.topic]);if(isStr(it.ph)&&it.ph)PHRASE[e.id]=it.ph;ENTRIES.push(e);BY_ID[e.id]=e;const k=cnt[e.topic]||0;PK.set(e.id,'p/'+e.topic+'-'+(k/PACK|0));cnt[e.topic]=k+1}
 else if(hasOwn(OTHER_KIND,it.type)){const o=otherItem(it);OTHER[OTHER_KIND[it.type]].push(o);OTHER_BY[o.id]=o}}
 TOPICS=arr(ix.topics).filter(tp=>tp&&isStr(tp.key)&&cnt[tp.key]).map(tp=>({key:tp.key,title:bi(tp.title),checked:validISO(tp.checked)||'',count:cnt[tp.key]}))}
 const otherFields=o=>[[both(o.name),3],...o.keywords.map(k=>[k,2.5])];
@@ -1501,22 +1480,39 @@ const al=t.every((x,i)=>{const y=stem(x),z=stem(d(x));return !(A&&/^فيها?$/.
 return r.kind==='helper'&&(A||/ (?:what|whats|how|can|could|does|do|use|using|tell|explain|about|who|sho|shu|shoo|esh|wesh|kaif|kef|kif|shlon|ya3ni|mean)(?= )/.test(s))||al?(t.some(wk)&&t.every(x=>wk(x)||!AB_P.test(x)&&(st(x)||/^فكر/.test(x)))?r:abSure(s,r,al)):null}  
 const BL=o=>L(bi(o));
 const loadingHTML=()=>`<p class="tip" role="status">${T('loading')}</p>`;
-function swapFull(got){if(!got.size)return;for(const list of [ENTRIES,BASE.entries])for(let i=0;i<list.length;i++){const f=got.get(list[i].id);if(f&&list[i]._stub)list[i]=f}for(const [id,f] of got)if(BY_ID[id]&&BY_ID[id]._stub)BY_ID[id]=f;QW=null}
+function swapFull(got){if(!got.size)return;for(const list of [ENTRIES,BASE.entries])for(let i=0;i<list.length;i++){const f=got.get(list[i].id);if(f&&list[i]._stub)list[i]=f}for(const [id,f] of got)if(BY_ID[id]&&BY_ID[id]._stub){BY_ID[id]=f;OWN_T.delete(id)}QW=null}
 const packEntry=(p,pk)=>cleanEntry(p,{topic:pk.topic,checked:pk.checked},arr(pk.str));
 async function hydrate(ids){if(!LAZY)return true;const need=[...new Set(arr(ids))].filter(id=>hasOwn(BY_ID,id)&&BY_ID[id]._stub);if(!need.length)return true;
-let ok=true;for(const tp of [...new Set(need.map(id=>BY_ID[id].topic))]){const want=need.filter(id=>BY_ID[id].topic===tp),got=new Map(),pre=LAZY.pre[tp];
-if(pre)for(const p of arr(pre.entries))if(p&&isStr(p.id)&&hasOwn(BY_ID,p.id)&&BY_ID[p.id]._stub)got.set(p.id,packEntry(p,pre));
-if(want.some(id=>!got.has(id))){try{const pk=await fetchData(tp+'.json');for(const p of arr(pk&&pk.entries))if(p&&isStr(p.id)&&hasOwn(BY_ID,p.id)&&BY_ID[p.id]._stub)got.set(p.id,packEntry(p,pk))}catch(e){LAZY.failed.add(tp);ok=false}}
-swapFull(got)}
+const tps=[...new Set(need.map(id=>BY_ID[id].topic))],got=new Map(tps.map(tp=>[tp,new Map()])),fill=(m,pk)=>{for(const p of arr(pk&&pk.entries))if(p&&isStr(p.id)&&hasOwn(BY_ID,p.id)&&BY_ID[p.id]._stub)m.set(p.id,packEntry(p,pk))};
+for(const tp of tps)if(LAZY.pre[tp])fill(got.get(tp),LAZY.pre[tp]);
+let ok=true;const pks=[...new Set(need.filter(id=>!got.get(BY_ID[id].topic).has(id)).map(id=>PK.get(id)))];
+(await Promise.all(pks.map(k=>fetchData(k+'.json').catch(()=>{LAZY.failed.add(k);ok=false;return null})))).forEach(pk=>{if(pk&&got.has(pk.topic))fill(got.get(pk.topic),pk)});
+for(const tp of tps)swapFull(got.get(tp));
 return ok}
-function needFull(ids,again){if(!LAZY)return false;const miss=arr(ids).filter(id=>hasOwn(BY_ID,id)&&BY_ID[id]._stub&&!LAZY.failed.has(BY_ID[id].topic));if(!miss.length)return false;hydrate(miss).then(()=>again()).catch(()=>{});return true}
+function needFull(ids,again){if(!LAZY)return false;const miss=arr(ids).filter(id=>hasOwn(BY_ID,id)&&BY_ID[id]._stub&&!LAZY.failed.has(PK.get(id)));if(!miss.length)return false;hydrate(miss).then(()=>again()).catch(()=>{});return true}
 function ensureBreadth(){if(!LAZY)return Promise.resolve();if(BREADTH_P)return BREADTH_P;
 BREADTH_P=Promise.all(['services','laws','freezones'].map(k=>!OTHER[k].length?Promise.resolve(null):fetchData((k==='freezones'?'free-zones':k)+'.json').then(o=>arr(o&&o[k])).catch(()=>null))).then(r=>{LAZY.btried=true;if(r.some(Boolean))loadBreadth({services:r[0]||[],laws:r[1]||[],freezones:r[2]||[]})}).catch(()=>{LAZY.btried=true}).then(()=>{BREADTH_P=null});return BREADTH_P}
-let EXTRA_P=null;
-function loadExtra(x){if(!x||typeof x!=='object')return false;PHRASE={};SS=x.ss&&x.ss.n>0&&x.ss.t>0?x.ss:null;KG=Array.isArray(x.kg)?x.kg.filter(g=>g&&Array.isArray(g.all)).map(g=>({id:String(g.id||''),all:g.all.map(a=>(Array.isArray(a)?a:[]).map(w=>stem(norm(String(w)).trim())).filter(Boolean)),closest:Array.isArray(g.closest)?g.closest.filter(isStr):[]})).filter(g=>g.all.length&&g.all.every(a=>a.length)):[];OWN_T.clear();if(x.ph&&typeof x.ph==='object')for(const k of Object.keys(x.ph))if(isStr(x.ph[k]))PHRASE[k]=x.ph[k];loadXL(x.xl);MO=Array.isArray(x.mo)?new Set(x.mo.filter(isStr)):null;DT=Array.isArray(x.dt)?new Set(x.dt.filter(isStr)):null;if(x.ak&&typeof x.ak==='object')for(const id of Object.keys(x.ak)){const e=BY_ID[id],more=Array.isArray(x.ak[id])?x.ak[id].filter(isStr):[];if(e&&e._stub&&more.length){if(e._n0==null)e._n0=e.ask.length;e.ask=e.ask.slice(0,e._n0).concat(more)}}
-if(ENTRIES.length)IDX=buildEntries(ENTRIES);return true}
-function ensureExtra(){if(!LAZY)return Promise.resolve();if(!EXTRA_P)EXTRA_P=fetchData('search-extra.json').then(loadExtra).catch(()=>{DATA_CACHE.delete('search-extra.json')});return EXTRA_P}
-function loadLazy(){EXTRA_P=null;if(LAZY)LAZY.err=false;return Promise.all([fetchData('index.json'),fetchData('authorities.json').catch(()=>null),fetchData('aliases.json').catch(()=>null)]).then(([ix,au,al])=>{DATA_CACHE.delete('index.json');if(al&&typeof al==='object'&&!Array.isArray(al))ALIAS=al;loadIndex(ix,au);try{renderAll()}catch(e){console.error(e)}setTimeout(ensureExtra,0)},()=>{if(LAZY)LAZY.err=true;renderHome()}).catch(e=>{console.error(e)})}
+let EXTRA_P=null,STUBS=null,WD=null;
+function* headGen(x){PHRASE={};SS=x.ss&&x.ss.n>0&&x.ss.t>0?x.ss:null;KG=Array.isArray(x.kg)?x.kg.filter(g=>g&&Array.isArray(g.all)).map(g=>({id:String(g.id||''),all:g.all.map(a=>(Array.isArray(a)?a:[]).map(w=>stem(norm(String(w)).trim())).filter(Boolean)),closest:Array.isArray(g.closest)?g.closest.filter(isStr):[]})).filter(g=>g.all.length&&g.all.every(a=>a.length)):[];OWN_T.clear();yield;
+yield* xlGen(x.xl);MO=Array.isArray(x.mo)?new Set(x.mo.filter(isStr)):null;yield;DT=Array.isArray(x.dt)?new Set(x.dt.filter(isStr)):null}
+function* wordsGen(x,list){if(x.ph&&typeof x.ph==='object')for(const k of Object.keys(x.ph)){if(isStr(x.ph[k]))PHRASE[k]=x.ph[k];yield}
+if(x.ak&&typeof x.ak==='object')for(const e of list){const more=hasOwn(x.ak,e.id)&&Array.isArray(x.ak[e.id])?x.ak[e.id].filter(isStr):[];if(e._stub&&more.length){if(e._n0==null)e._n0=e.ask.length;e.ask=e.ask.slice(0,e._n0).concat(more)}yield}}
+function prepExtra(x){if(!x||typeof x!=='object')return false;for(const s of headGen(x));for(const s of wordsGen(x,STUBS||ENTRIES));return true}
+function loadExtra(x){if(!prepExtra(x))return false;if(ENTRIES.length)IDX=buildEntries(STUBS||ENTRIES);STUBS=null;return true}
+function ensureExtra(){if(!LAZY||!ENTRIES.length)return Promise.resolve();if(!EXTRA_P)EXTRA_P=wordsLoad().then(ok=>{if(!ok)EXTRA_P=null},e=>{console.error(e);EXTRA_P=null});return EXTRA_P}
+function getW(W,k){if(W.p[k])return Promise.resolve(W.p[k]);const rel='w/'+k+'.json',one=()=>fetchData(rel,30000).then(o=>{DATA_CACHE.delete(rel);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('bad part');return W.p[k]=o});return one().catch(one)}
+async function wordsLoad(){const S=STUBS||ENTRIES,W=WD||(WD={p:[],ph0:PHRASE}),live=!!IDX,P=[];let K=-1,n=null;
+const want=k=>{if(K>=0&&k>K)return null;if(!P[k]){P[k]=getW(W,k);P[k].catch(()=>{})}return P[k]};
+const head=async()=>{const h=await want(0);n=Array.isArray(h.n)&&h.n.every(x=>Number.isInteger(x)&&x>0)?h.n:[];K=n.length;if(n.reduce((a,b)=>a+b,0)!==S.length)throw new Error('parts')};
+try{if(live){await head();for(let k=1;k<=K;k++)want(k);await Promise.all(P)}else{want(0);want(1);await head();want(2)}}catch(e){return wordsFail(S,live)}
+IDX=null;try{const b=entryBuilder(S);await sliced(genStep(headGen(W.p[0])));let a=0;
+for(let k=1;k<=K;k++){let o;try{o=await want(k)}catch(e){return wordsFail(S,false)}want(k+2);const lim=a+n[k-1];await sliced(genStep(wordsGen(o,S.slice(a,lim))));
+if(k<K)await sliced(s=>{b.run(()=>s()||b.at()>=lim);return b.at()>=lim});a=lim}
+await sliced(s=>b.run(s));IDX=b.done()}catch(e){console.error(e);return wordsFail(S,false)}
+STUBS=null;WD=null;OWN_T.clear();QW=null;try{window.INZAIN_SEARCH_READY=true}catch(e){}return true}
+async function wordsFail(S,live){if(live&&IDX)return false;IDX=null;PHRASE=WD.ph0;SS=null;KG=[];OWN_T.clear();XL=null;XMAP=null;UNIT_SET=null;MO=null;DT=null;QW=null;
+for(const e of S)if(e._n0!=null)e.ask=e.ask.slice(0,e._n0);IDX=await buildSliced(S);return false}
+function loadLazy(){EXTRA_P=null;if(LAZY)LAZY.err=false;return Promise.all([fetchData('index.json'),fetchData('authorities.json').catch(()=>null),fetchData('aliases.json').catch(()=>null)]).then(([ix,au,al])=>{DATA_CACHE.delete('index.json');if(al&&typeof al==='object'&&!Array.isArray(al))ALIAS=al;loadIndex(ix,au,1);try{renderAll()}catch(e){console.error(e)}setTimeout(ensureExtra,0)},()=>{if(LAZY)LAZY.err=true;renderHome()}).catch(e=>{console.error(e)})}
 
 let OTV={open:'',plc:'',state:'',data:null,q:{tables:'',places:''},pq:''};
 const newDirv=()=>({kind:'',em:'',area:'',q:'',near:null,more:60,state:'',data:null,by:{}});
@@ -1532,7 +1528,7 @@ return `<div class="card"><label for="otQ" class="sr">${T('brSearch_'+sec)}</lab
 function otherPost(sec){if(sec==='directory'){renderDirList();return}if(sec==='tables'&&OTV.open)return;if(sec==='places'&&OTV.plc){renderPlcDir();return}renderOtList()}
 async function openTable(id){OTV.open=id;OTV.plc='';OTV.state='load';OTV.data=null;LIB.sec='tables';LIB.open='';renderLibrary();showTab('library');
 try{OTV.data=await fetchData('tables.json');OTV.state='ok'}catch(e){OTV.state='err'}if(OTV.open===id){renderLibrary();focusEl($('otH'))}}
-function openEntry(id){if(!entryById(id))return;id=canon(id);if(LAZY&&BY_ID[id])LAZY.failed.delete(BY_ID[id].topic);LIB.open=id;LIB.sec='answers';OTV.open='';OTV.plc='';renderLibrary();showTab('library');if(LAZY&&BY_ID[id]&&BY_ID[id]._stub){ensureBreadth().catch(()=>{});hydrate([id]).then(()=>{if(LIB.open===id){renderLibrary();focusEl($('libEntryH'))}});return}focusEl($('libEntryH'))}
+function openEntry(id){if(!entryById(id))return;id=canon(id);if(LAZY)LAZY.failed.delete(PK.get(id));LIB.open=id;LIB.sec='answers';OTV.open='';OTV.plc='';renderLibrary();showTab('library');if(LAZY&&BY_ID[id]&&BY_ID[id]._stub){ensureBreadth().catch(()=>{});hydrate([id]).then(()=>{if(LIB.open===id){renderLibrary();focusEl($('libEntryH'))}});return}focusEl($('libEntryH'))}
 function cellText(c,r){const v=r&&r[c.key];if(v==null||v==='')return '—';if(typeof v==='object')return BL(v);if((c.key==='check'||c.key==='verified')&&(v==='verified'||v==='partial'))return v==='verified'?t('verified'):t('stPartial');return typeof v==='number'&&Number.isInteger(v)&&Math.abs(v)>=10000?v.toLocaleString('en-US'):String(v)}
 function srcLinks(list){const l=arr(list).filter(x=>x&&x.url);return l.length?`<div class="plcsec"><h3>${T('tblSrc')}</h3><ul class="brl">${l.map(x=>`<li>${link(x.url,[x.publisher,x.title].filter(isStr).join(': ')||x.url)}</li>`).join('')}</ul></div>`:''}
 async function openPlace(id){if(!KEBAB.test(String(id)))return;OTV.plc=id;OTV.open='';OTV.pq='';OTV.askq='';OTV.state='load';OTV.data=null;LIB.sec='places';LIB.open='';renderLibrary();showTab('library');
@@ -1682,7 +1678,7 @@ const icsEsc=s=>String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g
 function icsFold(l){const out=[];let s='',n=0;for(const ch of l){const c=ch.codePointAt(0),b=c<128?1:c<2048?2:c<65536?3:4;if(n+b>74){out.push(s);s=' ';n=1}s+=ch;n+=b}out.push(s);return out.join('\r\n')}
 function makeICS(title,desc,date,url){const d=date.replace(/-/g,''),d2=addDays(date,1).replace(/-/g,''),stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+Z$/,'Z');
 return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Inzain//UAE answers//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+uid()+'@inzain.local','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+d,'DTEND;VALUE=DATE:'+d2,'SUMMARY:'+icsEsc(title),'DESCRIPTION:'+icsEsc(desc),...(url?['URL:'+url]:[]),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(title),'TRIGGER:-P1D','END:VALARM','END:VEVENT','END:VCALENDAR'].map(icsFold).join('\r\n')+'\r\n'}
-function toCSV(rows){const q=v=>{let s=String(v??'');if(/^[=+\-@\t]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return '\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n'}
+function toCSV(rows){const q=v=>{let s=String(v==null?'':v);if(/^[=+\-@\t]/.test(s))s="'"+s;return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};return '\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')+'\r\n'}
 
 function calcDays(c){return arr(Array.isArray(c.days)?c.days:[c.days]).map(Number).filter(n=>Number.isFinite(n)&&n!==0)}
 function calcDeadline(start,days){const s=validISO(start);return s&&Number.isFinite(days)?addDays(s,days):''}
@@ -1703,13 +1699,9 @@ const FEAT={places:true,share:true,live_lookup:true,...(CFG.features&&typeof CFG
 const AI_OFF={};  
 const aiReady=task=>AI_ON&&!(AI_OFF[task]>Date.now());
 const withTimeout=(p,ms)=>new Promise((res,rej)=>{const tm=setTimeout(()=>res(null),ms);Promise.resolve(p).then(v=>{clearTimeout(tm);res(v)},e=>{clearTimeout(tm);rej(e)})});
-function sendFeedback(kind,o){if(!API)return;o=o||{};const b={kind,lang:LANG};
-if(isStr(o.q)&&o.q)b.question_masked=clip(o.q,1000);if(isStr(o.entry)&&/^[A-Za-z0-9._\-]{1,120}$/.test(o.entry))b.entry=o.entry;
-if(INZ_TOPICS.includes(o.topic))b.topic=o.topic;if(EMIRATES.includes(o.emirate)&&o.emirate!=='unsure')b.emirate=o.emirate;if(isStr(o.text)&&o.text)b.text=clip(o.text,2000);
-serverCall('/feedback',b,6000).catch(()=>{})}
+function sendFeedback(kind,o){if(!API)return}
 let LIVE={on:false,updated:0,retired:[],rejected:[]};
-async function loadOverrides(){if(!API)return;try{const j=await serverCall('/overrides',null,8000);
-const docs=arr(j&&j.entries).filter(e=>e&&typeof e==='object'&&isStr(e.id)).map(e=>({id:e.id,data:e}));if(docs.length)applyOverrides(docs)}catch(e){}}
+async function loadOverrides(){if(!API)return}
 const BRAND_CFG=CFG.brand&&typeof CFG.brand==='object'?CFG.brand:{};
 const brandText=k=>{const v=BRAND_CFG[k+(LANG==='ar'?'_ar':'_en')];return isStr(v)?v.trim().slice(0,60):''};
 const brandName=()=>brandText('name')||(LANG==='ar'?'انزين':'Inzain');
@@ -1949,7 +1941,7 @@ const nk=nearestIntent(raw);if(nk){openDirectory(nk.kind);return}
 const ab=aboutOf(raw),sure=ab&&ab.sure;  
 const gen=++GEN,btn=$('askBtn');btn.disabled=true;btn.innerHTML='<span class="spin" style="margin:0"></span>';
 try{const ql=scriptLang(raw),sw=ql&&ql!==LANG;if(sw)setLang(ql);
-if(LAZY&&!sure){LAZY.failed.clear();await withTimeout(Promise.all([ensureBreadth(),ensureExtra()]),6000);if(gen!==GEN)return}
+if(LAZY&&!sure){LAZY.failed.clear();await Promise.all([withTimeout(ensureBreadth(),6000),ensureExtra()]);if(gen!==GEN)return}
 const R={id:uid(),date:todayISO(),lang:LANG,q:'',hints:{emirate:'',status:'',sector:''},trace:[],cands:[],chosen:[],order:[],issues:{},stage:'work',topic:'',ai:false};RUN=R;CALC={};
 const m=mask(raw);R.q=m.text;aiKeep(R,raw);$('result').hidden=false;renderTour();renderRunTrace();renderRunBody();
 if(sw)trace(R,'rule','understand','tr_lang',{lang:{k:'langName_'+LANG}});
@@ -1958,6 +1950,7 @@ if(sure){R.stage='about';R.about=ab;renderRunBody();focusEl($('runH'));return}R.
 const inj=injections(raw);if(inj.length){R.noAI=true;trace(R,'rule','understand','tr_inj',{p:inj[0]})}
 const sq0=Object.values(MASK_TAG).reduce((x,y)=>x.split(y).join(' '),R.q);R.own=ownEntry(raw);if(R.own&&BY_ID[R.own]&&fitIssues(BY_ID[R.own],sitOf(PROFILE,ruleHints(R.q))).some(x=>x.k==='fit_emirate'))R.own='';
 if(!R.own&&await partsStage(R,gen,sq0))return;if(gen!==GEN)return;
+if(LAZY&&!R.own)for(const k of new Set(search(sq0).slice(0,5).map(x=>PK.get(x.id))))if(k)fetchData(k+'.json').catch(()=>{});
 if(!R.own&&await tableStage(R,gen,sq0,{}))return;if(gen!==GEN)return;
 let rd=readQuestion(R,null);
 if(aiReady('understand')&&(rd.gap||await noRuleAnswer(R,rd))){if(gen!==GEN)return;let inz=null;try{inz=await serverUnderstand(R.q)}catch(e){if(gen!==GEN)return;failTrace(R,'understand',e)}
@@ -2282,7 +2275,7 @@ function chipList(){if(KB.chips.length)return EX.concat(KB.chips);const seen=new
 const jHTML=j=>`<button type="button" class="jcard" data-journey="${esc(j.id)}"><span class="jicon" aria-hidden="true">${JICON}</span><span><b dir="auto">${esc(L(j.title))}</b></span></button>`;
 let LIB={topic:'',q:'',open:''},LIFE={open:'',all:false},SAVEDV='',libTimer=null,gapArmed=null,repArmed=null;
 function libList(){let list=ENTRIES.filter(e=>!LIB.topic||e.topic===LIB.topic);if(LIB.q.trim()){const sc=new Map(search(LIB.q).map(x=>[x.id,x.score]));list=list.filter(e=>sc.has(e.id)).sort((a,b)=>sc.get(b.id)-sc.get(a.id))}return list}
-function renderLibList(){const el=$('libList');if(!el)return;const list=libList();const mx=LIB.max||200;el.innerHTML=list.slice(0,mx).map(itemHTML).join('')||`<li class="tip">${T('libNone')}</li>`;if(list.length>mx)el.insertAdjacentHTML('beforeend',`<li><button type="button" class="btn ghost sm" data-libmore>${T('libMore')}</button></li>`);$('libCount').textContent=t('libCount',{n:list.length,m:ENTRIES.length})}
+function renderLibList(){const el=$('libList');if(!el)return;if(LAZY&&!IDX&&ENTRIES.length&&LIB.q.trim()){el.innerHTML=`<li class="tip" role="status">${T('loading')}</li>`;if(!renderLibList.w)renderLibList.w=ensureExtra().then(()=>{renderLibList.w=null;renderLibList()});return}const list=libList();const mx=LIB.max||200;el.innerHTML=list.slice(0,mx).map(itemHTML).join('')||`<li class="tip">${T('libNone')}</li>`;if(list.length>mx)el.insertAdjacentHTML('beforeend',`<li><button type="button" class="btn ghost sm" data-libmore>${T('libMore')}</button></li>`);$('libCount').textContent=t('libCount',{n:list.length,m:ENTRIES.length})}
 const SECS=[['answers','secAnswers'],['services','secServices'],['laws','secLaws'],['freezones','secFz'],['tables','secTables'],['places','secPlaces'],['directory','secDirectory'],['dos','secDos']].filter(([k])=>k!=='places'||FEAT.places);
 const secN=k=>k==='answers'?ENTRIES.length:k==='dos'?dosPick().n:OTHER_SECS.includes(k)?OTHER[k].length:Math.max(BR[k].length,OTHER[k].length);
 const libSec=()=>SECS.some(([k])=>k===LIB.sec&&k!=='answers'&&secN(k)>0)?LIB.sec:'answers';
@@ -2346,7 +2339,7 @@ function renderHome(){const nk=$('noKB');nk.dataset.i=LAZY&&!LAZY.err&&!LAZY.rea
 $('chips').innerHTML=`<p class="tip" id="exH">${T('exH')}</p>`+chipList().slice(0,3).map((c,i)=>`<button type="button" class="chip${c.gap?' gap':''}" data-chip="${i}"><span dir="auto">${esc(c.label_en?(LANG==='ar'?c.label_ar:c.label_en):L(c))}</span>${c.gap?`<span class="tag">${T('gapTag')}</span>`:''}</button>`).join('');
 $('tiles').innerHTML=[...TOPICS].sort((a,b)=>b.count-a.count).slice(0,8).map(x=>`<button type="button" class="tile" data-topic="${esc(x.key)}"><b dir="auto">${esc(L(x.title))}</b></button>`).join('')+(TOPICS.length>8?`<button type="button" class="tile" data-topic=""><b dir="auto">${T('libAll')}</b></button>`:'')+(OTHER.places.length&&FEAT.places?`<button type="button" class="tile" data-homeplaces><b dir="auto">${T('secPlaces')}</b></button>`:'');
 $('homeLife').hidden=!KB.journeys.length;$('homeJourneys').innerHTML=KB.journeys.map(jHTML).join('');renderProfiles()}
-function showSelfTest(){const r=runSelfTest(),o=$('selfOut');if(!o)return;
+function showSelfTest(){if(LAZY&&!IDX&&ENTRIES.length){ensureExtra().then(showSelfTest);return}const r=runSelfTest(),o=$('selfOut');if(!o)return;
 o.innerHTML=`<p><b>${T('selfRes',{a:pct(r.h1,r.n),b:pct(r.h3,r.n),n:r.n})}</b></p>${r.miss.length?`<h3>${T('selfMiss')}</h3><ul class="elist">${r.miss.map(m=>`<li class="card"><b dir="auto">${esc(m.q)}</b><span class="tip">${T('selfGot',{e:m.expect.join(', '),g:m.got.join(', ')||'—'})}${m.in3?' · '+T('selfIn3'):''}</span></li>`).join('')}</ul>`:`<p class="tip">${T('selfAll')}</p>`}`}
 function renderTour(){const b=$('tourBox');if(!b)return;if(store.get(K.tour,'')==='done'||RUN||QS.get('q')){b.innerHTML='';return}b.innerHTML=`<div class="card tour" role="region" aria-labelledby="tourH"><details class="more"><summary id="tourH">${T('tourH')}</summary><ol>${[1,2,3].map(i=>`<li>${T('how'+i)}</li>`).join('')}</ol><details class="more"><summary>${T('canH')}</summary>${canCantHTML()}</details><div class="actions"><button type="button" class="btn teal sm" data-tour="done">${T('tourDone')}</button></div></details></div>`}
 
