@@ -476,7 +476,7 @@ if(!cut&&w.length>4&&w.endsWith('ا'))w=w.slice(0,-1);
 for(const s of ['ات','ون','ين','ان'])if(w.endsWith(s)&&w.length-s.length>=3){w=w.slice(0,-s.length);cut=true;break}
 if(cut&&w.length>=4&&w.endsWith('ت'))w=w.slice(0,-1);
 return w}
-const stem=w=>AR_LETTER.test(w)?stemAr(w):/[a-z]/.test(w)?stemEn(w):w;
+let IDX=null;const STM=new Map(),stem=w=>{let s=STM.get(w);if(s===undefined){s=AR_LETTER.test(w)?stemAr(w):/[a-z]/.test(w)?stemEn(w):w;IDX||STM.set(w,s)}return s};
 const rawWords=s=>norm(s).match(/[a-z0-9ء-ي]+/g)||[];
 const STOP=new Set(('a an the of to in on at for from by with and or but is are was were be been being am i me my mine we us our you your he him his she her it its they them their this that these those what which who whom whose how why when where can could do does did have has had will would shall should may might must not no yes if then than so as about into over again also just only very too more most much many any some each every all both other such own same here there now get got please hi hello hey thanks thank dear uae u ae emirate emirates country want need know tell let im ive dont cant whats ok okay sir madam last week weeks before yesterday today tomorrow ago make made still already soon long because legal entitled entitle allowed allow saying said goes next wont isnt doesnt didnt hasnt havent arent wasnt wouldnt one two three four five six seven eight nine ten twenty thirty hundred affect affects effect impact happen happens happened really worried worry worth possible able sure sorry thing things something anything anyone someone everything even ever never always lot way kam kem bkam gaddesh gaddeish addesh addeish shu sho wesh wish esh '+
 'في من الي علي عن مع هل ما ماذا لماذا كيف متي اين وين كم هذا هذه ذلك تلك هناك هنا التي الذي الذين انا انت انتي انتم هو هي هم هن نحن لي لك له لها لنا لكم عندي عندك عنده ان او ثم قد لا لم لن كل بعض بعد قبل عند يا اي ايش وش شو شلون ليش ابي ابا ابغي ابغا شنو شنهو ويش مب مو يبي تبي نبي يبغي تبغي نبغي هاذا هاذي هذي هالحين دحين هسه وياي اقدر ممكن يمكن يمكنني لو اذا كان كانت يكون تكون مثل غير بين حتي الان الحين بس عشان علشان يعني لازم شي شيء نعم الامارات الدوله دوله اريد ارجو سؤال سوال احتاج نحتاج يحتاج محتاج تحتاج منو منهو يانا جانا نسوي اسوي يسوي تسوي سويت امس البارحه باكر بكره اسبوع مسموح يجوز يحق ممنوع منذ لدي لدينا لديه ليس ليست لست ايضا جدا فقط حاليا لان ام اما سوف يجب ينبغي عليه علينا عليها عليك اشياء احد واحد اثنين ثلاث خمس حقي حقتي حقنا حقه اعطي يعطي تعطي يصير صار قديم ماضي قادم حالي اقدم يقدم تقدم').split(' ').map(stem));
@@ -613,7 +613,7 @@ if(!(best>0&&pick)||pick.to===undefined)return undefined;if(pick.to===null)retur
 const ALSO=[['first ruler','first president','first sheikh','first leader','founding president','اول حاكم','اول رئيس','اول شيخ','اول زعيم','الرئيس المؤسس','اول من حكم','اول من تولى الحكم','اول من مسك الحكم']];
 const ALSO_SEQ=new Map();
 ALSO.forEach((g,i)=>{for(const ph of g){const seq=rawWords(ph).map(stem);const L=ALSO_SEQ.get(seq[0])||[];L.push([seq,'~a'+i]);ALSO_SEQ.set(seq[0],L)}});
-function terms(text){const raw=rawWords(text),st=raw.map(stem);const out=[];
+function terms(text,raw){raw=raw||rawWords(text);const st=raw.map(stem);const out=[];
 for(let i=0;i<st.length;i++){const c=ALSO_SEQ.get(st[i]);if(c)for(const [seq,key] of c)if(seq.every((x,j)=>st[i+j]===x)){out.push(key);break}}
 for(let i=0;i<st.length;i++){const w=st[i];const cand=SYN_SEQ.get(w);let hit=null;
 if(cand)for(const [seq,key] of cand){if(seq.every((x,j)=>st[i+j]===x)){hit=[seq.length,key];break}}
@@ -691,35 +691,35 @@ let PHRASE={},SS=null;const RKA={};
 function qWords(text){return (norm(text).match(/[a-z0-9ء-ي]+/g)||[]).map(stem).filter(w=>w.length>=3&&!STOP.has(w)&&!/^\d+$/.test(w))}
 const grams=w=>{const g='#'+w+'#',o=[];for(let i=0;i+3<=g.length;i++)o.push(g.slice(i,i+3));return o};
 function buildEntries(entries){const b=entryBuilder(entries);b.run(()=>false);return b.done()}
-function entryBuilder(entries){const docs=[],post=new Map(),gpost=new Map(),gsets=[],dfq=new Map(),vd=[],vq=[];let tot=0,st=0,di=0,N,df,gh,gnorm,it;
+function entryBuilder(entries){const GI=new Map(),GL=[],LS=[],GM=new Map(),docs=[],post=new Map(),gpost=new Map(),gsets=[],dfq=new Map(),vd=[],vq=[];let W,tot=0,st=0,di=0,N,df,gh,gnorm,it;
 const vo=(o,stop)=>{let k=0;for(let x=it.next();!x.done;x=it.next()){const v=x.value;if(!v.startsWith('~')&&!/^\d+$/.test(v))o.push(v);if(!(++k&511)&&stop())return false}return true};
 const one=(e,di)=>{const fq=new Map(),fa=new Map(),fp=new Map();let lq=0,la=0,lp=0;
-let nA=0;const add=(m,txt)=>{let n=0;nA=0;for(const x of termsE(txt)){m.set(x,(m.get(x)||0)+1);n++;if(AR_LETTER.test(x))nA++}return n};
-const ph=PHRASE[e.id]||'',ask=arr(e.ask).join(' \n ');
-lq=add(fq,both(e.q));const aq=nA;la=add(fa,ask);const aa=nA;lp=add(fp,ph);const ap=nA;
+let nA=0;const add=(m,txt,r)=>{let n=0;nA=0;for(const x of termsE(txt,r)){m.set(x,(m.get(x)||0)+1);n++;if(AR_LETTER.test(x))nA++}return n};
+const ph=PHRASE[e.id]||'',ask=arr(e.ask).join(' \n '),bq=both(e.q),rq=rawWords(bq),ra=rawWords(ask),rp=rawWords(ph);
+lq=add(fq,bq,rq);const aq=nA;la=add(fa,ask,ra);const aa=nA;lp=add(fp,ph,rp);const ap=nA;
 const len=RK.wq*lq+RK.wa*la+RK.wp*lp,lenA=RK.wq*aq+RK.wa*aa+RK.wp*ap;docs.push({id:e.id,topic:e.topic,em:e.emirates||['all'],len,lenA});tot+=len;
 const fx=new Map();if(!e._stub){add(fx,both(e.a));for(const f of arr(e.facts))add(fx,both(f))}
-for(const t of new Set([...fq.keys(),...fa.keys(),...fx.keys()]))dfq.set(t,(dfq.get(t)||0)+1);
-for(const t of new Set([...fq.keys(),...fa.keys(),...fp.keys()])){let l=post.get(t);if(!l)post.set(t,l=[]);l.push(di,RK.wq*(fq.get(t)||0)+RK.wa*(fa.get(t)||0)+RK.wp*(fp.get(t)||0))}
-const gs=new Set();for(const w of qWords(both(e.q)+' '+ask+' '+ph))for(const g of grams(w))gs.add(g);gsets.push(gs);for(const g of gs){let l=gpost.get(g);if(!l)gpost.set(g,l=[]);l.push(di)}};
+for(const m of [fq,fa,fx])for(const t of m.keys())if(m===fq||!fq.has(t)&&(m===fa||!fa.has(t)))dfq.set(t,(dfq.get(t)||0)+1);
+for(const m of [fq,fa,fp])for(const t of m.keys())if(m===fq||!fq.has(t)&&(m===fa||!fa.has(t))){let l=post.get(t);if(!l)post.set(t,l=[]);l.push(di,RK.wq*(fq.get(t)||0)+RK.wa*(fa.get(t)||0)+RK.wp*(fp.get(t)||0))}
+const gs=[];for(const w of rq.concat(ra,rp)){let m=GM.get(w);if(!m){m=[];const s=stem(w);if(s.length>=3&&!STOP.has(s)&&!/^\d+$/.test(s))for(const g of grams(s)){let j=GI.get(g);if(j===undefined){GI.set(g,j=GL.length);gpost.set(g,GL[j]=[])}m.push(j)}GM.set(w,m)}for(const j of m)if(LS[j]!==di){LS[j]=di;GL[j].push(di);gs.push(j)}}gsets.push(gs)};
 return {at:()=>di,run(stop){
 if(st<1){for(;di<entries.length;)if(di in entries){one(entries[di],di++);if(stop())return false}else di++;
 N=SS&&docs.length?SS.n:docs.length;df=new Map();gh=new Map();it=post.entries();st=1}
 if(st<2){let k=0;for(let x=it.next();!x.done;x=it.next()){df.set(x.value[0],x.value[1].length/2);if(!(++k&511)&&stop())return false}
 const H=SS&&SS.h||{};for(const [m,o,c] of [[df,H.d,df],[dfq,H.q,dfq],[gh,H.g,gpost]])for(const k in o)for(const t of String(o[k]).split(' '))if(c.has(t))m.set(t,(m.get(t)||0)+ +k);
-gnorm=new Float64Array(docs.length);di=0;st=2;if(stop())return false}
-if(st<3){for(;di<gsets.length;){let n=0;for(const g of gsets[di]){const i=Math.log(1+N/(gpost.get(g).length+(gh.get(g)||0)));n+=i*i}gnorm[di++]=Math.sqrt(n)||1;if(stop())return false}it=df.keys();st=3}
+gnorm=new Float64Array(docs.length);W=new Float64Array(GL.length);let j=0;for(const [g,l] of gpost)W[j++]=Math.log(1+N/(l.length+(gh.get(g)||0)));di=0;st=2;if(stop())return false}
+if(st<3){for(;di<gsets.length;){let n=0;for(const j of gsets[di]){const i=W[j];n+=i*i}gnorm[di++]=Math.sqrt(n)||1;if(stop())return false}it=df.keys();st=3}
 if(st<4){if(!vo(vd,stop))return false;it=dfq.keys();st=4}
 if(st<5){if(!vo(vq,stop))return false;st=5}
 return true},
-done(){let tA=0;for(const d of docs)tA+=d.lenA;if(SS&&docs.length){tot=SS.t;tA=SS.a}const avgA=tA/Math.max(1,N),avgE=(tot-tA)/Math.max(1,N);
+done(){for(const m of[post,gpost])for(const[k,l]of m)m.set(k,l.slice());STM.clear();let tA=0;for(const d of docs)tA+=d.lenA;if(SS&&docs.length){tot=SS.t;tA=SS.a}const avgA=tA/Math.max(1,N),avgE=(tot-tA)/Math.max(1,N);
 return {docs,post,gpost,gh,gnorm,df,N,avg:tot/Math.max(1,N),avgs:[avgE+RK.lb*avgA,avgA+RK.lb*avgE],vocab:vd,dfq,vocabq:vq}}}}
 async function sliced(step,ms){const d=typeof document!=='undefined'?document:{},sc=typeof navigator!=='undefined'&&navigator.scheduling,ip=sc&&sc.isInputPending?()=>sc.isInputPending():()=>false;
 let c=null,go=null;if(typeof MessageChannel==='function'){c=new MessageChannel();c.port1.onmessage=()=>go()}
 try{for(;;){const end=d.hidden?Infinity:Date.now()+(ms==null?5:ms);if(step(()=>Date.now()>=end||ip()))break;await new Promise(r=>{go=r;if(c)c.port2.postMessage(0);else setTimeout(r,0)})}}finally{if(c)c.port1.close()}}
 async function buildSliced(list,ms){const b=entryBuilder(list);await sliced(s=>b.run(s),ms);return b.done()}
 const genStep=g=>s=>{for(;;){if(g.next().done)return true;if(s())return false}};
-let XL=null,XMAP=null;const termsE=t=>{if(!XMAP)return terms(t);const o=[];for(const x of terms(t)){const m=XMAP.get(x);if(m){o.push(m);if(XLC.both)o.push(x)}else o.push(x)}return o};const XLC={xt:.3,can:1,oov:0,w:.2,ar:0,en:1,mu:0,n:1,add:.5,dmin:.3};
+let XL=null,XMAP=null;const termsE=(t,r)=>{if(!XMAP)return terms(t,r);const o=[];for(const x of terms(t,r)){const m=XMAP.get(x);if(m){o.push(m);if(XLC.both)o.push(x)}else o.push(x)}return o};const XLC={xt:.3,can:1,oov:0,w:.2,ar:0,en:1,mu:0,n:1,add:.5,dmin:.3};
 function loadXL(x){for(const s of xlGen(x));}
 function* xlGen(x){XL=null;UNIT_SET=null;if(!x||typeof x!=='object')return;const mk=function*(o,m){if(o&&typeof o==='object')for(const k of Object.keys(o)){if(isStr(o[k]))m.set(k,o[k].split(' ').map(p=>{const i=p.lastIndexOf(':');return [p.slice(0,i),(+p.slice(i+1)||0)/100]}));yield}};const a=new Map(),e=new Map();yield* mk(x.a,a);yield* mk(x.e,e);XL={a,e};XMAP=null;if(XLC.xt<=1){const M=new Map();for(const [k,l] of XL.a){if(l[0][1]>=XLC.xt){if(XLC.can){const b=XL.e.get(l[0][0]);if(b&&b[0][0]!==k&&AR_LETTER.test(b[0][0])&&b[0][1]>=XLC.xt)M.set(k,b[0][0])}else M.set(k,l[0][0])}yield}XMAP=M}}
 function crossTerms(text,qs,I,idf,maxIdf){const have=new Set(qs),out=new Map();
@@ -1020,7 +1020,6 @@ aRem:["Reminder","تذكير"],
 aCall:["Notes for a call","ملاحظات للمكالمة"],
 aDraft:["Write a message","اكتب رسالة"],
 aNo:["Not helpful","غير مفيد"],
-aYes:["Helpful","مفيد"],
 thanks:["Thanks.","شكراً."],
 copied:["Copied.","تم النسخ."],
 copyFail:["Copy failed.","تعذّر النسخ."],
@@ -1126,7 +1125,6 @@ tr2b:["AI adds nothing.","الذكاء لا يضيف شيئاً."],
 tr2:["It writes only from library answers. Unbacked numbers are removed.","يكتب من جواب المكتبة فقط. تُحذف الأرقام غير المسنودة."],
 tr3b:["Your data stays here.","بياناتك تبقى عندك."],
 tr3:["Nothing you type leaves your device.","لا شيء مما تكتبه يغادر جهازك."],
-tr3s:["Your question goes only to this service’s own server, with ID, phone, email and card numbers hidden.","سؤالك يذهب فقط إلى خادم هذه الخدمة نفسها، مع إخفاء أرقام الهوية والهاتف والبريد والبطاقات."],
 tr4b:["Not legal advice.","ليست استشارة قانونية."],
 tr4:["For your own case, use “Talk to a person”.","لحالتك الخاصة، استخدم «تحدّث مع شخص»."],
 tr5b:["Works without AI.","يعمل دون ذكاء اصطناعي."],
@@ -1207,7 +1205,6 @@ tr_gapBr:["{s} service(s) may help.","{s} خدمة قد تفيد."],
 aReport:["Report outdated or wrong","أبلغ عن معلومة قديمة أو خاطئة"],
 repH:["What is wrong?","ما الخطأ؟"],
 repHint:["No names, phones or IDs.","بلا أسماء أو هواتف أو هويات."],
-repSend:["Send","أرسل"],
 repEmpty:["Write what is wrong.","اكتب ما الخطأ."],
 repOkDb:["Thanks. Sent.","شكراً. أُرسل."],
 repOkLocal:["Saved on this device only. It was not sent to anyone.","حُفظ على جهازك فقط. لم يُرسل إلى أحد."],
@@ -1365,7 +1362,7 @@ function fmtMonth(ym){const m=/^(\d{4})-(\d{2})/.exec(String(ym||''));if(!m)retu
 const listJoin=a=>a.join(LANG==='ar'?'، ':', ');
 const scriptLang=s=>{const ar=(String(s).match(/[؀-ۿ]/g)||[]).length,la=(String(s).match(/[A-Za-z]/g)||[]).length;return ar+la<3?'':ar>=la?'ar':'en'};
 
-let KB={topics:[],brand:{},authorities:[],journeys:[],evalset:[],chips:[]},ENTRIES=[],BY_ID={},AUTH={},TOPICS=[],IDX=null,BRAND={},AUTH_CHECKED='',LIB_CHECKED='';
+let KB={topics:[],brand:{},authorities:[],journeys:[],evalset:[],chips:[]},ENTRIES=[],BY_ID={},AUTH={},TOPICS=[],BRAND={},AUTH_CHECKED='',LIB_CHECKED='';
 const safeUrl=u=>isStr(u)&&/^https:\/\/[^\s"'<>]+$/i.test(u)?u:'';
 const bi=o=>{const x=Array.isArray(o)?{en:o[0],ar:o[1]}:o&&typeof o==='object'?o:{};const en=isStr(x.en)?x.en:'',ar=isStr(x.ar)?x.ar:'';return {en:en||ar,ar:ar||en}};
 function cleanEntry(p,tp,S){const s=i=>isStr(S[i])?S[i]:'',sa=x=>arr(x).filter(isStr),n=x=>Number.isInteger(x)?x:-1,ar=x=>arr(x).filter(Array.isArray);
@@ -1391,7 +1388,7 @@ if(d.lazy){LAZY={base:isStr(d.base)?d.base:'data/',pre:d.pre&&typeof d.pre==='ob
 if(d.index&&typeof d.index==='object')return loadIndex(d.index,d.auth);d={}}
 return loadData(d,null)}
 function loadIndex(ix,au,nb){ix=ix&&typeof ix==='object'?ix:{};au=au&&typeof au==='object'?au:{};
-const n=loadData({brand:ix.brand,authorities:au.authorities,authChecked:au.checked,journeys:ix.journeys,evalset:ix.evalset,chips:ix.chips},ix,nb);if(LAZY)LAZY.ready=true;return n}
+const n=loadData({brand:ix.brand,authorities:au.authorities,authChecked:au.checked,journeys:ix.journeys,evalset:ix.evalset,chips:ix.chips},ix,nb);if(LAZY)LAZY.ready=true,LAZY.v=ix.wv;return n}
 function loadData(d,ix,nb){PHRASE={};SS=null;
 KB={topics:arr(d.topics),brand:d.brand&&typeof d.brand==='object'?d.brand:{},authorities:arr(d.authorities),journeys:arr(d.journeys),evalset:arr(d.evalset),chips:arr(d.chips)};
 BRAND=KB.brand;ENTRIES=[];BY_ID={};AUTH={};TOPICS=[];OTHER={tables:[],places:[],directory:[],services:[],laws:[],freezones:[]};OTHER_BY={};OTHER_IDX=null;TOPIC_AUTH={};
@@ -1496,24 +1493,24 @@ BREADTH_P=Promise.all(['services','laws','freezones'].map(k=>!OTHER[k].length?Pr
 let EXTRA_P=null,STUBS=null,WD=null;
 function* headGen(x){PHRASE={};SS=x.ss&&x.ss.n>0&&x.ss.t>0?x.ss:null;KG=Array.isArray(x.kg)?x.kg.filter(g=>g&&Array.isArray(g.all)).map(g=>({id:String(g.id||''),all:g.all.map(a=>(Array.isArray(a)?a:[]).map(w=>stem(norm(String(w)).trim())).filter(Boolean)),closest:Array.isArray(g.closest)?g.closest.filter(isStr):[]})).filter(g=>g.all.length&&g.all.every(a=>a.length)):[];OWN_T.clear();yield;
 yield* xlGen(x.xl);MO=Array.isArray(x.mo)?new Set(x.mo.filter(isStr)):null;yield;DT=Array.isArray(x.dt)?new Set(x.dt.filter(isStr)):null}
-function* wordsGen(x,list){if(x.ph&&typeof x.ph==='object')for(const k of Object.keys(x.ph)){if(isStr(x.ph[k]))PHRASE[k]=x.ph[k];yield}
+function* wordsGen(x,list){if(Array.isArray(x.ph)){const o={},a={};list.forEach((e,i)=>{if(x.ph[i]!==0)o[e.id]=x.ph[i];if(x.ak[i]!==0)a[e.id]=x.ak[i]});x={ph:o,ak:a}}if(x.ph&&typeof x.ph==='object')for(const k of Object.keys(x.ph)){if(isStr(x.ph[k]))PHRASE[k]=x.ph[k];yield}
 if(x.ak&&typeof x.ak==='object')for(const e of list){const more=hasOwn(x.ak,e.id)&&Array.isArray(x.ak[e.id])?x.ak[e.id].filter(isStr):[];if(e._stub&&more.length){if(e._n0==null)e._n0=e.ask.length;e.ask=e.ask.slice(0,e._n0).concat(more)}yield}}
 function prepExtra(x){if(!x||typeof x!=='object')return false;for(const s of headGen(x));for(const s of wordsGen(x,STUBS||ENTRIES));return true}
 function loadExtra(x){if(!prepExtra(x))return false;if(ENTRIES.length)IDX=buildEntries(STUBS||ENTRIES);STUBS=null;return true}
 function ensureExtra(){if(!LAZY||!ENTRIES.length)return Promise.resolve();if(!EXTRA_P)EXTRA_P=wordsLoad().then(ok=>{if(!ok)EXTRA_P=null},e=>{console.error(e);EXTRA_P=null});return EXTRA_P}
-function getW(W,k){if(W.p[k])return Promise.resolve(W.p[k]);const rel='w/'+k+'.json',one=()=>fetchData(rel,30000).then(o=>{DATA_CACHE.delete(rel);if(!o||typeof o!=='object'||Array.isArray(o))throw new Error('bad part');return W.p[k]=o});return one().catch(one)}
-async function wordsLoad(){const S=STUBS||ENTRIES,W=WD||(WD={p:[],ph0:PHRASE}),live=!!IDX,P=[];let K=-1,n=null;
-const want=k=>{if(K>=0&&k>K)return null;if(!P[k]){P[k]=getW(W,k);P[k].catch(()=>{})}return P[k]};
+function getW(W,k,h,a){if(W.p[k])return Promise.resolve(W.p[k]);const rel='v/'+k+'.json',one=()=>fetchData(rel,30000).then(async o=>{DATA_CACHE.delete(rel);a&&a(a=0);const c=k&&(await h).n[k-1];if(o.wv!==LAZY.v||k&&![o.ph,o.ak].every(a=>Array.isArray(a)&&a.length===c))throw new Error('bad part');return W.p[k]=o});return one().catch(one)}
+async function wordsLoad(){const S=STUBS||ENTRIES,W=WD||(WD={p:[],ph0:PHRASE}),live=!!IDX,P=[];let K=-1,n=null,nx=2;
+const want=k=>{if(K>=0&&k>K)return null;if(!P[k]){P[k]=getW(W,k,P[0],()=>want(nx++));P[k].catch(()=>{})}return P[k]};
 const head=async()=>{const h=await want(0);n=Array.isArray(h.n)&&h.n.every(x=>Number.isInteger(x)&&x>0)?h.n:[];K=n.length;if(n.reduce((a,b)=>a+b,0)!==S.length)throw new Error('parts')};
-try{if(live){await head();for(let k=1;k<=K;k++)want(k);await Promise.all(P)}else{want(0);want(1);await head();want(2)}}catch(e){return wordsFail(S,live)}
+try{if(live){await head();for(let k=1;k<=K;k++)want(k);await Promise.all(P)}else{want(0);want(1);await head()}}catch(e){return wordsFail(S,live)}
 IDX=null;try{const b=entryBuilder(S);await sliced(genStep(headGen(W.p[0])));let a=0;
-for(let k=1;k<=K;k++){let o;try{o=await want(k)}catch(e){return wordsFail(S,false)}want(k+2);const lim=a+n[k-1];await sliced(genStep(wordsGen(o,S.slice(a,lim))));
+for(let k=1;k<=K;k++){let o;try{o=await want(k)}catch(e){return wordsFail(S,false)}const lim=a+n[k-1];await sliced(genStep(wordsGen(o,S.slice(a,lim))));
 if(k<K)await sliced(s=>{b.run(()=>s()||b.at()>=lim);return b.at()>=lim});a=lim}
 await sliced(s=>b.run(s));IDX=b.done()}catch(e){console.error(e);return wordsFail(S,false)}
 STUBS=null;WD=null;OWN_T.clear();QW=null;try{window.INZAIN_SEARCH_READY=true}catch(e){}return true}
 async function wordsFail(S,live){if(live&&IDX)return false;IDX=null;PHRASE=WD.ph0;SS=null;KG=[];OWN_T.clear();XL=null;XMAP=null;UNIT_SET=null;MO=null;DT=null;QW=null;
 for(const e of S)if(e._n0!=null)e.ask=e.ask.slice(0,e._n0);IDX=await buildSliced(S);return false}
-function loadLazy(){EXTRA_P=null;if(LAZY)LAZY.err=false;return Promise.all([fetchData('index.json'),fetchData('authorities.json').catch(()=>null),fetchData('aliases.json').catch(()=>null)]).then(([ix,au,al])=>{DATA_CACHE.delete('index.json');if(al&&typeof al==='object'&&!Array.isArray(al))ALIAS=al;loadIndex(ix,au,1);try{renderAll()}catch(e){console.error(e)}setTimeout(ensureExtra,0)},()=>{if(LAZY)LAZY.err=true;renderHome()}).catch(e=>{console.error(e)})}
+function loadLazy(){EXTRA_P=null;if(LAZY)LAZY.err=false;return Promise.all([fetchData('index.json'),fetchData('authorities.json').catch(()=>null),fetchData('aliases.json').catch(()=>null)]).then(([ix,au,al])=>{DATA_CACHE.delete('index.json');if(al&&typeof al==='object'&&!Array.isArray(al))ALIAS=al;loadIndex(ix,au,1);try{renderAll()}catch(e){console.error(e)}{const q=$('q');q&&document.activeElement!==q?q.addEventListener('focus',ensureExtra,{once:true}):ensureExtra()}},()=>{if(LAZY)LAZY.err=true;renderHome()}).catch(e=>{console.error(e)})}
 
 let OTV={open:'',plc:'',state:'',data:null,q:{tables:'',places:''},pq:''};
 const newDirv=()=>({kind:'',em:'',area:'',q:'',near:null,more:60,state:'',data:null,by:{}});
@@ -2244,7 +2241,7 @@ else{const n=($(id+'-n')||{}).value,v=n===''?null:calcPerDay(n,c.rate);out.textC
 
 function actHTML(eid,ctx,part){const b=(a,k,cls)=>`<button type="button" class="btn ${cls||'ghost'} sm" data-act="${a}" data-eid="${esc(eid)}" data-ctx="${ctx}">${T(k)}</button>`;
 const out=`<div id="actout-${ctx}-${esc(eid)}"></div>`;
-if(part==='main')return `<div class="actions">${b('copy','aCopy','teal')}${ctx==='run'&&API?b('yes','aYes')+b('no','aNo'):''}</div>${out}`;
+if(part==='main')return `<div class="actions">${b('copy','aCopy','teal')}${('')}</div>${out}`;
 return `<div class="actbar">${b('draft','aDraft')}${FEAT.share?b('share','aShare'):''}${b('save','aSave')}${b('rem','aRem')}${b('call','aCall')}${ctx==='run'&&!API?b('no','aNo'):''}${b('report','aReport')}</div>`}
 function actCtx(eid,ctx){const R=ctx==='run'&&RUN&&RUN.order[0]===eid?RUN:null;return {R,sit:R?R.sit:PROFILE,q:R?R.q:'',answer:R&&R.write&&R.write.source==='ai'?R.write.answer:''}}
 async function doAct(a,eid,ctx){const e=BY_ID[eid];if(!e)return;const C=actCtx(eid,ctx),out=$(`actout-${ctx}-${eid}`);
@@ -2253,7 +2250,7 @@ if(a==='share'){if(!FEAT.share)return;const text=planText(e,C);if(navigator.shar
 toast(t('shareWa'));const w=document.createElement('a');w.href='https://wa.me/?text='+encodeURIComponent(text.slice(0,1800));w.target='_blank';w.rel='noopener noreferrer';document.body.appendChild(w);w.click();w.remove();return}
 if(a==='save'){const list=getList(K.saved);list.unshift({id:uid(),date:todayISO(),q:C.q,sit:{...C.sit},ids:C.R?C.R.order.slice(0,3):[eid],answer:C.answer?{text:C.answer,by:C.R.write.by,lang:C.R.write.lang}:null});store.set(K.saved,list.slice(0,100));renderCounts();renderSaved();toast(t('savedOk'));return}
 if(a==='no'){notHelpful();return}if(a==='yes'){const R=C.R;if(R&&!R.voted){R.voted=true;sendFeedback('helpful',{q:R.q,entry:eid,topic:e.topic,emirate:(R.sit||{}).emirate});toast(t('thanks'))}return}if(!out)return;
-if(a==='report'){const id=`rep-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>${T('repH')}</h3><label for="${esc(id)}">${T('aReport')}<small>${T('repHint')}</small><textarea id="${esc(id)}" maxlength="600" dir="auto"></textarea></label><div class="actions"><button type="button" class="btn teal sm" data-repgo="${esc(eid)}" data-repin="${esc(id)}">${API?T('repSend'):T('aSave')}</button></div><p class="tip" id="${esc(id)}-m" role="status"></p></div>`}else
+if(a==='report'){const id=`rep-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>${T('repH')}</h3><label for="${esc(id)}">${T('aReport')}<small>${T('repHint')}</small><textarea id="${esc(id)}" maxlength="600" dir="auto"></textarea></label><div class="actions"><button type="button" class="btn teal sm" data-repgo="${esc(eid)}" data-repin="${esc(id)}">${(T('aSave'))}</button></div><p class="tip" id="${esc(id)}-m" role="status"></p></div>`}else
 if(a==='rem'){const id=`rem-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>${T('remH')}</h3><label for="${esc(id)}">${T('remDate')}<input type="date" id="${esc(id)}" value="${CALC[ctx+eid]||addDays(todayISO(),7)}"></label><div class="actions"><button type="button" class="btn teal sm" data-remgo="${esc(eid)}" data-remin="${esc(id)}">${T('remBtn')}</button></div></div>`}
 else if(a==='call'){const id=`call-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>${T('callH')}</h3><textarea class="outtext" readonly dir="auto" id="${esc(id)}">${esc(callSummary(e,C))}</textarea><div class="actions"><button type="button" class="btn teal sm" data-copyfrom="${esc(id)}">${T('callCopy')}</button></div></div>`}
 else if(a==='draft'){const id=`dr-${ctx}-${eid}`;out.innerHTML=`<div class="box"><h3>${T('draftH',{auth:authName(routeOf(e,C.sit).authority)})}</h3><label for="${esc(id)}-k">${T('draftKind')}<select id="${esc(id)}-k"><option value="enquiry">${T('dk_enquiry')}</option><option value="complaint">${T('dk_complaint')}</option></select></label><div class="actions"><button type="button" class="btn teal sm" data-draftgo="${esc(eid)}" data-draftid="${esc(id)}" data-ctx="${ctx}">${T('draftWrite')}</button></div><div id="${esc(id)}-o" aria-live="polite"></div></div>`}
@@ -2332,7 +2329,7 @@ else if(a==='clear'){if(gapArmed!==btn){gapArmed=btn;btn.textContent=t('clearCon
 function renderCounts(){const s=getList(K.saved).length,g=getList(K.gaps).length;const a=$('savedCnt'),b=$('gapCnt');if(a){a.hidden=!s;a.textContent=s}if(b){b.hidden=!g;b.textContent=g}}
 function renderHow(){const v=$('howView');if(!v)return;$('posText').textContent=t('tagline');const ver=ENTRIES.filter(e=>e.confidence==='verified').length;
 const note=brandText('notice')||(isStr((CFG.privacy||{})['notice_'+LANG])?CFG.privacy['notice_'+LANG].trim().slice(0,400):'');
-v.innerHTML=`<div class="card"><ul class="trust">${[1,2,3,4,5,6].filter(i=>AI_ON||(i!==2&&i!==5)).map(i=>i===3&&!API&&onTest()?`<li><b>${T('tr_testb')}</b> ${esc(trNothing('tr_nothing'))}</li>`:`<li><b>${T('tr'+i+'b')}</b> ${T(i===3&&API?'tr3s':'tr'+i)}</li>`).join('')}</ul>${note?`<p class="tip" dir="auto">${esc(note)}</p>`:''}</div>
+v.innerHTML=`<div class="card"><ul class="trust">${[1,2,3,4,5,6].filter(i=>AI_ON||(i!==2&&i!==5)).map(i=>i===3&&!API&&onTest()?`<li><b>${T('tr_testb')}</b> ${esc(trNothing('tr_nothing'))}</li>`:`<li><b>${T('tr'+i+'b')}</b> ${T(('tr'+i))}</li>`).join('')}</ul>${note?`<p class="tip" dir="auto">${esc(note)}</p>`:''}</div>
 <div class="card">${canCantHTML()}</div>
 <div class="card"><h3>${T('statsH')}</h3><div class="stats">${[[ENTRIES.length,'stEntries'],[ver,'stVerified'],[ENTRIES.length-ver,'stPartial'],[Object.keys(AUTH).length,'stAuth'],[TOPICS.length,'stTopics'],[LIB_CHECKED?fmtDate(LIB_CHECKED):'—','stChecked'],...[[BR.services.length,'stSvc'],[BR.laws.length,'stLaws'],[BR.freezones.length,'stFz']].filter(x=>x[0]),...(LIVE.on?[[LIVE.updated,'stLive']]:[])].map(([n,k])=>`<div class="stat"><b>${esc(n)}</b><span>${T(k)}</span></div>`).join('')}</div></div>
 ${ADMIN?`<div class="card"><h3>${T('selfH')}</h3><p class="tip">${KB.evalset.length?T('selfP',{n:KB.evalset.length}):T('selfNone')}</p>${KB.evalset.length?`<div class="actions"><button type="button" class="btn teal" data-selftest>${T('selfBtn')}</button></div>`:''}<div id="selfOut" aria-live="polite"></div></div>`:''}`}
